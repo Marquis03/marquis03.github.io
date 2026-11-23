@@ -9,6 +9,14 @@ window.HOMEPAGE_DATA.research = [
         authors:
             'Chengyi Yang*, Renxu Bao*, <span class="author-self">Jue Hou</span>*, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†',
         venue: "arXiv preprint arXiv:2610.13395",
+        venueShort: "arXiv 2026",
+        venueType: "preprint",
+        bibtex: `@article{yang2026programgym,
+  title={ProgramGym: Scaling Training Environments for Long-Horizon Program Reproduction Agents},
+  author={Yang, Chengyi and Bao, Renxu and Hou, Jue and Teng, Zongpei and Wang, Ziheng and Lin, Yujie and Huang, Chengsong and Zhu, Junnan and Qiu, Delai and Wang, Yining and Liu, Shengping and Long, Fei and Su, Jinsong},
+  journal={arXiv preprint arXiv:2610.13395},
+  year={2026}
+}`,
         links: [
             {
                 label: "arXiv",
@@ -37,6 +45,14 @@ window.HOMEPAGE_DATA.research = [
         authors:
             'Hengxing Cai*, Yijie Rao*, Ligang Huang, Zanyang Zhong, Jinhan Dong, Jingjun Tan, Changhao Nai, <span class="author-self">Jue Hou</span>, Wenhao Lu, Renxin Zhong†',
         venue: "arXiv preprint arXiv:2601.03707",
+        venueShort: "arXiv 2026",
+        venueType: "preprint",
+        bibtex: `@article{cai2026airnav,
+  title={AirNav: A Large-Scale UAV Vision-and-Language Navigation Dataset with Natural and Diverse Instructions},
+  author={Cai, Hengxing and Rao, Yijie and Huang, Ligang and Zhong, Zanyang and Dong, Jinhan and Tan, Jingjun and Nai, Changhao and Hou, Jue and Lu, Wenhao and Zhong, Renxin},
+  journal={arXiv preprint arXiv:2601.03707},
+  year={2026}
+}`,
         links: [
             {
                 label: "arXiv",
@@ -65,6 +81,14 @@ window.HOMEPAGE_DATA.research = [
         authors:
             'Jiaxi Zhuang*, Yaorui Shi*, <span class="author-self">Jue Hou</span>*, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†',
         venue: "Findings of the Association for Computational Linguistics: EMNLP 2026",
+        venueShort: "EMNLP 2026 Findings",
+        venueType: "conference",
+        bibtex: `@inproceedings{zhuang2026mppreasoner,
+  title={MppReasoner: Reasoning-Enhanced Large Language Models for Molecular Property Prediction},
+  author={Zhuang, Jiaxi and Shi, Yaorui and Hou, Jue and Ye, Mingwei and Xu, Mingjun and Su, Yuming and Zhang, Linfeng and Qian, Ying and Ke, Guolin and Cai, Hengxing},
+  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year={2026}
+}`,
         links: [
             {
                 label: "ACL Anthology",
@@ -88,6 +112,14 @@ window.HOMEPAGE_DATA.research = [
         authors:
             'Mingjun Xu*, Jinhan Dong*, <span class="author-self">Jue Hou</span>*, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†',
         venue: "arXiv preprint arXiv:2506.12364",
+        venueShort: "arXiv 2025",
+        venueType: "preprint",
+        bibtex: `@article{xu2025mmr5,
+  title={MM-R5: MultiModal Reasoning-Enhanced ReRanker via Reinforcement Learning for Document Retrieval},
+  author={Xu, Mingjun and Dong, Jinhan and Hou, Jue and Wang, Zehui and Li, Sihang and Gao, Zhifeng and Zhong, Renxin and Cai, Hengxing},
+  journal={arXiv preprint arXiv:2506.12364},
+  year={2025}
+}`,
         links: [
             {
                 label: "arXiv",
@@ -116,6 +148,14 @@ window.HOMEPAGE_DATA.research = [
         authors:
             'Jiaxi Zhuang*, Kangning Li*, <span class="author-self">Jue Hou</span>, Mingjun Xu, Zhifeng Gao, Hengxing Cai†',
         venue: "arXiv preprint arXiv:2506.21625",
+        venueShort: "arXiv 2025",
+        venueType: "preprint",
+        bibtex: `@article{zhuang2025doc2sar,
+  title={Doc2SAR: A Synergistic Framework for High-Fidelity Extraction of Structure-Activity Relationships from Scientific Documents},
+  author={Zhuang, Jiaxi and Li, Kangning and Hou, Jue and Xu, Mingjun and Gao, Zhifeng and Cai, Hengxing},
+  journal={arXiv preprint arXiv:2506.21625},
+  year={2025}
+}`,
         links: [
             {
                 label: "arXiv",

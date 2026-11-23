@@ -61,7 +61,9 @@
     }
 
     renderSafely("about", "profile", renderers.profile);
-    renderSafely("news", "news", renderers.news);
+    renderSafely("news", "news", (newsData) =>
+        renderers.news(newsData, { enhanced: true }),
+    );
     renderSafely("research", "research", (entries) =>
         renderers.research(entries, { enhanced: true }),
     );

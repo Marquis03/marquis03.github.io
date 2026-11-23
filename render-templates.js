@@ -19,6 +19,16 @@
         }
     }
 
+    const ICONS = {
+        copy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        zoom: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
+        quote: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>',
+        bibtex: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>',
+        medal: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8.5 8.5 6 2h12l-2.5 6.5"/><path d="M12 11.5v5"/><path d="M10.5 13l1.5-1.5"/></svg>',
+        rank: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+        bonus: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>',
+    };
+
     function setAssetVersion(value) {
         assetVersion = String(value || "");
     }
@@ -60,82 +70,161 @@
         return escapeAttribute(String(value).replace(".", "-"));
     }
 
-    function profile(profileData) {
+    function logoRatioClass(width, height) {
+        const ratio = Number(width) && Number(height) ? width / height : 1;
+        if (ratio >= 2.2) return "record-logo--wide";
+        if (ratio > 1.25) return "record-logo--landscape";
+        return "record-logo--square";
+    }
+
+    function medalTier(medal) {
+        if (medal === "🥇") return "gold";
+        if (medal === "🥈") return "silver";
+        if (medal === "🥉") return "bronze";
+        return "award";
+    }
+
+    function profileLinkMarkup(link) {
+        const isMailto = String(link.url).startsWith("mailto:");
+        if (isMailto) {
+            const email = String(link.url).slice("mailto:".length).split("?")[0];
+            return `
+            <span class="profile-link-group">
+              <a class="profile-link profile-link--grouped" href="${assetAttribute(link.url)}">
+                <img class="profile-link-icon" src="${assetAttribute(`assets/icons/${link.icon}`)}" alt="" aria-hidden="true">
+                <span>${escapeText(link.label)}</span>
+              </a>
+              <button class="profile-copy-btn" type="button" data-copy-email="${escapeAttribute(email)}" aria-label="Copy email address ${escapeAttribute(email)}" title="Copy ${escapeAttribute(email)}">
+                ${ICONS.copy}
+              </button>
+            </span>
+          `;
+        }
+
         return `
-      <div>
+            <a class="profile-link" href="${assetAttribute(link.url)}">
+              <img class="profile-link-icon" src="${assetAttribute(`assets/icons/${link.icon}`)}" alt="" aria-hidden="true">
+              <span>${escapeText(link.label)}</span>
+            </a>
+          `;
+    }
+
+    function profile(profileData) {
+        const interests = Array.isArray(profileData.interests) && profileData.interests.length > 0
+            ? `
+        <ul class="profile-tags" aria-label="Research interests">
+          ${profileData.interests
+              .map((tag) => `<li class="profile-tag">${escapeText(tag)}</li>`)
+              .join("")}
+        </ul>`
+            : "";
+
+        return `
+      <div class="profile-body">
         <h1 class="name">
           ${escapeText(profileData.name)}
           <span class="name-divider">/</span>
           <span class="chinese-name" lang="zh-CN">${escapeText(profileData.chineseName)}</span>
         </h1>
+        ${interests}
         ${profileData.bio.map((text) => `<p class="profile-intro">${trustedHtml(text)}</p>`).join("")}
         <div class="profile-links">
-          ${profileData.links
-              .map(
-                  (link) => `
-            <a class="profile-link" href="${assetAttribute(link.url)}">
-              <img class="profile-link-icon" src="${assetAttribute(`assets/icons/${link.icon}`)}" alt="" aria-hidden="true">
-              ${escapeText(link.label)}
-            </a>
-          `,
-              )
-              .join("")}
+          ${profileData.links.map(profileLinkMarkup).join("")}
         </div>
       </div>
       <figure class="profile-portrait">
-        <img class="avatar" src="${assetAttribute(profileData.avatar)}" alt="${escapeAttribute(profileData.avatarAlt)}" width="${profileData.avatarWidth}" height="${profileData.avatarHeight}" fetchpriority="high">
+        <div class="avatar-frame">
+          <img class="avatar" src="${assetAttribute(profileData.avatar)}" alt="${escapeAttribute(profileData.avatarAlt)}" width="${profileData.avatarWidth}" height="${profileData.avatarHeight}" fetchpriority="high">
+        </div>
         <figcaption class="portrait-caption">${trustedHtml(profileData.caption)}</figcaption>
       </figure>
     `;
     }
 
-    function newsItems(entries) {
+    function newsItems(entries, visibleCount, enhanced) {
         return entries
-            .map(
-                (item) => `
-      <li data-reveal-item>
+            .map((item, index) => {
+                const isRecent = index < visibleCount;
+                return `
+      <li
+        class="news-item"
+        data-selected="${isRecent}"
+        data-reveal-item
+        ${enhanced && !isRecent ? "hidden" : ""}
+      >
         <time datetime="${dateTime(item.date)}">${escapeText(item.date)}</time>
         <p>${trustedHtml(item.content)}</p>
       </li>
-    `,
-            )
+    `;
+            })
             .join("");
     }
 
-    function news(newsData) {
-        const visibleEntries = newsData.entries.slice(0, newsData.visibleCount);
-        const archivedEntries = newsData.entries.slice(newsData.visibleCount);
+    function news(newsData, options) {
+        const enhanced = options && options.enhanced;
+        const hasMore = newsData.entries.length > newsData.visibleCount;
 
         return `
       <header class="section-heading" data-reveal-item>
-        <h2 class="section-title">News</h2>
+        <h2 class="section-title" id="news-heading">News</h2>
+        ${
+            hasMore
+                ? `<button class="research-toggle" id="news-toggle" type="button" aria-controls="news-list" hidden>View all</button>`
+                : ""
+        }
       </header>
-      <ul class="news-list" id="news-list">${newsItems(visibleEntries)}</ul>
-      <details class="news-archive" data-reveal-item${archivedEntries.length === 0 ? " hidden" : ""}>
-        <summary id="news-more-label">More updates</summary>
-        <ul class="news-list" id="news-more">${newsItems(archivedEntries)}</ul>
-      </details>
+      <p class="sr-only" id="news-status" role="status" aria-live="polite"></p>
+      <ul class="news-list" id="news-list">${newsItems(newsData.entries, newsData.visibleCount, enhanced)}</ul>
     `;
     }
 
-    function researchLinks(links) {
-        return links
+    function researchLinks(links, paper, index) {
+        const standardLinks = links
             .map(
                 (link) => `
       <a class="link-with-icon" href="${assetAttribute(link.url)}">
         <img src="${assetAttribute(`assets/icons/${link.icon}`)}" alt="" aria-hidden="true">
-        ${escapeText(link.label)}
+        <span>${escapeText(link.label)}</span>
       </a>
     `,
             )
             .join("");
+
+        const bibtexButton = paper.bibtex
+            ? `
+      <button class="link-with-icon bibtex-toggle" type="button" aria-expanded="false" aria-controls="bibtex-${index}" data-bibtex-toggle="bibtex-${index}">
+        ${ICONS.bibtex}
+        <span>BibTeX</span>
+      </button>
+    `
+            : "";
+
+        return `${standardLinks}${bibtexButton}`;
     }
 
     function research(entries, options) {
         const enhanced = options && options.enhanced;
         const papers = entries
-            .map(
-                (paper) => `
+            .map((paper, index) => {
+                const venueType = paper.venueType === "conference" ? "conference" : "preprint";
+                const venueBadge = paper.venueShort
+                    ? `<span class="venue-badge venue-badge--${venueType}">${escapeText(paper.venueShort)}</span>`
+                    : "";
+                const bibtexPanel = paper.bibtex
+                    ? `
+          <div class="bibtex-panel" id="bibtex-${index}" hidden>
+            <div class="bibtex-panel__header">
+              <span class="bibtex-panel__label">BibTeX Citation</span>
+              <button class="bibtex-copy-btn" type="button" data-copy-bibtex="${escapeAttribute(paper.bibtex)}">
+                ${ICONS.copy}
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="bibtex-code"><code>${escapeText(paper.bibtex)}</code></pre>
+          </div>`
+                    : "";
+
+                return `
       <article
         class="paper-row"
         data-selected="${paper.selected}"
@@ -143,17 +232,21 @@
         ${enhanced && !paper.selected ? "hidden" : ""}
       >
         <a class="paper-figure" href="${assetAttribute(paper.image)}" data-figure data-caption="${escapeAttribute(paper.title)}" aria-label="Preview figure for ${escapeAttribute(paper.title)}">
-          <img src="${assetAttribute(paper.image)}" alt="" aria-hidden="true" width="${paper.imageWidth}" height="${paper.imageHeight}" decoding="async">
+          <span class="paper-figure__frame">
+            <img src="${assetAttribute(paper.image)}" alt="" aria-hidden="true" width="${paper.imageWidth}" height="${paper.imageHeight}" decoding="async">
+            <span class="paper-figure__zoom" aria-hidden="true">${ICONS.zoom}</span>
+          </span>
         </a>
-        <div>
+        <div class="paper-body">
           <h3 class="papertitle"><a href="${assetAttribute(paper.url)}">${escapeText(paper.title)}</a></h3>
           <p class="authors">${trustedHtml(paper.authors)}</p>
-          <p class="venue-full">${escapeText(paper.venue)}</p>
-          <div class="paper-links-group">${researchLinks(paper.links)}</div>
+          <p class="venue-line">${venueBadge}<span class="venue-full">${escapeText(paper.venue)}</span></p>
+          <div class="paper-links-group">${researchLinks(paper.links, paper, index)}</div>
+          ${bibtexPanel}
         </div>
       </article>
-    `,
-            )
+    `;
+            })
             .join("");
 
         return `
@@ -168,13 +261,14 @@
     }
 
     function competitionDetails(item) {
+        const tier = medalTier(item.medal);
         return [
             item.result &&
-                `<span><span aria-hidden="true">${escapeText(item.medal || "🏅")}</span>${escapeText(item.result)}</span>`,
+                `<span class="comp-badge comp-badge--${tier}">${ICONS.medal}<span>${escapeText(item.result)}</span></span>`,
             item.rank &&
-                `<span><span aria-hidden="true">📈</span>${escapeText(item.rank)}</span>`,
+                `<span class="comp-meta">${ICONS.rank}<span>${escapeText(item.rank)}</span></span>`,
             item.bonus &&
-                `<span><span aria-hidden="true">💰</span>${escapeText(item.bonus)}</span>`,
+                `<span class="comp-meta">${ICONS.bonus}<span>${escapeText(item.bonus)}</span></span>`,
         ]
             .filter(Boolean)
             .join("");
@@ -187,15 +281,16 @@
             .sort((a, b) => b.date.localeCompare(a.date));
 
         const records = orderedCompetitions
-            .map(
-                (item) => `
+            .map((item) => {
+                const ratioClass = logoRatioClass(item.logoWidth, item.logoHeight);
+                return `
       <article
         class="record-row competition-row"
         data-selected="${item.selected}"
         data-reveal-item
         ${enhanced && !item.selected ? "hidden" : ""}
       >
-        <a class="record-logo" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.name)}">
+        <a class="record-logo ${ratioClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.name)}">
           <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" decoding="async">
         </a>
         <div class="record-content">
@@ -210,8 +305,8 @@
           </div>
         </div>
       </article>
-    `,
-            )
+    `;
+            })
             .join("");
 
         return `
@@ -241,14 +336,15 @@
     function institutionRows(entries) {
         return entries
             .map((item) => {
+                const ratioClass = logoRatioClass(item.logoWidth, item.logoHeight);
                 const logo = item.url
                     ? `
-          <a class="record-logo" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.institution)}">
+          <a class="record-logo ${ratioClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.institution)}">
             <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" decoding="async">
           </a>
         `
                     : `
-          <div class="record-logo">
+          <div class="record-logo ${ratioClass}">
             <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="${escapeAttribute(item.institution)}" width="${item.logoWidth}" height="${item.logoHeight}" decoding="async">
           </div>
         `;

@@ -15,6 +15,12 @@ window.HOMEPAGE_DATA.profile = {
     avatarWidth: 1080,
     avatarHeight: 1080,
     caption: "Photographed in<br>Dujiangyan City, Sichuan, China",
+    interests: [
+        "LLM Reasoning",
+        "Agentic RL",
+        "Code Agents",
+        "Multimodal Retrieval",
+    ],
     metadata: {
         siteUrl: "https://marquis03.github.io/",
         description:

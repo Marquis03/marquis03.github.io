@@ -18,6 +18,7 @@
   let activeId = "";
   let scrollTicking = false;
   let requestedEntry = null;
+  let requestedTimer = null;
 
   function documentTop(element) {
     return element.getBoundingClientRect().top + window.scrollY;
@@ -47,7 +48,7 @@
     const targetLeft = item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2;
     track.scrollTo({
       left: Math.max(0, targetLeft),
-      behavior: reducedMotion.matches ? "auto" : "smooth"
+      behavior: reducedMotion.matches ? "auto" : "smooth",
     });
     window.requestAnimationFrame(updateCompactOverflowCue);
   }
@@ -74,18 +75,20 @@
     });
     const navHeight = compactLayout.matches ? nav.getBoundingClientRect().height : 0;
     const anchorOffset = parseFloat(window.getComputedStyle(ordered[0].section).scrollMarginTop) || 0;
-    const probe = window.scrollY + Math.max(navHeight + 28, anchorOffset + 2);
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+    const probeOffset = Math.max(navHeight + 48, anchorOffset + 24, Math.min(160, window.innerHeight * 0.22));
+    const probe = window.scrollY + probeOffset;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12;
     let current = ordered[0];
 
-    ordered.forEach(function (entry) {
-      if (documentTop(entry.section) <= probe) current = entry;
-    });
-    if (atBottom) {
-      const targetBounds = requestedEntry && requestedEntry.section.getBoundingClientRect();
-      // Short final sections cannot always scroll to the top of the viewport.
-      current = targetBounds && targetBounds.top >= navHeight && targetBounds.top < window.innerHeight
-        ? requestedEntry : ordered[ordered.length - 1];
+    if (requestedEntry) {
+      current = requestedEntry;
+    } else {
+      ordered.forEach(function (entry) {
+        if (documentTop(entry.section) <= probe) current = entry;
+      });
+      if (atBottom) {
+        current = ordered[ordered.length - 1];
+      }
     }
 
     if (current.section.id !== activeId) {
@@ -103,38 +106,45 @@
     window.requestAnimationFrame(syncActiveSection);
   }
 
+  function clearNavigationTarget() {
+    window.clearTimeout(requestedTimer);
+    requestedEntry = null;
+    scheduleSync();
+  }
+
   links.forEach(function (entry) {
     entry.link.addEventListener("click", function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      window.clearTimeout(requestedTimer);
       requestedEntry = entry;
+      setActive(entry);
       entry.section.scrollIntoView({
         behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "start"
+        block: "start",
       });
       if (window.location.hash !== entry.link.hash) {
         try {
           window.history.pushState(null, "", entry.link.hash);
         } catch (_) {
-          // Some browsers restrict History API changes on local file URLs.
           window.location.hash = entry.link.hash;
         }
       }
-      setActive(entry);
+      requestedTimer = window.setTimeout(function () {
+        requestedEntry = null;
+        scheduleSync();
+      }, reducedMotion.matches ? 60 : 750);
       if (event.detail === 0) entry.section.focus({ preventScroll: true });
       else entry.link.blur();
     });
   });
 
-  function clearNavigationTarget() {
-    requestedEntry = null;
-    scheduleSync();
-  }
   window.addEventListener("wheel", clearNavigationTarget, { passive: true });
   window.addEventListener("touchstart", clearNavigationTarget, { passive: true });
   window.addEventListener("keydown", function (event) {
     if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) {
       clearNavigationTarget();
+      window.setTimeout(scheduleSync, 120);
     }
   });
   window.addEventListener("hashchange", clearNavigationTarget);
