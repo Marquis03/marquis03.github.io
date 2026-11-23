@@ -3,33 +3,27 @@ const path = require("node:path");
 const vm = require("node:vm");
 const {
     calculateRuntimeVersion,
-    runtimeFiles,
-} = require("./runtime-version.cjs");
+    contentFiles,
+    runtimeScripts,
+    styleFiles,
+} = require("./version.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
 const indexPath = path.join(projectRoot, "index.html");
-const stylesheetPath = path.join(projectRoot, "stylesheet.css");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
+const robotsPath = path.join(projectRoot, "robots.txt");
+const llmsPath = path.join(projectRoot, "llms.txt");
+
 const html = fs.readFileSync(indexPath, "utf8");
-const stylesheet = fs.readFileSync(stylesheetPath, "utf8");
-const sitemap = fs.existsSync(sitemapPath)
-    ? fs.readFileSync(sitemapPath, "utf8")
-    : "";
+const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, "utf8") : "";
+const robots = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, "utf8") : "";
+const llmsTxt = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf8") : "";
 const errors = [];
-const dataFiles = [
-    "organization.js",
-    "profile.js",
-    "news.js",
-    "research.js",
-    "competition.js",
-    "education.js",
-    "experience.js",
-];
 
 function loadHomepageData() {
     const context = vm.createContext({ window: {} });
-    for (const fileName of dataFiles) {
-        const filePath = path.join(projectRoot, "data", fileName);
+    for (const relativePath of contentFiles) {
+        const filePath = path.join(projectRoot, relativePath);
         const source = fs.readFileSync(filePath, "utf8");
         vm.runInContext(source, context, { filename: filePath });
     }
@@ -70,7 +64,7 @@ function requireDescending(entries, label) {
     }
 }
 
-function validateInstitution(item, label, options = {}) {
+function validateInstitution(item, label) {
     requireString(item.logo, `${label}.logo`);
     requirePositiveInteger(item.logoWidth, `${label}.logoWidth`);
     requirePositiveInteger(item.logoHeight, `${label}.logoHeight`);
@@ -82,10 +76,18 @@ function validateInstitution(item, label, options = {}) {
         errors.push(`${label}.period must use YYYY.MM – YYYY.MM or Present`);
     }
     if (item.url !== undefined) requireString(item.url, `${label}.url`);
-    if (options.selected) requireBoolean(item.selected, `${label}.selected`);
 }
 
 function validateData(data) {
+    const site = data.site;
+    requireString(site?.url, "site.url");
+    requireString(site?.title, "site.title");
+    requireString(site?.description, "site.description");
+    requireString(site?.footer?.copyright, "site.footer.copyright");
+    if (!Array.isArray(site?.navigation) || site.navigation.length === 0) {
+        errors.push("site.navigation must contain at least one entry");
+    }
+
     const organizations = data.organizations;
     for (const [key, organization] of Object.entries(organizations)) {
         const label = `organizations.${key}`;
@@ -109,8 +111,6 @@ function validateData(data) {
     requireString(profile.avatarAlt, "profile.avatarAlt");
     requirePositiveInteger(profile.avatarWidth, "profile.avatarWidth");
     requirePositiveInteger(profile.avatarHeight, "profile.avatarHeight");
-    requireString(profile.metadata?.siteUrl, "profile.metadata.siteUrl");
-    requireString(profile.metadata?.description, "profile.metadata.description");
     requireString(profile.metadata?.jobTitle, "profile.metadata.jobTitle");
     requireString(profile.metadata?.affiliation?.name, "profile.metadata.affiliation.name");
     requireString(profile.metadata?.affiliation?.url, "profile.metadata.affiliation.url");
@@ -147,6 +147,7 @@ function validateData(data) {
         requireString(paper.authors, `${label}.authors`);
         requireString(paper.venue, `${label}.venue`);
         requireBoolean(paper.selected, `${label}.selected`);
+        if (paper.year !== undefined) requirePositiveInteger(paper.year, `${label}.year`);
         if (!Array.isArray(paper.links) || paper.links.length === 0) {
             errors.push(`${label}.links must contain at least one link`);
         } else {
@@ -179,40 +180,31 @@ function validateData(data) {
     );
 }
 
+function isLocalRef(reference) {
+    return (
+        Boolean(reference) &&
+        !reference.startsWith("#") &&
+        !reference.startsWith("//") &&
+        !/^[a-z][a-z0-9+.-]*:/i.test(reference)
+    );
+}
+
 const htmlReferences = Array.from(
     html.matchAll(/(?:href|src)="([^"]+)"/g),
     (match) => match[1],
 );
-const stylesheetReferences = Array.from(
-    stylesheet.matchAll(/url\(["']?([^"')]+)["']?\)/g),
-    (match) => match[1],
-);
-const references = [...htmlReferences, ...stylesheetReferences];
-
-const localReferences = references.filter(
-    (reference) =>
-        reference &&
-        !reference.startsWith("#") &&
-        !reference.startsWith("//") &&
-        !/^[a-z][a-z0-9+.-]*:/i.test(reference),
-);
 
 const runtimeVersion = calculateRuntimeVersion(projectRoot);
-for (const relativePath of runtimeFiles) {
+for (const relativePath of [...runtimeScripts, ...styleFiles]) {
     const expectedReference = `${relativePath}?v=${runtimeVersion}`;
-    const occurrences = references.filter(
+    const occurrences = htmlReferences.filter(
         (reference) => reference === expectedReference,
     ).length;
     if (occurrences !== 1) {
         errors.push(
-            `expected one current runtime reference ${expectedReference}, found ${occurrences}`,
+            `expected one current reference ${expectedReference}, found ${occurrences}`,
         );
     }
-}
-
-const stylesheetReference = `stylesheet.css?v=${runtimeVersion}`;
-if (references.filter((reference) => reference === stylesheetReference).length !== 1) {
-    errors.push(`expected one current stylesheet reference ${stylesheetReference}`);
 }
 
 for (const reference of htmlReferences.filter((value) => value.startsWith("assets/"))) {
@@ -221,12 +213,34 @@ for (const reference of htmlReferences.filter((value) => value.startsWith("asset
     }
 }
 
-for (const reference of new Set(localReferences)) {
+const checkedLocalFiles = new Set();
+for (const reference of new Set(htmlReferences.filter(isLocalRef))) {
     const cleanReference = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
     const filePath = path.resolve(projectRoot, cleanReference);
     const insideProject = filePath === projectRoot || filePath.startsWith(projectRoot + path.sep);
+    checkedLocalFiles.add(filePath);
     if (!insideProject || !fs.existsSync(filePath)) {
-        errors.push(`missing local reference: ${reference}`);
+        errors.push(`missing local HTML reference: ${reference}`);
+    }
+}
+
+for (const styleRelPath of styleFiles) {
+    const styleAbsPath = path.join(projectRoot, styleRelPath);
+    const styleDir = path.dirname(styleAbsPath);
+    const cssText = fs.readFileSync(styleAbsPath, "utf8");
+    const cssRefs = Array.from(
+        cssText.matchAll(/url\(["']?([^"')]+)["']?\)/g),
+        (match) => match[1],
+    ).filter(isLocalRef);
+
+    for (const reference of new Set(cssRefs)) {
+        const cleanReference = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
+        const filePath = path.resolve(styleDir, cleanReference);
+        const insideProject = filePath === projectRoot || filePath.startsWith(projectRoot + path.sep);
+        checkedLocalFiles.add(filePath);
+        if (!insideProject || !fs.existsSync(filePath)) {
+            errors.push(`missing local CSS reference in ${styleRelPath}: ${reference}`);
+        }
     }
 }
 
@@ -241,12 +255,14 @@ for (const target of new Set(hashTargets)) {
 }
 
 const generatedSections = [
+    "nav",
     "about",
     "news",
     "research",
     "education",
     "experience",
     "competitions",
+    "footer",
 ];
 for (const sectionId of generatedSections) {
     const startMarker = `<!-- STATIC-CONTENT:${sectionId}:START -->`;
@@ -267,12 +283,27 @@ if (!sitemap) {
     errors.push("sitemap.xml is missing the canonical homepage URL");
 }
 
+if (!robots) {
+    errors.push("missing robots.txt");
+} else if (!robots.includes("Sitemap: https://marquis03.github.io/sitemap.xml")) {
+    errors.push("robots.txt is missing Sitemap reference");
+}
+
+if (!llmsTxt) {
+    errors.push("missing llms.txt");
+} else if (!llmsTxt.includes("## Publications")) {
+    errors.push("llms.txt is missing Publications section");
+}
+
 const structuredData = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 if (!structuredData) {
     errors.push("missing JSON-LD metadata");
 } else {
     try {
-        JSON.parse(structuredData[1]);
+        const parsed = JSON.parse(structuredData[1]);
+        if (!Array.isArray(parsed["@graph"]) || parsed["@graph"].length < 3) {
+            errors.push("JSON-LD @graph must contain WebSite, ProfilePage, Person, and ScholarlyArticle nodes");
+        }
     } catch (error) {
         errors.push(`invalid JSON-LD metadata: ${error.message}`);
     }
@@ -290,6 +321,6 @@ if (errors.length > 0) {
     process.exitCode = 1;
 } else {
     console.log(
-        `Site validation passed (${new Set(localReferences).size} local references, ${ids.length} unique IDs, data schema valid).`,
+        `Site validation passed (${checkedLocalFiles.size} local files, ${ids.length} unique IDs, SEO/GEO outputs valid).`,
     );
 }

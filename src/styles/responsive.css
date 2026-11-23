@@ -1,0 +1,125 @@
+/* Responsive breakpoints, reduced motion, and print stylesheet. */
+
+/* Keep the side-navigation layout at full content width before it becomes a top bar. */
+@media (min-width: 1171px) and (max-width: 1340px) {
+  .page-shell { width: min(940px, calc(100% - 232px)); margin-right: auto; margin-left: 200px; }
+}
+
+@media (max-width: 1170px) {
+  .page-shell { width: min(940px, calc(100% - 64px)); padding-top: 40px; }
+  .section-nav {
+    position: sticky;
+    top: 0;
+    left: auto;
+    width: 100%;
+    transform: none;
+    background: color-mix(in srgb, var(--bg-primary) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .section-nav__inner { display: flex; align-items: center; gap: 14px; max-width: 1004px; margin: 0 auto; padding: 0 28px; }
+  .section-nav__label { margin: 0; flex-shrink: 0; }
+  .section-nav__track { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .section-nav.can-scroll-next .section-nav__track {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 30px), transparent 100%);
+  }
+  .section-nav.can-scroll-prev:not(.can-scroll-next) .section-nav__track {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30px, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 30px, #000 100%);
+  }
+  .section-nav.can-scroll-prev.can-scroll-next .section-nav__track {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%);
+  }
+  .section-nav__track::-webkit-scrollbar { display: none; }
+  .section-nav__track::before { display: none; }
+  .section-nav__list { display: flex; width: max-content; }
+  .section-nav__link { padding: 16px 11px; white-space: nowrap; }
+  .section-nav__link:hover, .section-nav__link.is-active { transform: none; }
+  .section-nav__indicator {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: var(--indicator-width);
+    transform: translateX(var(--indicator-x));
+    transition: width var(--motion-fast) ease, transform var(--motion-medium) var(--ease-out);
+  }
+  .theme-toggle {
+    margin: 0;
+    flex-shrink: 0;
+    padding: 7px 11px;
+  }
+  .page-section { scroll-margin-top: 88px; }
+  .news-list li, .paper-row, .record-row { margin-left: 0; margin-right: 0; }
+}
+
+@media (max-width: 850px) {
+  .profile { grid-template-columns: minmax(0, 1fr) 210px; gap: 28px; }
+  .avatar-frame { border-radius: 40px; }
+  .avatar { border-radius: 36px; }
+  .name { gap: 9px; }
+  .chinese-name { font-size: var(--font-size-heading); }
+  .paper-row { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; padding: 20px 12px; }
+  .record-row { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 15px 12px; }
+  .record-logo { width: 96px; height: 56px; padding: 7px 10px; }
+}
+
+@media (max-width: 640px) {
+  .page-shell { width: calc(100% - 32px); padding-top: 26px; }
+  .section-nav__inner { padding: 0 14px; gap: 10px; }
+  .section-nav__label { display: none; }
+  .section-nav__link { padding: 15px 10px; }
+  .theme-toggle { padding: 7px; border-radius: 999px; }
+  .theme-toggle__label { display: none; }
+  .page-section { scroll-margin-top: 90px; margin-top: 40px; }
+  .profile { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 0; }
+  .profile-portrait { order: -1; align-self: center; width: 204px; margin: 0 0 24px; }
+  .name { justify-content: center; gap: 10px; font-size: var(--font-size-heading); margin-bottom: 14px; }
+  .name-divider { font-size: var(--font-size-icon); }
+  .chinese-name { font-size: var(--font-size-heading); }
+  .profile-tags { justify-content: center; margin-bottom: 18px; }
+  .profile-links { gap: 8px; justify-content: flex-start; }
+  .profile-link { padding: 8px 13px; font-size: var(--font-size-xs); }
+  .section-heading { margin-bottom: 14px; }
+  .news-list li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 10px 4px; }
+  .news-list li:not([hidden]) ~ li:not([hidden])::before,
+  .paper-row:not([hidden]) ~ .paper-row:not([hidden])::before,
+  .record-row:not([hidden]) ~ .record-row:not([hidden])::before { left: 4px; right: 4px; }
+  .research-toggle { padding: 6px 12px; }
+  .paper-row { grid-template-columns: 1fr; gap: 16px; padding: 18px 6px; }
+  .papertitle { line-height: 1.46; }
+  .paper-links-group { gap: 7px; }
+  .record-row { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 14px 6px; align-items: start; }
+  .record-logo { width: 76px; height: 48px; padding: 6px 8px; border-radius: 10px; margin-top: 2px; }
+  .record-logo--square img { max-height: 34px; max-width: 34px; }
+  .record-logo--landscape img { max-height: 32px; max-width: 58px; }
+  .record-logo--wide img { max-height: 28px; max-width: 60px; }
+  .record-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .record-heading, .record-meta { display: contents; }
+  .record-title { order: 1; font-size: 16px; }
+  .record-details { order: 2; }
+  .record-date { order: 3; text-align: left; }
+  .record-location { order: 4; text-align: left; }
+  .site-footer { padding: 20px 0 32px; }
+  .figure-dialog { padding: 46px 12px 18px; }
+}
+
+@media (max-width: 360px) {
+  .name { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .01ms !important; }
+}
+
+@media print {
+  .section-nav, .skip-link, .back-top, .figure-dialog, .research-toggle, .scroll-progress, .toast, .bibtex-panel, .bibtex-toggle, .profile-copy-btn { display: none !important; }
+  .page-shell { width: 100%; padding-top: 0; }
+  .page-section { margin-top: 24px; }
+  .paper-row, .record-row { break-inside: avoid; margin-left: 0; margin-right: 0; }
+}

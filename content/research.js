@@ -6,6 +6,7 @@ window.HOMEPAGE_DATA.research = [
         imageHeight: 1110,
         title: "ProgramGym: Scaling Training Environments for Long-Horizon Program Reproduction Agents",
         url: "https://arxiv.org/abs/2610.13395",
+        year: 2026,
         authors:
             'Chengyi Yang*, Renxu Bao*, <span class="author-self">Jue Hou</span>*, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†',
         venue: "arXiv preprint arXiv:2610.13395",
@@ -42,6 +43,7 @@ window.HOMEPAGE_DATA.research = [
         imageHeight: 1080,
         title: "AirNav: A Large-Scale UAV Vision-and-Language Navigation Dataset with Natural and Diverse Instructions",
         url: "https://arxiv.org/abs/2601.03707",
+        year: 2026,
         authors:
             'Hengxing Cai*, Yijie Rao*, Ligang Huang, Zanyang Zhong, Jinhan Dong, Jingjun Tan, Changhao Nai, <span class="author-self">Jue Hou</span>, Wenhao Lu, Renxin Zhong†',
         venue: "arXiv preprint arXiv:2601.03707",
@@ -78,6 +80,7 @@ window.HOMEPAGE_DATA.research = [
         imageHeight: 828,
         title: "MppReasoner: Reasoning-Enhanced Large Language Models for Molecular Property Prediction",
         url: "https://aclanthology.org/2026.findings-emnlp.1796/",
+        year: 2026,
         authors:
             'Jiaxi Zhuang*, Yaorui Shi*, <span class="author-self">Jue Hou</span>*, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†',
         venue: "Findings of the Association for Computational Linguistics: EMNLP 2026",
@@ -109,6 +112,7 @@ window.HOMEPAGE_DATA.research = [
         imageHeight: 716,
         title: "MM-R5: MultiModal Reasoning-Enhanced ReRanker via Reinforcement Learning for Document Retrieval",
         url: "https://arxiv.org/abs/2506.12364",
+        year: 2025,
         authors:
             'Mingjun Xu*, Jinhan Dong*, <span class="author-self">Jue Hou</span>*, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†',
         venue: "arXiv preprint arXiv:2506.12364",
@@ -145,6 +149,7 @@ window.HOMEPAGE_DATA.research = [
         imageHeight: 588,
         title: "Doc2SAR: A Synergistic Framework for High-Fidelity Extraction of Structure-Activity Relationships from Scientific Documents",
         url: "https://arxiv.org/abs/2506.21625",
+        year: 2025,
         authors:
             'Jiaxi Zhuang*, Kangning Li*, <span class="author-self">Jue Hou</span>, Mingjun Xu, Zhifeng Gao, Hengxing Cai†',
         venue: "arXiv preprint arXiv:2506.21625",

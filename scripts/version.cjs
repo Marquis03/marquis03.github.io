@@ -2,21 +2,33 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const runtimeFiles = [
-    "data/organization.js",
-    "data/profile.js",
-    "data/news.js",
-    "data/research.js",
-    "data/competition.js",
-    "data/education.js",
-    "data/experience.js",
-    "render-templates.js",
-    "render-content.js",
-    "navigation.js",
-    "interactions.js",
+const contentFiles = [
+    "content/site.js",
+    "content/organizations.js",
+    "content/profile.js",
+    "content/news.js",
+    "content/research.js",
+    "content/education.js",
+    "content/experience.js",
+    "content/competitions.js",
 ];
 
-const versionedEntryFiles = [...runtimeFiles, "stylesheet.css"];
+const styleFiles = [
+    "src/styles/tokens.css",
+    "src/styles/base.css",
+    "src/styles/components.css",
+    "src/styles/responsive.css",
+];
+
+const scriptFiles = [
+    "src/templates/renderers.js",
+    "src/scripts/app.js",
+    "src/scripts/navigation.js",
+    "src/scripts/interactions.js",
+];
+
+const runtimeScripts = [...contentFiles, ...scriptFiles];
+const versionedEntryFiles = [...runtimeScripts, ...styleFiles];
 
 function listFilesRecursively(directory) {
     if (!fs.existsSync(directory)) return [];
@@ -51,13 +63,16 @@ function calculateRuntimeVersion(projectRoot) {
     return hash.digest("hex").slice(0, 12);
 }
 
+function escapeRegex(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function versionRuntimeReferences(document, projectRoot) {
     const version = calculateRuntimeVersion(projectRoot);
 
-    for (const relativePath of runtimeFiles) {
-        const escapedPath = relativePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    for (const relativePath of runtimeScripts) {
         const pattern = new RegExp(
-            `(\\bsrc=")${escapedPath}(?:\\?v=[^"]*)?(")`,
+            `(\\bsrc=")${escapeRegex(relativePath)}(?:\\?v=[^"]*)?(")`,
             "g",
         );
         let replacements = 0;
@@ -69,15 +84,29 @@ function versionRuntimeReferences(document, projectRoot) {
 
         if (replacements !== 1) {
             throw new Error(
-                `Expected one runtime script reference for ${relativePath}, found ${replacements}.`,
+                `Expected one script reference for ${relativePath}, found ${replacements}.`,
             );
         }
     }
 
-    document = document.replace(
-        /(\bhref=")stylesheet\.css(?:\?v=[^"]*)?(")/g,
-        `$1stylesheet.css?v=${version}$2`,
-    );
+    for (const relativePath of styleFiles) {
+        const pattern = new RegExp(
+            `(\\bhref=")${escapeRegex(relativePath)}(?:\\?v=[^"]*)?(")`,
+            "g",
+        );
+        let replacements = 0;
+
+        document = document.replace(pattern, (_match, prefix, suffix) => {
+            replacements += 1;
+            return `${prefix}${relativePath}?v=${version}${suffix}`;
+        });
+
+        if (replacements !== 1) {
+            throw new Error(
+                `Expected one stylesheet reference for ${relativePath}, found ${replacements}.`,
+            );
+        }
+    }
 
     document = document.replace(
         /(\b(?:href|src)=")(assets\/[^"?#]+)(?:\?v=[^"#]*)?(")/g,
@@ -89,7 +118,9 @@ function versionRuntimeReferences(document, projectRoot) {
 
 module.exports = {
     calculateRuntimeVersion,
-    runtimeFiles,
-    versionedEntryFiles,
+    contentFiles,
+    runtimeScripts,
+    scriptFiles,
+    styleFiles,
     versionRuntimeReferences,
 };

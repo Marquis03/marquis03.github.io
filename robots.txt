@@ -1,0 +1,6 @@
+# Search engines and AI answer engines are welcome to index this academic homepage.
+User-agent: *
+Allow: /
+
+Sitemap: https://marquis03.github.io/sitemap.xml
+# LLM-friendly structured profile: https://marquis03.github.io/llms.txt

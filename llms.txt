@@ -1,0 +1,61 @@
+# Jue Hou (侯爵)
+
+> Jue Hou — M.Eng. student in Artificial Intelligence at Xiamen University and Model Optimization Intern at Unisound, researching LLM reasoning and agentic reinforcement learning.
+
+## Overview
+- Canonical Homepage: https://marquis03.github.io/
+- Current Role: M.Eng. Student in Electronic Information, specializing in Artificial Intelligence at Xiamen University (https://www.xmu.edu.cn/)
+- Advisor: Prof. Jinsong Su (https://scholar.google.com/citations?user=w6qCk3sAAAAJ)
+- Current Internship: Model Optimization Intern (Code Agent) at Unisound AI Technology Co., Ltd. (https://www.unisound.com/), Xiamen
+- Research Interests: LLM Reasoning, Agentic RL, Code Agents, Multimodal Retrieval
+
+## Contact & Profiles
+- Email: mailto:marquis03@qq.com
+- GitHub: https://github.com/Marquis03
+- Google Scholar: https://scholar.google.com/citations?user=GoceuAsAAAAJ
+- Semantic Scholar: https://www.semanticscholar.org/author/Jue-Hou/2367598435
+
+## Publications
+- **ProgramGym: Scaling Training Environments for Long-Horizon Program Reproduction Agents** *(Selected)*
+  - Authors: Chengyi Yang*, Renxu Bao*, Jue Hou*, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†
+  - Venue: arXiv preprint arXiv:2610.13395
+  - Links: [arXiv](https://arxiv.org/abs/2610.13395) | [Hugging Face](https://huggingface.co/ProgramGym) | [Project](https://programgym.github.io/)
+- **AirNav: A Large-Scale UAV Vision-and-Language Navigation Dataset with Natural and Diverse Instructions**
+  - Authors: Hengxing Cai*, Yijie Rao*, Ligang Huang, Zanyang Zhong, Jinhan Dong, Jingjun Tan, Changhao Nai, Jue Hou, Wenhao Lu, Renxin Zhong†
+  - Venue: arXiv preprint arXiv:2601.03707
+  - Links: [arXiv](https://arxiv.org/abs/2601.03707) | [GitHub](https://github.com/nopride03/AirNav) | [Hugging Face](https://huggingface.co/datasets/dpairnav/AirNav)
+- **MppReasoner: Reasoning-Enhanced Large Language Models for Molecular Property Prediction** *(Selected)*
+  - Authors: Jiaxi Zhuang*, Yaorui Shi*, Jue Hou*, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†
+  - Venue: Findings of the Association for Computational Linguistics: EMNLP 2026
+  - Links: [ACL Anthology](https://aclanthology.org/2026.findings-emnlp.1796/) | [GitHub](https://github.com/Jesse-zjx/MPPReasoner)
+- **MM-R5: MultiModal Reasoning-Enhanced ReRanker via Reinforcement Learning for Document Retrieval** *(Selected)*
+  - Authors: Mingjun Xu*, Jinhan Dong*, Jue Hou*, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†
+  - Venue: arXiv preprint arXiv:2506.12364
+  - Links: [arXiv](https://arxiv.org/abs/2506.12364) | [GitHub](https://github.com/i2vec/MM-R5) | [Hugging Face](https://huggingface.co/i2vec/MM-R5)
+- **Doc2SAR: A Synergistic Framework for High-Fidelity Extraction of Structure-Activity Relationships from Scientific Documents**
+  - Authors: Jiaxi Zhuang*, Kangning Li*, Jue Hou, Mingjun Xu, Zhifeng Gao, Hengxing Cai†
+  - Venue: arXiv preprint arXiv:2506.21625
+  - Links: [arXiv](https://arxiv.org/abs/2506.21625) | [GitHub](https://github.com/Jesse-zjx/Doc2SAR)
+
+## Education
+- **Xiamen University** (2025.09 – Present, Xiamen): M.Eng. in Electronic Information (Artificial Intelligence)
+- **Southwestern University of Finance and Economics** (2021.09 – 2025.06, Chengdu): B.Eng. in Artificial Intelligence (Guanghua Experimental Class in Intelligent Finance)
+
+## Experience
+- **Unisound AI Technology Co., Ltd.** (2026.05 – Present, Xiamen): Model Optimization Intern (Code Agent)
+- **DP Technology** (2025.02 – 2026.05, Beijing / Remote): LLM Algorithm Intern
+
+## Selected Honors & Competitions
+- **iFLYTEK AI Developer Competition — Domain Term Translation Challenge** (2025.11): Second Place · 2nd of 120 · Top 1.7% · CNY 3,000
+- **AFAC2025 — Compression of Long Chain-of-Thought in the Financial Field** (2025.08): Rookie Award · 8th of 1,056 · Top 0.76% · CNY 5,000
+- **The 2nd World AI4S Prize — Market Game and Price Prediction** (2024.11): Honorable Mention · 8th of 2,551 · Top 0.31% · CNY 2,500
+- **Global Intelligent Vehicle AI Challenge — Intelligent Driving Vehicle Virtual Simulation Video Data Understanding** (2023.12): Merit Award · 7th of 1,843 · Top 0.38% · CNY 5,000
+- **CFFF Prize — Metal-Organic Framework Materials Synthesis Conditions Prediction** (2023.12): Honorable Mention · 10th of 2,117 · Top 0.47% · CNY 2,500
+- **ICPC Asia Xi’an Regional Contest** (2023.10): Bronze Medal
+
+## Recent News
+- 2026.05: Started my internship at Unisound in Xiamen, working on Code Agent optimization.
+- 2025.11: Won Second Place in the iFLYTEK AI Developer Competition — Domain Term Translation Challenge.
+- 2025.09: Started my M.Eng. in Electronic Information, specializing in Artificial Intelligence at XMU.
+- 2025.08: Received the Rookie Award in AFAC2025 — Financial Long Chain-of-Thought Compression.
+- 2025.06: Graduated from SWUFE with a B.Eng. in Artificial Intelligence.

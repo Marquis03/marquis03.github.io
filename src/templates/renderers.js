@@ -22,11 +22,11 @@
     const ICONS = {
         copy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
         zoom: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
-        quote: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>',
         bibtex: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>',
         medal: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8.5 8.5 6 2h12l-2.5 6.5"/><path d="M12 11.5v5"/><path d="M10.5 13l1.5-1.5"/></svg>',
         rank: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
         bonus: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>',
+        chevronUp: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
     };
 
     function setAssetVersion(value) {
@@ -56,7 +56,7 @@
         return escapeAttribute(assetUrl(value));
     }
 
-    // Rich HTML fields are authored in data files. Only their local asset URLs
+    // Rich HTML fields are authored in content files. Only their local asset URLs
     // are rewritten here; all other values use the escaping helpers above.
     function trustedHtml(value) {
         return String(value).replace(
@@ -82,6 +82,25 @@
         if (medal === "🥈") return "silver";
         if (medal === "🥉") return "bronze";
         return "award";
+    }
+
+    function navigationList(siteData) {
+        return siteData.navigation
+            .map(
+                (item) =>
+                    `<li><a class="section-nav__link" href="#${escapeAttribute(item.id)}">${escapeText(item.label)}</a></li>`,
+            )
+            .join("\n");
+    }
+
+    function footer(siteData) {
+        return `
+      <p class="site-footer__meta">${escapeText(siteData.footer.copyright)}</p>
+      <a class="back-top" href="#about" aria-label="Back to top" title="Back to top">
+        ${ICONS.chevronUp}
+        <span>Top</span>
+      </a>
+    `;
     }
 
     function profileLinkMarkup(link) {
@@ -385,7 +404,9 @@
 
     return {
         competitions,
+        footer,
         institutions,
+        navigationList,
         news,
         profile,
         research,

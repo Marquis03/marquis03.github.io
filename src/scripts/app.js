@@ -1,4 +1,4 @@
-(function renderHomepage() {
+(function mountHomepage() {
     const data = window.HOMEPAGE_DATA || {};
     const renderers = window.HOMEPAGE_RENDERERS;
 
@@ -11,18 +11,18 @@
         return document.getElementById(id);
     }
 
-    function renderSafely(sectionId, dataKey, render) {
-        const section = byId(sectionId);
+    function renderSafely(elementId, dataKey, render) {
+        const element = byId(elementId);
         const sectionData = data[dataKey];
-        if (!section || sectionData === undefined || sectionData === null) {
+        if (!element || sectionData === undefined || sectionData === null) {
             console.warn("Missing homepage data:", dataKey);
             return;
         }
 
         try {
-            section.innerHTML = render(sectionData);
+            element.innerHTML = render(sectionData);
         } catch (error) {
-            console.error("Failed to render homepage section:", sectionId, error);
+            console.error("Failed to render homepage section:", elementId, error);
         }
     }
 
@@ -60,6 +60,7 @@
         });
     }
 
+    renderSafely("section-nav-list", "site", renderers.navigationList);
     renderSafely("about", "profile", renderers.profile);
     renderSafely("news", "news", (newsData) =>
         renderers.news(newsData, { enhanced: true }),
@@ -67,14 +68,15 @@
     renderSafely("research", "research", (entries) =>
         renderers.research(entries, { enhanced: true }),
     );
-    renderSafely("competition", "competitions", (entries) =>
-        renderers.competitions(entries, { enhanced: true }),
-    );
     renderSafely("education", "education", (entries) =>
         renderers.institutions(entries, "Education", "education-list"),
     );
     renderSafely("experience", "experience", (entries) =>
         renderers.institutions(entries, "Experience", "experience-list"),
     );
+    renderSafely("competition", "competitions", (entries) =>
+        renderers.competitions(entries, { enhanced: true }),
+    );
+    renderSafely("site-footer", "site", renderers.footer);
     configureLinkTargets();
 })();

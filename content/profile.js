@@ -9,6 +9,8 @@ const organizationLink = (organization, label = organization.name) =>
 
 window.HOMEPAGE_DATA.profile = {
     name: "Jue Hou",
+    givenName: "Jue",
+    familyName: "Hou",
     chineseName: "侯爵",
     avatar: "assets/images/avatar.jpg",
     avatarAlt: "Portrait of Jue Hou",
@@ -22,11 +24,12 @@ window.HOMEPAGE_DATA.profile = {
         "Multimodal Retrieval",
     ],
     metadata: {
-        siteUrl: "https://marquis03.github.io/",
-        description:
-            "Jue Hou — M.Eng. student in Artificial Intelligence at Xiamen University and Model Optimization Intern at Unisound, researching LLM reasoning and agentic reinforcement learning.",
         jobTitle:
             "M.Eng. Student in Electronic Information, specializing in Artificial Intelligence",
+        advisor: {
+            name: "Prof. Jinsong Su",
+            url: "https://scholar.google.com/citations?user=w6qCk3sAAAAJ",
+        },
         affiliation: {
             name: xmu.name,
             url: xmu.url,

@@ -1,0 +1,455 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const {
+    calculateRuntimeVersion,
+    contentFiles,
+    versionRuntimeReferences,
+} = require("./version.cjs");
+
+const projectRoot = path.resolve(__dirname, "..");
+const indexPath = path.join(projectRoot, "index.html");
+const sitemapPath = path.join(projectRoot, "sitemap.xml");
+const robotsPath = path.join(projectRoot, "robots.txt");
+const llmsPath = path.join(projectRoot, "llms.txt");
+
+function loadHomepageData() {
+    const context = vm.createContext({ window: {} });
+
+    for (const relativePath of contentFiles) {
+        const filePath = path.join(projectRoot, relativePath);
+        const source = fs.readFileSync(filePath, "utf8");
+        vm.runInContext(source, context, { filename: filePath });
+    }
+
+    return context.window.HOMEPAGE_DATA;
+}
+
+function stripHtml(value) {
+    return String(value)
+        .replace(/<br\s*\/?>/gi, " ")
+        .replace(/<[^>]+>/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function indentBlock(html, indentation) {
+    const lines = html
+        .replace(/^\s*\n/, "")
+        .replace(/\n\s*$/, "")
+        .split("\n");
+    const nonEmptyLines = lines.filter((line) => line.trim().length > 0);
+    const minimumIndent = Math.min(
+        ...nonEmptyLines.map((line) => line.match(/^\s*/)[0].length),
+    );
+
+    return lines
+        .map((line) =>
+            line.trim().length > 0
+                ? indentation + line.slice(minimumIndent)
+                : "",
+        )
+        .join("\n");
+}
+
+function replaceGeneratedBlock(document, sectionId, html, indentation = "      ") {
+    const startMarker = `<!-- STATIC-CONTENT:${sectionId}:START -->`;
+    const endMarker = `<!-- STATIC-CONTENT:${sectionId}:END -->`;
+    const start = document.indexOf(startMarker);
+    const end = document.indexOf(endMarker);
+
+    if (start === -1 || end === -1 || end < start) {
+        throw new Error(`Missing static-content markers for ${sectionId}.`);
+    }
+
+    const contentStart = start + startMarker.length;
+    const generated = `\n${indentBlock(html, indentation)}\n${indentation}`;
+    return document.slice(0, contentStart) + generated + document.slice(end);
+}
+
+function escapeAttribute(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+}
+
+function parseAuthors(authorsHtml, selfName, personId) {
+    return stripHtml(authorsHtml)
+        .split(",")
+        .map((name) => name.replace(/[*†]/g, "").trim())
+        .filter(Boolean)
+        .map((name) =>
+            name === selfName
+                ? { "@id": personId }
+                : { "@type": "Person", name },
+        );
+}
+
+function buildStructuredData(data, version) {
+    const siteUrl = new URL(data.site.url).href;
+    const personId = `${siteUrl}#person`;
+    const websiteId = `${siteUrl}#website`;
+    const profilePageId = `${siteUrl}#profilepage`;
+    const profile = data.profile;
+    const metadata = profile.metadata;
+    const imageUrl = new URL(profile.avatar, siteUrl);
+    imageUrl.searchParams.set("v", version);
+
+    const email = profile.links.find((link) => link.url.startsWith("mailto:"));
+    const sameAs = profile.links
+        .map((link) => link.url)
+        .filter((url) => /^https?:\/\//i.test(url));
+
+    const awards = data.competitions
+        .filter((item) => item.selected)
+        .map((item) =>
+            [item.result, item.name, item.rank ? `(${item.rank})` : ""]
+                .filter(Boolean)
+                .join(" — "),
+        );
+
+    const personNode = {
+        "@type": "Person",
+        "@id": personId,
+        name: profile.name,
+        ...(profile.givenName ? { givenName: profile.givenName } : {}),
+        ...(profile.familyName ? { familyName: profile.familyName } : {}),
+        alternateName: profile.chineseName,
+        url: siteUrl,
+        image: imageUrl.href,
+        description: data.site.description,
+        ...(email ? { email: email.url } : {}),
+        jobTitle: metadata.jobTitle,
+        ...(Array.isArray(profile.interests) && profile.interests.length > 0
+            ? { knowsAbout: profile.interests }
+            : {}),
+        affiliation: {
+            "@type": "CollegeOrUniversity",
+            ...metadata.affiliation,
+        },
+        worksFor: {
+            "@type": "Organization",
+            ...metadata.worksFor,
+        },
+        hasOccupation: {
+            "@type": "Occupation",
+            name: metadata.occupation.name,
+            occupationLocation: {
+                "@type": "City",
+                name: metadata.occupation.location,
+            },
+        },
+        alumniOf: {
+            "@type": "CollegeOrUniversity",
+            ...metadata.alumniOf,
+        },
+        ...(awards.length > 0 ? { award: awards } : {}),
+        sameAs,
+    };
+
+    const websiteNode = {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: data.site.title,
+        url: siteUrl,
+        inLanguage: data.site.language || "en",
+        publisher: { "@id": personId },
+    };
+
+    const profilePageNode = {
+        "@type": "ProfilePage",
+        "@id": profilePageId,
+        url: siteUrl,
+        name: data.site.title,
+        description: data.site.description,
+        inLanguage: data.site.language || "en",
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": personId },
+    };
+
+    const articleNodes = data.research.map((paper, index) => {
+        const paperImageUrl = new URL(paper.image, siteUrl);
+        paperImageUrl.searchParams.set("v", version);
+        const externalLinks = paper.links
+            .map((link) => link.url)
+            .filter((url) => /^https?:\/\//i.test(url) && url !== paper.url);
+
+        return {
+            "@type": "ScholarlyArticle",
+            "@id": `${siteUrl}#paper-${index + 1}`,
+            headline: paper.title,
+            name: paper.title,
+            url: paper.url,
+            image: paperImageUrl.href,
+            ...(paper.year ? { datePublished: String(paper.year) } : {}),
+            author: parseAuthors(paper.authors, profile.name, personId),
+            isPartOf: {
+                "@type":
+                    paper.venueType === "conference"
+                        ? "PublicationEvent"
+                        : "Periodical",
+                name: paper.venue,
+            },
+            ...(externalLinks.length > 0 ? { sameAs: externalLinks } : {}),
+        };
+    });
+
+    return {
+        "@context": "https://schema.org",
+        "@graph": [websiteNode, profilePageNode, personNode, ...articleNodes],
+    };
+}
+
+function renderMetadata(data, version) {
+    const site = data.site;
+    const profile = data.profile;
+    const siteUrl = new URL(site.url).href;
+    const title = site.title;
+    const imageUrl = new URL(profile.avatar, siteUrl);
+    imageUrl.searchParams.set("v", version);
+    const structuredData = JSON.stringify(
+        buildStructuredData(data, version),
+        null,
+        2,
+    ).replaceAll("<", "\\u003c");
+
+    return `<meta name="author" content="${escapeAttribute(title)}">
+<meta name="description" content="${escapeAttribute(site.description)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>${escapeAttribute(title)}</title>
+<link rel="canonical" href="${escapeAttribute(siteUrl)}">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly academic profile">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="${escapeAttribute(title)}">
+<meta property="og:title" content="${escapeAttribute(title)}">
+<meta property="og:description" content="${escapeAttribute(site.description)}">
+<meta property="og:url" content="${escapeAttribute(siteUrl)}">
+<meta property="og:image" content="${escapeAttribute(imageUrl.href)}">
+<meta property="og:image:width" content="${profile.avatarWidth}">
+<meta property="og:image:height" content="${profile.avatarHeight}">
+<meta property="og:image:alt" content="${escapeAttribute(profile.avatarAlt)}">
+<meta property="og:locale" content="${escapeAttribute(site.locale || "en_US")}">
+${profile.givenName ? `<meta property="profile:first_name" content="${escapeAttribute(profile.givenName)}">\n` : ""}${profile.familyName ? `<meta property="profile:last_name" content="${escapeAttribute(profile.familyName)}">\n` : ""}<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${escapeAttribute(title)}">
+<meta name="twitter:description" content="${escapeAttribute(site.description)}">
+<meta name="twitter:image" content="${escapeAttribute(imageUrl.href)}">
+<meta name="twitter:image:alt" content="${escapeAttribute(profile.avatarAlt)}">
+<script type="application/ld+json">
+${structuredData}
+</script>`;
+}
+
+function renderSitemap(siteUrl) {
+    const homepageUrl = new URL(siteUrl).href;
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${escapeAttribute(homepageUrl)}</loc>
+  </url>
+</urlset>
+`;
+}
+
+function renderRobots(siteUrl) {
+    const canonicalRoot = new URL(siteUrl).href;
+    const sitemapUrl = new URL("sitemap.xml", canonicalRoot).href;
+    const llmsUrl = new URL("llms.txt", canonicalRoot).href;
+
+    return `# Search engines and AI answer engines are welcome to index this academic homepage.
+User-agent: *
+Allow: /
+
+Sitemap: ${sitemapUrl}
+# LLM-friendly structured profile: ${llmsUrl}
+`;
+}
+
+function renderLlmsTxt(data) {
+    const siteUrl = new URL(data.site.url).href;
+    const profile = data.profile;
+    const metadata = profile.metadata;
+    const orderedCompetitions = data.competitions
+        .slice()
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+    const lines = [
+        `# ${profile.name} (${profile.chineseName})`,
+        "",
+        `> ${data.site.description}`,
+        "",
+        "## Overview",
+        `- Canonical Homepage: ${siteUrl}`,
+        `- Current Role: ${metadata.jobTitle} at ${metadata.affiliation.name} (${metadata.affiliation.url})`,
+        ...(metadata.advisor
+            ? [`- Advisor: ${metadata.advisor.name} (${metadata.advisor.url})`]
+            : []),
+        `- Current Internship: ${metadata.occupation.name} at ${metadata.worksFor.name} (${metadata.worksFor.url}), ${metadata.occupation.location}`,
+        ...(Array.isArray(profile.interests) && profile.interests.length > 0
+            ? [`- Research Interests: ${profile.interests.join(", ")}`]
+            : []),
+        "",
+        "## Contact & Profiles",
+        ...profile.links.map((link) => `- ${link.label}: ${link.url}`),
+        "",
+        "## Publications",
+        ...data.research.flatMap((paper) => {
+            const linksSummary = paper.links
+                .map((link) => `[${link.label}](${link.url})`)
+                .join(" | ");
+            return [
+                `- **${paper.title}**${paper.selected ? " *(Selected)*" : ""}`,
+                `  - Authors: ${stripHtml(paper.authors)}`,
+                `  - Venue: ${paper.venue}`,
+                `  - Links: ${linksSummary}`,
+            ];
+        }),
+        "",
+        "## Education",
+        ...data.education.map(
+            (item) =>
+                `- **${item.institution}** (${item.period}, ${item.location}): ${item.detail}`,
+        ),
+        "",
+        "## Experience",
+        ...data.experience.map(
+            (item) =>
+                `- **${item.institution}** (${item.period}, ${item.location}): ${item.detail}`,
+        ),
+        "",
+        "## Selected Honors & Competitions",
+        ...orderedCompetitions
+            .filter((item) => item.selected)
+            .map((item) => {
+                const details = [item.result, item.rank, item.bonus]
+                    .filter(Boolean)
+                    .join(" · ");
+                return `- **${item.name}** (${item.date}): ${details}`;
+            }),
+        "",
+        "## Recent News",
+        ...data.news.entries
+            .slice(0, Math.max(data.news.visibleCount, 5))
+            .map((item) => `- ${item.date}: ${stripHtml(item.content)}`),
+        "",
+    ];
+
+    return lines.join("\n");
+}
+
+function replaceMetadataBlock(document, html) {
+    const startMarker = "<!-- STATIC-METADATA:START -->";
+    const endMarker = "<!-- STATIC-METADATA:END -->";
+    const start = document.indexOf(startMarker);
+    const end = document.indexOf(endMarker);
+
+    if (start === -1 || end === -1 || end < start) {
+        throw new Error("Missing static metadata markers.");
+    }
+
+    const contentStart = start + startMarker.length;
+    const generated = `\n${indentBlock(html, "  ")}\n  `;
+    return document.slice(0, contentStart) + generated + document.slice(end);
+}
+
+function readIfExists(filePath) {
+    return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function build() {
+    const data = loadHomepageData();
+    const renderers = require(path.join(projectRoot, "src", "templates", "renderers.js"));
+    const currentVersion = calculateRuntimeVersion(projectRoot);
+    renderers.setAssetVersion(currentVersion);
+
+    const blocks = [
+        ["nav", renderers.navigationList(data.site), "          "],
+        ["about", renderers.profile(data.profile), "      "],
+        ["news", renderers.news(data.news, { enhanced: false }), "      "],
+        ["research", renderers.research(data.research, { enhanced: false }), "      "],
+        [
+            "education",
+            renderers.institutions(data.education, "Education", "education-list"),
+            "      ",
+        ],
+        [
+            "experience",
+            renderers.institutions(data.experience, "Experience", "experience-list"),
+            "      ",
+        ],
+        [
+            "competitions",
+            renderers.competitions(data.competitions, { enhanced: false }),
+            "      ",
+        ],
+        ["footer", renderers.footer(data.site), "      "],
+    ];
+
+    const originalIndex = readIfExists(indexPath);
+    const withMetadata = replaceMetadataBlock(
+        originalIndex,
+        renderMetadata(data, currentVersion),
+    );
+    const withContent = blocks.reduce(
+        (document, [sectionId, html, indent]) =>
+            replaceGeneratedBlock(document, sectionId, html, indent),
+        withMetadata,
+    );
+    const { document: generatedIndex, version } = versionRuntimeReferences(
+        withContent,
+        projectRoot,
+    );
+
+    const targets = [
+        { filePath: indexPath, expected: generatedIndex, current: originalIndex },
+        {
+            filePath: sitemapPath,
+            expected: renderSitemap(data.site.url),
+            current: readIfExists(sitemapPath),
+        },
+        {
+            filePath: robotsPath,
+            expected: renderRobots(data.site.url),
+            current: readIfExists(robotsPath),
+        },
+        {
+            filePath: llmsPath,
+            expected: renderLlmsTxt(data),
+            current: readIfExists(llmsPath),
+        },
+    ];
+
+    const outdated = targets.filter((target) => target.expected !== target.current);
+
+    if (process.argv.includes("--check")) {
+        if (outdated.length > 0) {
+            const names = outdated
+                .map((target) => path.relative(projectRoot, target.filePath))
+                .join(", ");
+            console.error(
+                `Generated site files are out of date (${names}). Run: node scripts/build.cjs`,
+            );
+            process.exitCode = 1;
+            return;
+        }
+        console.log(
+            `index.html, sitemap.xml, robots.txt, llms.txt, and site version ${version} are up to date.`,
+        );
+        return;
+    }
+
+    if (outdated.length === 0) {
+        console.log("Generated site files are already up to date.");
+        return;
+    }
+
+    for (const target of outdated) {
+        fs.writeFileSync(target.filePath, target.expected, "utf8");
+    }
+    console.log(
+        `Generated static homepage, sitemap, robots.txt, and llms.txt with site version ${version}.`,
+    );
+}
+
+build();
