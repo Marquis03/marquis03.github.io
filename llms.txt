@@ -16,6 +16,10 @@
 - Semantic Scholar: https://www.semanticscholar.org/author/Jue-Hou/2367598435
 
 ## Publications
+- **G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning** *(Selected)*
+  - Authors: Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†
+  - Venue: arXiv preprint arXiv:2611.36935
+  - Links: [arXiv](https://arxiv.org/abs/2611.36935) | [GitHub](https://github.com/XMUDeepLIT/G-Skill) | [Hugging Face](https://huggingface.co/collections/Marquis03/g-skill) | [Project](https://xmudeeplit.github.io/G-Skill/)
 - **ProgramGym: Scaling Training Environments for Long-Horizon Program Reproduction Agents** *(Selected)*
   - Authors: Chengyi Yang*, Renxu Bao*, Jue Hou*, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†
   - Venue: arXiv preprint arXiv:2610.13395

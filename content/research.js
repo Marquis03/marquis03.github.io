@@ -1,5 +1,50 @@
 window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
 window.HOMEPAGE_DATA.research = [
+  {
+        image: "assets/images/publications/G-Skill.png",
+        imageWidth: 1875,
+        imageHeight: 963,
+        title: "G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning",
+        url: "https://arxiv.org/abs/2611.36935",
+        year: 2026,
+        authors:
+            '<span class="author-self">Jue Hou*</span>, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†',
+        venue: "arXiv preprint arXiv:2611.36935",
+        venueShort: "arXiv 2026",
+        venueType: "preprint",
+        bibtex: `@misc{hou2026gskillgraphgroundedskillevolution,
+  title={G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning},
+  author={Jue Hou and Chengyi Yang and Renxu Bao and Zhishang Xiang and Junnan Zhu and Delai Qiu and Yining Wang and Shengping Liu and Jinsong Su},
+  year={2026},
+  eprint={2611.36935},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2611.36935},
+}`,
+        links: [
+            {
+                label: "arXiv",
+                url: "https://arxiv.org/abs/2611.36935",
+                icon: "arxiv.svg",
+            },
+            {
+                label: "GitHub",
+                url: "https://github.com/XMUDeepLIT/G-Skill",
+                icon: "github.svg",
+            },
+            {
+                label: "Hugging Face",
+                url: "https://huggingface.co/collections/Marquis03/g-skill",
+                icon: "huggingface.svg",
+            },
+            {
+                label: "Project",
+                url: "https://xmudeeplit.github.io/G-Skill/",
+                icon: "project.svg",
+            },
+        ],
+        selected: true,
+    },
     {
         image: "assets/images/publications/PBAgent.png",
         imageWidth: 2130,
@@ -8,7 +53,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2610.13395",
         year: 2026,
         authors:
-            'Chengyi Yang*, Renxu Bao*, <span class="author-self">Jue Hou</span>*, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†',
+            'Chengyi Yang*, Renxu Bao*, <span class="author-self">Jue Hou*</span>, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†',
         venue: "arXiv preprint arXiv:2610.13395",
         venueShort: "arXiv 2026",
         venueType: "preprint",
@@ -88,7 +133,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://aclanthology.org/2026.findings-emnlp.1796/",
         year: 2026,
         authors:
-            'Jiaxi Zhuang*, Yaorui Shi*, <span class="author-self">Jue Hou</span>*, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†',
+            'Jiaxi Zhuang*, Yaorui Shi*, <span class="author-self">Jue Hou*</span>, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†',
         venue: "Findings of the Association for Computational Linguistics: EMNLP 2026",
         venueShort: "EMNLP 2026 Findings",
         venueType: "conference",
@@ -141,7 +186,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2506.12364",
         year: 2025,
         authors:
-            'Mingjun Xu*, Jinhan Dong*, <span class="author-self">Jue Hou</span>*, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†',
+            'Mingjun Xu*, Jinhan Dong*, <span class="author-self">Jue Hou*</span>, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†',
         venue: "arXiv preprint arXiv:2506.12364",
         venueShort: "arXiv 2025",
         venueType: "preprint",
