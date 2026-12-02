@@ -17,7 +17,7 @@ window.HOMEPAGE_DATA.organizations = {
         logoHeight: 500,
     },
     unisound: {
-        name: "Unisound AI Technology Co., Ltd.",
+        name: "Unisound",
         shortName: "Unisound",
         url: "https://www.unisound.com/",
         logo: "unisound.svg",
