@@ -8,6 +8,21 @@ window.HOMEPAGE_DATA.news = {
     visibleCount: 3,
     entries: [
         {
+            date: "2026.11",
+            content:
+                'Released <a href="https://arxiv.org/abs/2611.36935"><strong>G-Skill</strong></a>, a graph-grounded skill evolution framework for agentic reinforcement learning, along with <a href="https://github.com/XMUDeepLIT/G-Skill">code</a> and <a href="https://xmudeeplit.github.io/G-Skill/">project page</a>.',
+        },
+        {
+            date: "2026.10",
+            content:
+                'Released <a href="https://arxiv.org/abs/2610.13395"><strong>ProgramGym</strong></a> for scaling training environments of long-horizon program reproduction agents.',
+        },
+        {
+            date: "2026.10",
+            content:
+                'Our paper <a href="https://aclanthology.org/2026.findings-emnlp.1796/"><strong>MppReasoner</strong></a> was published in <strong>Findings of EMNLP 2026</strong>.',
+        },
+        {
             date: "2026.05",
             content:
                 `Started my internship at ${organizationLink(organizations.unisound, organizations.unisound.shortName)} in Xiamen, working on Code Agent optimization.`,
