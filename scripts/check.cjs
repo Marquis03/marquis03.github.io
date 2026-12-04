@@ -1,13 +1,13 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const vm = require("node:vm");
 const {
-    contentFiles,
+    loadHomepageData,
     runtimeScripts,
     styleFiles,
 } = require("./manifest.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
+const templatePath = path.join(projectRoot, "src", "template.html");
 const indexPath = path.join(projectRoot, "index.html");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
 const robotsPath = path.join(projectRoot, "robots.txt");
@@ -19,14 +19,8 @@ const robots = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, "utf8") :
 const llmsTxt = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf8") : "";
 const errors = [];
 
-function loadHomepageData() {
-    const context = vm.createContext({ window: {} });
-    for (const relativePath of contentFiles) {
-        const filePath = path.join(projectRoot, relativePath);
-        const source = fs.readFileSync(filePath, "utf8");
-        vm.runInContext(source, context, { filename: filePath });
-    }
-    return context.window.HOMEPAGE_DATA;
+if (!fs.existsSync(templatePath)) {
+    errors.push("missing source HTML template: src/template.html");
 }
 
 function requireString(value, label) {
@@ -272,6 +266,13 @@ const metadataContent = html
     ?.trim();
 if (!metadataContent) errors.push("missing generated metadata");
 
+if (/\{\{org:[^}]+\}\}/.test(html)) {
+    errors.push("index.html contains unresolved {{org:...}} placeholder");
+}
+if (/\{\{org:[^}]+\}\}/.test(llmsTxt)) {
+    errors.push("llms.txt contains unresolved {{org:...}} placeholder");
+}
+
 if (!sitemap) {
     errors.push("missing sitemap.xml");
 } else if (!sitemap.includes("<loc>https://marquis03.github.io/</loc>")) {
@@ -305,7 +306,7 @@ if (!structuredData) {
 }
 
 try {
-    validateData(loadHomepageData());
+    validateData(loadHomepageData(projectRoot));
 } catch (error) {
     errors.push(`unable to load homepage data: ${error.message}`);
 }

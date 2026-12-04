@@ -1,9 +1,4 @@
 window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
-{
-const organizations = window.HOMEPAGE_DATA.organizations;
-const organizationLink = (organization, label = organization.name) =>
-    `<a class="affiliation-link" href="${organization.url}"${label === organization.name ? "" : ` aria-label="${organization.name}"`}><img src="assets/images/logos/${organization.logo}" alt="" aria-hidden="true" width="${organization.logoWidth}" height="${organization.logoHeight}">${label}</a>`;
-
 window.HOMEPAGE_DATA.news = {
     visibleCount: 3,
     entries: [
@@ -25,7 +20,7 @@ window.HOMEPAGE_DATA.news = {
         {
             date: "2026.05",
             content:
-                `Started my internship at ${organizationLink(organizations.unisound, organizations.unisound.shortName)} in Xiamen, working on Code Agent optimization.`,
+                "Started my internship at {{org:unisound:short}} in Xiamen, working on Code Agent optimization.",
         },
         {
             date: "2025.11",
@@ -35,7 +30,7 @@ window.HOMEPAGE_DATA.news = {
         {
             date: "2025.09",
             content:
-                `Started my M.Eng. in Electronic Information, specializing in Artificial Intelligence at ${organizationLink(organizations.xmu, organizations.xmu.shortName)}.`,
+                "Started my M.Eng. in Electronic Information, specializing in Artificial Intelligence at {{org:xmu:short}}.",
         },
         {
             date: "2025.08",
@@ -45,12 +40,12 @@ window.HOMEPAGE_DATA.news = {
         {
             date: "2025.06",
             content:
-                `Graduated from ${organizationLink(organizations.swufe, organizations.swufe.shortName)} with a B.Eng. in Artificial Intelligence.`,
+                "Graduated from {{org:swufe:short}} with a B.Eng. in Artificial Intelligence.",
         },
         {
             date: "2025.02",
             content:
-                `Started as an LLM Algorithm Intern at ${organizationLink(organizations.dp)}.`,
+                "Started as an LLM Algorithm Intern at {{org:dp}}.",
         },
         {
             date: "2024.11",
@@ -74,4 +69,3 @@ window.HOMEPAGE_DATA.news = {
         },
     ],
 };
-}

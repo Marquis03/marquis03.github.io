@@ -7,15 +7,24 @@
         return;
     }
 
+    const isLocalPreview =
+        window.location.protocol === "file:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1";
+
     function byId(id) {
         return document.getElementById(id);
     }
 
-    function renderSafely(elementId, dataKey, render) {
+    // In production, reuse pre-rendered static HTML to avoid redundant DOM rewrites and reflow.
+    // During local file:// or localhost previews (or if a container is empty), render live from content/*.js.
+    function renderIfNeeded(elementId, dataKey, render) {
         const element = byId(elementId);
         const sectionData = data[dataKey];
         if (!element || sectionData === undefined || sectionData === null) {
-            console.warn("Missing homepage data:", dataKey);
+            return;
+        }
+        if (!isLocalPreview && element.children.length > 0) {
             return;
         }
 
@@ -60,23 +69,28 @@
         });
     }
 
-    renderSafely("section-nav-list", "site", renderers.navigationList);
-    renderSafely("about", "profile", renderers.profile);
-    renderSafely("news", "news", (newsData) =>
-        renderers.news(newsData, { enhanced: true }),
+    const organizations = data.organizations;
+    const selfName = data.profile && data.profile.name;
+
+    renderIfNeeded("section-nav-list", "site", renderers.navigationList);
+    renderIfNeeded("about", "profile", (profileData) =>
+        renderers.profile(profileData, { organizations }),
     );
-    renderSafely("research", "research", (entries) =>
-        renderers.research(entries, { enhanced: true }),
+    renderIfNeeded("news", "news", (newsData) =>
+        renderers.news(newsData, { enhanced: true, organizations }),
     );
-    renderSafely("education", "education", (entries) =>
+    renderIfNeeded("research", "research", (entries) =>
+        renderers.research(entries, { enhanced: true, selfName }),
+    );
+    renderIfNeeded("education", "education", (entries) =>
         renderers.institutions(entries, "Education", "education-list"),
     );
-    renderSafely("experience", "experience", (entries) =>
+    renderIfNeeded("experience", "experience", (entries) =>
         renderers.institutions(entries, "Experience", "experience-list"),
     );
-    renderSafely("competition", "competitions", (entries) =>
+    renderIfNeeded("competition", "competitions", (entries) =>
         renderers.competitions(entries, { enhanced: true }),
     );
-    renderSafely("site-footer", "site", renderers.footer);
+    renderIfNeeded("site-footer", "site", renderers.footer);
     configureLinkTargets();
 })();

@@ -4,8 +4,6 @@ const organizations = window.HOMEPAGE_DATA.organizations;
 const xmu = organizations.xmu;
 const swufe = organizations.swufe;
 const unisound = organizations.unisound;
-const organizationLink = (organization, label = organization.name) =>
-    `<a class="affiliation-link" href="${organization.url}"${label === organization.name ? "" : ` aria-label="${organization.name}"`}><img src="assets/images/logos/${organization.logo}" alt="" aria-hidden="true" width="${organization.logoWidth}" height="${organization.logoHeight}">${label}</a>`;
 
 window.HOMEPAGE_DATA.profile = {
     name: "Jue Hou",
@@ -53,7 +51,7 @@ window.HOMEPAGE_DATA.profile = {
         },
     },
     bio: [
-        `I am an M.Eng. student in Electronic Information, specializing in Artificial Intelligence at ${organizationLink(xmu)}, advised by <a href="https://scholar.google.com/citations?user=w6qCk3sAAAAJ">Prof. Jinsong Su</a>. I am currently a Model Optimization Intern at ${organizationLink(unisound, unisound.shortName)}, working on Code Agent optimization.`,
+        'I am an M.Eng. student in Electronic Information, specializing in Artificial Intelligence at {{org:xmu}}, advised by <a href="https://scholar.google.com/citations?user=w6qCk3sAAAAJ">Prof. Jinsong Su</a>. I am currently a Model Optimization Intern at {{org:unisound:short}}, working on Code Agent optimization.',
         "My research focuses on <strong>LLM reasoning and agentic reinforcement learning</strong>. I welcome research collaborations and opportunities to work on challenging AI projects.",
     ],
     links: [

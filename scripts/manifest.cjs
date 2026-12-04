@@ -1,3 +1,7 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
 const contentFiles = [
     "content/site.js",
     "content/organizations.js",
@@ -26,8 +30,21 @@ const scriptFiles = [
 
 const runtimeScripts = [...contentFiles, ...scriptFiles];
 
+function loadHomepageData(projectRoot) {
+    const context = vm.createContext({ window: {} });
+
+    for (const relativePath of contentFiles) {
+        const filePath = path.join(projectRoot, relativePath);
+        const source = fs.readFileSync(filePath, "utf8");
+        vm.runInContext(source, context, { filename: filePath });
+    }
+
+    return context.window.HOMEPAGE_DATA;
+}
+
 module.exports = {
     contentFiles,
+    loadHomepageData,
     runtimeScripts,
     scriptFiles,
     styleFiles,

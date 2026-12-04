@@ -8,7 +8,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2611.36935",
         year: 2026,
         authors:
-            '<span class="author-self">Jue Hou*</span>, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†',
+            "Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†",
         venue: "arXiv preprint arXiv:2611.36935",
         venueShort: "arXiv 2026",
         venueType: "preprint",
@@ -53,7 +53,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2610.13395",
         year: 2026,
         authors:
-            'Chengyi Yang*, Renxu Bao*, <span class="author-self">Jue Hou*</span>, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†',
+            "Chengyi Yang*, Renxu Bao*, Jue Hou*, Zongpei Teng, Ziheng Wang, Yujie Lin, Chengsong Huang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Fei Long†, Jinsong Su†",
         venue: "arXiv preprint arXiv:2610.13395",
         venueShort: "arXiv 2026",
         venueType: "preprint",
@@ -93,7 +93,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2601.03707",
         year: 2026,
         authors:
-            'Hengxing Cai*, Yijie Rao*, Ligang Huang, Zanyang Zhong, Jinhan Dong, Jingjun Tan, Changhao Nai, <span class="author-self">Jue Hou</span>, Wenhao Lu, Renxin Zhong†',
+            "Hengxing Cai*, Yijie Rao*, Ligang Huang, Zanyang Zhong, Jinhan Dong, Jingjun Tan, Changhao Nai, Jue Hou, Wenhao Lu, Renxin Zhong†",
         venue: "arXiv preprint arXiv:2601.03707",
         venueShort: "arXiv 2026",
         venueType: "preprint",
@@ -133,7 +133,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://aclanthology.org/2026.findings-emnlp.1796/",
         year: 2026,
         authors:
-            'Jiaxi Zhuang*, Yaorui Shi*, <span class="author-self">Jue Hou*</span>, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†',
+            "Jiaxi Zhuang*, Yaorui Shi*, Jue Hou*, Mingwei Ye, Mingjun Xu, Yuming Su, Linfeng Zhang, Ying Qian, Linfeng Zhang, Guolin Ke, Hengxing Cai†",
         venue: "Findings of the Association for Computational Linguistics: EMNLP 2026",
         venueShort: "EMNLP 2026 Findings",
         venueType: "conference",
@@ -186,7 +186,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2506.12364",
         year: 2025,
         authors:
-            'Mingjun Xu*, Jinhan Dong*, <span class="author-self">Jue Hou*</span>, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†',
+            "Mingjun Xu*, Jinhan Dong*, Jue Hou*, Zehui Wang, Sihang Li, Zhifeng Gao, Renxin Zhong, Hengxing Cai†",
         venue: "arXiv preprint arXiv:2506.12364",
         venueShort: "arXiv 2025",
         venueType: "preprint",
@@ -226,7 +226,7 @@ window.HOMEPAGE_DATA.research = [
         url: "https://arxiv.org/abs/2506.21625",
         year: 2025,
         authors:
-            'Jiaxi Zhuang*, Kangning Li*, <span class="author-self">Jue Hou</span>, Mingjun Xu, Zhifeng Gao, Hengxing Cai†',
+            "Jiaxi Zhuang*, Kangning Li*, Jue Hou, Mingjun Xu, Zhifeng Gao, Hengxing Cai†",
         venue: "arXiv preprint arXiv:2506.21625",
         venueShort: "arXiv 2025",
         venueType: "preprint",

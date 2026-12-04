@@ -1,28 +1,27 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const vm = require("node:vm");
-const { contentFiles } = require("./manifest.cjs");
+const { loadHomepageData } = require("./manifest.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
+const templatePath = path.join(projectRoot, "src", "template.html");
 const indexPath = path.join(projectRoot, "index.html");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
 const robotsPath = path.join(projectRoot, "robots.txt");
 const llmsPath = path.join(projectRoot, "llms.txt");
 
-function loadHomepageData() {
-    const context = vm.createContext({ window: {} });
-
-    for (const relativePath of contentFiles) {
-        const filePath = path.join(projectRoot, relativePath);
-        const source = fs.readFileSync(filePath, "utf8");
-        vm.runInContext(source, context, { filename: filePath });
-    }
-
-    return context.window.HOMEPAGE_DATA;
+function expandOrgPlainText(value, organizations) {
+    return String(value).replace(
+        /\{\{org:([a-zA-Z0-9_-]+)(?::(short))?\}\}/g,
+        (match, key, variant) => {
+            const org = organizations && organizations[key];
+            if (!org) return match;
+            return variant === "short" && org.shortName ? org.shortName : org.name;
+        },
+    );
 }
 
-function stripHtml(value) {
-    return String(value)
+function stripHtml(value, organizations) {
+    return expandOrgPlainText(value, organizations)
         .replace(/<br\s*\/?>/gi, " ")
         .replace(/<[^>]+>/g, "")
         .replace(/\s+/g, " ")
@@ -377,7 +376,7 @@ function renderLlmsTxt(data) {
         "## Recent News",
         ...data.news.entries
             .slice(0, Math.max(data.news.visibleCount, 5))
-            .map((item) => `- ${item.date}: ${stripHtml(item.content)}`),
+            .map((item) => `- ${item.date}: ${stripHtml(item.content, data.organizations)}`),
         "",
     ];
 
@@ -404,14 +403,16 @@ function readIfExists(filePath) {
 }
 
 function build() {
-    const data = loadHomepageData();
+    const data = loadHomepageData(projectRoot);
     const renderers = require(path.join(projectRoot, "src", "templates", "renderers.js"));
+    const organizations = data.organizations;
+    const selfName = data.profile.name;
 
     const blocks = [
         ["nav", renderers.navigationList(data.site), "          "],
-        ["about", renderers.profile(data.profile), "      "],
-        ["news", renderers.news(data.news, { enhanced: false }), "      "],
-        ["research", renderers.research(data.research, { enhanced: false }), "      "],
+        ["about", renderers.profile(data.profile, { organizations }), "      "],
+        ["news", renderers.news(data.news, { enhanced: false, organizations }), "      "],
+        ["research", renderers.research(data.research, { enhanced: false, selfName }), "      "],
         [
             "education",
             renderers.institutions(data.education, "Education", "education-list"),
@@ -430,8 +431,9 @@ function build() {
         ["footer", renderers.footer(data.site), "      "],
     ];
 
+    const template = fs.readFileSync(templatePath, "utf8");
     const originalIndex = readIfExists(indexPath);
-    const withMetadata = replaceMetadataBlock(originalIndex, renderMetadata(data));
+    const withMetadata = replaceMetadataBlock(template, renderMetadata(data));
     const generatedIndex = blocks.reduce(
         (document, [sectionId, html, indent]) =>
             replaceGeneratedBlock(document, sectionId, html, indent),

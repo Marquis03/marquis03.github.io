@@ -12,11 +12,13 @@ The repository is organized around strict separation of **Content**, **Presentat
 
 ```text
 marquis03.github.io/
-├── index.html                 # Entry page (pre-rendered static HTML + progressive enhancement)
+├── index.html                 # Generated entry page (pre-rendered static HTML + progressive enhancement)
 ├── robots.txt                 # Auto-generated crawler & AI-agent access policy
 ├── sitemap.xml                # Auto-generated XML sitemap
 ├── llms.txt                   # Auto-generated GEO profile (LLM-friendly Markdown summary)
+├── .gitattributes             # Enforces consistent LF line endings across platforms
 ├── .nojekyll                  # GitHub Pages direct static hosting flag
+├── .github/workflows/check.yml # CI check verifying static build sync and data integrity
 │
 ├── content/                   # [Information Layer] Edit only these files to update personal info
 │   ├── site.js                # Site URL, title, description, navigation, verification & analytics
@@ -29,6 +31,7 @@ marquis03.github.io/
 │   └── competitions.js        # Competition awards, rankings, and prizes
 │
 ├── src/                       # [Template, Style & Behavior Layer] Decoupled from personal data
+│   ├── template.html          # Clean HTML shell source used by scripts/build.cjs to generate index.html
 │   ├── styles/
 │   │   ├── tokens.css         # Light & dark theme palettes, typography, shadows, tier colors
 │   │   ├── base.css           # Fonts, reset, layout shell, scroll progress, reveal motion

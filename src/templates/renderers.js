@@ -1,5 +1,5 @@
 (function exposeHomepageRenderers(root, factory) {
-    const renderers = factory(root);
+    const renderers = factory();
 
     if (typeof module === "object" && module.exports) {
         module.exports = renderers;
@@ -36,9 +36,38 @@
         return escapeAttribute(String(value));
     }
 
-    // Rich HTML fields are authored in content files.
-    function trustedHtml(value) {
-        return String(value);
+    function escapeRegex(value) {
+        return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function organizationLinkMarkup(organization, useShortName) {
+        const label = useShortName && organization.shortName
+            ? organization.shortName
+            : organization.name;
+        const ariaLabel = label === organization.name
+            ? ""
+            : ` aria-label="${escapeAttribute(organization.name)}"`;
+        return `<a class="affiliation-link" href="${assetAttribute(organization.url)}"${ariaLabel}><img src="${assetAttribute(`assets/images/logos/${organization.logo}`)}" alt="" aria-hidden="true" width="${organization.logoWidth}" height="${organization.logoHeight}">${escapeText(label)}</a>`;
+    }
+
+    // Expands {{org:key}} and {{org:key:short}} placeholders in rich content strings.
+    function renderRichText(value, organizations) {
+        const text = String(value);
+        if (!organizations) return text;
+        return text.replace(
+            /\{\{org:([a-zA-Z0-9_-]+)(?::(short))?\}\}/g,
+            (match, key, variant) => {
+                const org = organizations[key];
+                return org ? organizationLinkMarkup(org, variant === "short") : match;
+            },
+        );
+    }
+
+    function renderAuthors(authorsText, selfName) {
+        const escaped = escapeText(authorsText);
+        if (!selfName) return escaped;
+        const pattern = new RegExp(`(${escapeRegex(escapeText(selfName))}[*†]?)`, "g");
+        return escaped.replace(pattern, '<span class="author-self">$1</span>');
     }
 
     function dateTime(value) {
@@ -103,7 +132,8 @@
           `;
     }
 
-    function profile(profileData) {
+    function profile(profileData, options) {
+        const organizations = options && options.organizations;
         const interests = Array.isArray(profileData.interests) && profileData.interests.length > 0
             ? `
         <ul class="profile-tags" aria-label="Research interests">
@@ -121,7 +151,7 @@
           <span class="chinese-name" lang="zh-CN">${escapeText(profileData.chineseName)}</span>
         </h1>
         ${interests}
-        ${profileData.bio.map((text) => `<p class="profile-intro">${trustedHtml(text)}</p>`).join("")}
+        ${profileData.bio.map((text) => `<p class="profile-intro">${renderRichText(text, organizations)}</p>`).join("")}
         <div class="profile-links">
           ${profileData.links.map(profileLinkMarkup).join("")}
         </div>
@@ -130,12 +160,12 @@
         <div class="avatar-frame">
           <img class="avatar" src="${assetAttribute(profileData.avatar)}" alt="${escapeAttribute(profileData.avatarAlt)}" width="${profileData.avatarWidth}" height="${profileData.avatarHeight}" fetchpriority="high">
         </div>
-        <figcaption class="portrait-caption">${trustedHtml(profileData.caption)}</figcaption>
+        <figcaption class="portrait-caption">${renderRichText(profileData.caption, organizations)}</figcaption>
       </figure>
     `;
     }
 
-    function newsItems(entries, visibleCount, enhanced) {
+    function newsItems(entries, visibleCount, enhanced, organizations) {
         return entries
             .map((item, index) => {
                 const isRecent = index < visibleCount;
@@ -147,7 +177,7 @@
         ${enhanced && !isRecent ? "hidden" : ""}
       >
         <time datetime="${dateTime(item.date)}">${escapeText(item.date)}</time>
-        <p>${trustedHtml(item.content)}</p>
+        <p>${renderRichText(item.content, organizations)}</p>
       </li>
     `;
             })
@@ -156,6 +186,7 @@
 
     function news(newsData, options) {
         const enhanced = options && options.enhanced;
+        const organizations = options && options.organizations;
         const hasMore = newsData.entries.length > newsData.visibleCount;
 
         return `
@@ -168,7 +199,7 @@
         }
       </header>
       <p class="sr-only" id="news-status" role="status" aria-live="polite"></p>
-      <ul class="news-list" id="news-list">${newsItems(newsData.entries, newsData.visibleCount, enhanced)}</ul>
+      <ul class="news-list" id="news-list">${newsItems(newsData.entries, newsData.visibleCount, enhanced, organizations)}</ul>
     `;
     }
 
@@ -198,6 +229,7 @@
 
     function research(entries, options) {
         const enhanced = options && options.enhanced;
+        const selfName = options && options.selfName;
         const papers = entries
             .map((paper, index) => {
                 const venueType = paper.venueType === "conference" ? "conference" : "preprint";
@@ -227,13 +259,13 @@
       >
         <a class="paper-figure" href="${assetAttribute(paper.image)}" data-figure data-caption="${escapeAttribute(paper.title)}" aria-label="Preview figure for ${escapeAttribute(paper.title)}">
           <span class="paper-figure__frame">
-            <img src="${assetAttribute(paper.image)}" alt="Overview figure of ${escapeAttribute(paper.title)}" width="${paper.imageWidth}" height="${paper.imageHeight}" decoding="async">
+            <img src="${assetAttribute(paper.image)}" alt="Overview figure of ${escapeAttribute(paper.title)}" width="${paper.imageWidth}" height="${paper.imageHeight}" loading="lazy" decoding="async">
             <span class="paper-figure__zoom" aria-hidden="true">${ICONS.zoom}</span>
           </span>
         </a>
         <div class="paper-body">
           <h3 class="papertitle"><a href="${assetAttribute(paper.url)}">${escapeText(paper.title)}</a></h3>
-          <p class="authors">${trustedHtml(paper.authors)}</p>
+          <p class="authors">${renderAuthors(paper.authors, selfName)}</p>
           <p class="venue-line">${venueBadge}<span class="venue-full">${escapeText(paper.venue)}</span></p>
           <div class="paper-links-group">${researchLinks(paper.links, paper, index)}</div>
           ${bibtexPanel}
@@ -285,7 +317,7 @@
         ${enhanced && !item.selected ? "hidden" : ""}
       >
         <a class="record-logo ${ratioClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.name)}">
-          <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" decoding="async">
+          <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
         </a>
         <div class="record-content">
           <div class="record-heading">
@@ -334,12 +366,12 @@
                 const logo = item.url
                     ? `
           <a class="record-logo ${ratioClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.institution)}">
-            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" decoding="async">
+            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
           </a>
         `
                     : `
           <div class="record-logo ${ratioClass}">
-            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="${escapeAttribute(item.institution)}" width="${item.logoWidth}" height="${item.logoHeight}" decoding="async">
+            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="${escapeAttribute(item.institution)}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
           </div>
         `;
                 const name = item.url
