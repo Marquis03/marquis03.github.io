@@ -672,7 +672,7 @@
   font-variant-numeric: tabular-nums;
 }
 .comp-meta .ui-icon { width: 14px; height: 14px; color: var(--text-tertiary); }
-.comp-rank-top { font-weight: 600; color: var(--text-primary); }
+.comp-rank-top { font-weight: 400; color: var(--text-secondary); }
 .comp-rank-pos {
   font-family: var(--font-mono);
   font-size: var(--font-size-2xs);
