@@ -38,16 +38,23 @@
   --tier-award-text: #1f56a6;
   --tier-award-border: #cadbf3;
 
+  --font-sans: "Outfit", "Segoe UI", "Microsoft YaHei", sans-serif;
   --font-heading: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-calligraphy: "Ma Shan Zheng", "KaiTi", serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-size-2xs: 12px;
   --font-size-xs: 13px;
-  --font-size-sm: 14.5px;
+  --font-size-sm: 15px;
   --font-size-base: 16px;
-  --font-size-title: 18px;
+  --font-size-title: 17.5px;
   --font-size-icon: 22px;
   --font-size-heading: 31px;
   --font-size-display: 40px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --row-gutter: 16px;
   --motion-fast: 170ms;
   --motion-medium: 260ms;
   --motion-slow: 440ms;

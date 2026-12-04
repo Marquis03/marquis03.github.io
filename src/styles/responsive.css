@@ -93,13 +93,13 @@
   .papertitle { line-height: 1.46; }
   .paper-links-group { gap: 7px; }
   .record-row { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 14px 6px; align-items: start; }
-  .record-logo { width: 76px; height: 48px; padding: 6px 8px; border-radius: 10px; margin-top: 2px; }
+  .record-logo { width: 76px; height: 48px; padding: 6px 8px; border-radius: var(--radius-md); margin-top: 2px; }
   .record-logo--square img { max-height: 34px; max-width: 34px; }
   .record-logo--landscape img { max-height: 32px; max-width: 58px; }
   .record-logo--wide img { max-height: 28px; max-width: 60px; }
   .record-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
   .record-heading, .record-meta { display: contents; }
-  .record-title { order: 1; font-size: 16px; }
+  .record-title { order: 1; font-size: var(--font-size-base); }
   .record-details { order: 2; }
   .record-date { order: 3; text-align: left; }
   .record-location { order: 4; text-align: left; }
