@@ -4,7 +4,7 @@ window.HOMEPAGE_DATA.site = {
     locale: "en_US",
     language: "en",
     lastUpdated: "2026-12-04",
-    title: "Jue Hou (侯爵) — AI Researcher, Xiamen University",
+    title: "Jue Hou | 侯爵",
     description:
         "Jue Hou (侯爵) — M.Eng. student in Artificial Intelligence at Xiamen University (厦门大学) and Code Agent Intern at Unisound (云知声), researching LLM reasoning and agentic RL (ProgramGym, MPPReasoner, MM-R5).",
     keywords: [
