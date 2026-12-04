@@ -5,12 +5,12 @@ window.HOMEPAGE_DATA.news = {
         {
             date: "2026.11",
             content:
-                'Released <a href="https://arxiv.org/abs/2611.36935"><strong>G-Skill</strong></a>, a graph-grounded skill evolution framework for agentic reinforcement learning, along with <a href="https://github.com/XMUDeepLIT/G-Skill">code</a> and <a href="https://xmudeeplit.github.io/G-Skill/">project page</a>.',
+                'Released <a href="https://arxiv.org/abs/2611.36935"><strong>G-Skill</strong></a> for graph-grounded skill evolution in agentic RL (<a href="https://github.com/XMUDeepLIT/G-Skill">code</a>, <a href="https://xmudeeplit.github.io/G-Skill/">project</a>).',
         },
         {
             date: "2026.10",
             content:
-                'Released <a href="https://arxiv.org/abs/2610.13395"><strong>ProgramGym</strong></a> for scaling training environments of long-horizon program reproduction agents.',
+                'Released <a href="https://arxiv.org/abs/2610.13395"><strong>ProgramGym</strong></a> for scaling long-horizon program reproduction environments.',
         },
         {
             date: "2026.10",

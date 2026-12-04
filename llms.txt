@@ -71,8 +71,8 @@
 - **ICPC China Sichuan Provincial Programming Contest** (2022.10): Bronze Medal
 
 ## Recent News
-- 2026.11: Released G-Skill, a graph-grounded skill evolution framework for agentic reinforcement learning, along with code and project page.
-- 2026.10: Released ProgramGym for scaling training environments of long-horizon program reproduction agents.
+- 2026.11: Released G-Skill for graph-grounded skill evolution in agentic RL (code, project).
+- 2026.10: Released ProgramGym for scaling long-horizon program reproduction environments.
 - 2026.10: Our paper MppReasoner was published in Findings of EMNLP 2026.
 - 2026.05: Started my internship at Unisound in Xiamen, working on Code Agent optimization.
 - 2025.11: Won Second Place in the iFLYTEK AI Developer Competition — Domain Term Translation Challenge.
