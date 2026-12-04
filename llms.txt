@@ -1,6 +1,6 @@
 # Jue Hou (侯爵)
 
-> Jue Hou (侯爵) — M.Eng. student in Artificial Intelligence at Xiamen University (厦门大学) and Code Agent Intern at Unisound (云知声), researching LLM reasoning and agentic RL (ProgramGym, MPPReasoner, MM-R5).
+> Jue Hou (侯爵) — M.Eng. student in AI at Xiamen University (厦门大学) and Code Agent Intern at Unisound (云知声), researching LLM reasoning & agentic RL (G-Skill, ProgramGym, MPPReasoner, MM-R5); ICPC & AI competition medalist.
 
 ## Overview
 - Canonical Homepage: https://marquis03.github.io/
@@ -55,13 +55,19 @@
 - **Unisound** (2026.05 – Present, Xiamen): Model Optimization Intern (Code Agent)
 - **DP Technology** (2025.02 – 2026.05, Beijing / Remote): LLM Algorithm Intern
 
-## Selected Honors & Competitions
-- **iFLYTEK AI Developer Competition — Domain Term Translation Challenge** (2025.11): Second Place · 2nd of 120 · Top 1.7% · CNY 3,000
-- **AFAC2025 — Compression of Long Chain-of-Thought in the Financial Field** (2025.08): Rookie Award · 8th of 1,056 · Top 0.76% · CNY 5,000
-- **The 2nd World AI4S Prize — Market Game and Price Prediction** (2024.11): Honorable Mention · 8th of 2,551 · Top 0.31% · CNY 2,500
-- **Global Intelligent Vehicle AI Challenge — Intelligent Driving Vehicle Virtual Simulation Video Data Understanding** (2023.12): Merit Award · 7th of 1,843 · Top 0.38% · CNY 5,000
-- **CFFF Prize — Metal-Organic Framework Materials Synthesis Conditions Prediction** (2023.12): Honorable Mention · 10th of 2,117 · Top 0.47% · CNY 2,500
-- **ICPC Asia Xi’an Regional Contest** (2023.10): Bronze Medal
+## Honors & Competitions
+- **iFLYTEK AI Developer Competition — Domain Term Translation Challenge** (2025.11) *(Selected)*: Second Place · 2nd of 120 · Top 1.7% · CNY 3,000
+- **AFAC2025 — Compression of Long Chain-of-Thought in the Financial Field** (2025.08) *(Selected)*: Rookie Award · 8th of 1,056 · Top 0.76% · CNY 5,000
+- **AI Mathematical Olympiad — Progress Prize 2** (2025.04): Bronze Medal · 182nd of 2,212 · Top 8.23%
+- **The 2nd World AI4S Prize — Market Game and Price Prediction** (2024.11) *(Selected)*: Honorable Mention · 8th of 2,551 · Top 0.31% · CNY 2,500
+- **Global Intelligent Vehicle AI Challenge — Intelligent Driving Vehicle Virtual Simulation Video Data Understanding** (2023.12) *(Selected)*: Merit Award · 7th of 1,843 · Top 0.38% · CNY 5,000
+- **CFFF Prize — Metal-Organic Framework Materials Synthesis Conditions Prediction** (2023.12) *(Selected)*: Honorable Mention · 10th of 2,117 · Top 0.47% · CNY 2,500
+- **Contemporary Undergraduate Mathematical Contest in Modeling** (2023.11): Second Prize
+- **ICPC Asia Xi’an Regional Contest** (2023.10) *(Selected)*: Bronze Medal
+- **ICPC China Sichuan Provincial Programming Contest** (2023.06): Gold Medal
+- **Group Programming Ladder Tournament** (2023.05): Individual Third Prize in National Finals
+- **Mathematical Contest in Modeling** (2023.05): Honorable Mention
+- **ICPC China Sichuan Provincial Programming Contest** (2022.10): Bronze Medal
 
 ## Recent News
 - 2026.05: Started my internship at Unisound in Xiamen, working on Code Agent optimization.

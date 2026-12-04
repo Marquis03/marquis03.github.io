@@ -114,13 +114,11 @@ function buildStructuredData(data, version) {
             ? metadata.alternateNames
             : profile.chineseName;
 
-    const awards = data.competitions
-        .filter((item) => item.selected)
-        .map((item) =>
-            [item.result, item.name, item.rank ? `(${item.rank})` : ""]
-                .filter(Boolean)
-                .join(" — "),
-        );
+    const awards = data.competitions.map((item) =>
+        [item.result, item.name, item.rank ? `(${item.rank})` : ""]
+            .filter(Boolean)
+            .join(" — "),
+    );
 
     const personNode = {
         "@type": "Person",
@@ -375,15 +373,13 @@ function renderLlmsTxt(data) {
                 `- **${item.institution}** (${item.period}, ${item.location}): ${item.detail}`,
         ),
         "",
-        "## Selected Honors & Competitions",
-        ...orderedCompetitions
-            .filter((item) => item.selected)
-            .map((item) => {
-                const details = [item.result, item.rank, item.bonus]
-                    .filter(Boolean)
-                    .join(" · ");
-                return `- **${item.name}** (${item.date}): ${details}`;
-            }),
+        "## Honors & Competitions",
+        ...orderedCompetitions.map((item) => {
+            const details = [item.result, item.rank, item.bonus]
+                .filter(Boolean)
+                .join(" · ");
+            return `- **${item.name}** (${item.date})${item.selected ? " *(Selected)*" : ""}: ${details}`;
+        }),
         "",
         "## Recent News",
         ...data.news.entries
