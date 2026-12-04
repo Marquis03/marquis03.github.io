@@ -98,9 +98,21 @@ function buildStructuredData(data, version) {
     imageUrl.searchParams.set("v", version);
 
     const email = profile.links.find((link) => link.url.startsWith("mailto:"));
-    const sameAs = profile.links
-        .map((link) => link.url)
-        .filter((url) => /^https?:\/\//i.test(url));
+    const allProfiles = [
+        ...profile.links,
+        ...(Array.isArray(profile.additionalProfiles) ? profile.additionalProfiles : []),
+    ];
+    const sameAs = Array.from(
+        new Set(
+            allProfiles
+                .map((link) => link.url)
+                .filter((url) => /^https?:\/\//i.test(url)),
+        ),
+    );
+    const alternateNames =
+        Array.isArray(metadata.alternateNames) && metadata.alternateNames.length > 0
+            ? metadata.alternateNames
+            : profile.chineseName;
 
     const awards = data.competitions
         .filter((item) => item.selected)
@@ -116,7 +128,17 @@ function buildStructuredData(data, version) {
         name: profile.name,
         ...(profile.givenName ? { givenName: profile.givenName } : {}),
         ...(profile.familyName ? { familyName: profile.familyName } : {}),
-        alternateName: profile.chineseName,
+        alternateName: alternateNames,
+        ...(metadata.orcid
+            ? {
+                  identifier: {
+                      "@type": "PropertyValue",
+                      propertyID: "ORCID",
+                      value: metadata.orcid,
+                      url: `https://orcid.org/${metadata.orcid}`,
+                  },
+              }
+            : {}),
         url: siteUrl,
         image: imageUrl.href,
         description: data.site.description,
@@ -165,6 +187,7 @@ function buildStructuredData(data, version) {
         name: data.site.title,
         description: data.site.description,
         inLanguage: data.site.language || "en",
+        ...(data.site.lastUpdated ? { dateModified: data.site.lastUpdated } : {}),
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
     };
@@ -221,13 +244,33 @@ function renderMetadata(data, version) {
     const bingVerification = site.verification?.bing
         ? `<meta name="msvalidate.01" content="${escapeAttribute(site.verification.bing)}">\n`
         : "";
+    const keywordsMeta =
+        Array.isArray(site.keywords) && site.keywords.length > 0
+            ? `<meta name="keywords" content="${escapeAttribute(site.keywords.join(", "))}">\n`
+            : "";
+    const relMeUrls = Array.from(
+        new Set(
+            [
+                ...profile.links,
+                ...(Array.isArray(profile.additionalProfiles)
+                    ? profile.additionalProfiles
+                    : []),
+            ]
+                .map((link) => link.url)
+                .filter((url) => /^https?:\/\//i.test(url)),
+        ),
+    );
+    const relMeTags = relMeUrls
+        .map((url) => `<link rel="me" href="${escapeAttribute(url)}">`)
+        .join("\n");
 
     return `<meta name="author" content="${escapeAttribute(title)}">
 <meta name="description" content="${escapeAttribute(site.description)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+${keywordsMeta}<meta name="robots" content="index, follow, max-image-preview:large">
 ${googleVerification}${bingVerification}<title>${escapeAttribute(title)}</title>
 <link rel="canonical" href="${escapeAttribute(siteUrl)}">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly academic profile">
+${relMeTags}
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="${escapeAttribute(title)}">
 <meta property="og:title" content="${escapeAttribute(title)}">
@@ -248,12 +291,15 @@ ${structuredData}
 </script>`;
 }
 
-function renderSitemap(siteUrl) {
+function renderSitemap(siteUrl, lastUpdated) {
     const homepageUrl = new URL(siteUrl).href;
+    const lastmodTag = lastUpdated
+        ? `\n    <lastmod>${escapeAttribute(lastUpdated)}</lastmod>`
+        : "";
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>${escapeAttribute(homepageUrl)}</loc>
+    <loc>${escapeAttribute(homepageUrl)}</loc>${lastmodTag}
   </url>
 </urlset>
 `;
@@ -288,17 +334,21 @@ function renderLlmsTxt(data) {
         "",
         "## Overview",
         `- Canonical Homepage: ${siteUrl}`,
-        `- Current Role: ${metadata.jobTitle} at ${metadata.affiliation.name} (${metadata.affiliation.url})`,
+        `- Current Role: ${metadata.jobTitle} at ${metadata.affiliation.name}${metadata.affiliation.alternateName ? ` (${metadata.affiliation.alternateName})` : ""} (${metadata.affiliation.url})`,
         ...(metadata.advisor
             ? [`- Advisor: ${metadata.advisor.name} (${metadata.advisor.url})`]
             : []),
-        `- Current Internship: ${metadata.occupation.name} at ${metadata.worksFor.name} (${metadata.worksFor.url}), ${metadata.occupation.location}`,
+        `- Current Internship: ${metadata.occupation.name} at ${metadata.worksFor.name}${metadata.worksFor.alternateName ? ` (${metadata.worksFor.alternateName})` : ""} (${metadata.worksFor.url}), ${metadata.occupation.location}`,
+        ...(metadata.orcid ? [`- ORCID: https://orcid.org/${metadata.orcid}`] : []),
         ...(Array.isArray(profile.interests) && profile.interests.length > 0
             ? [`- Research Interests: ${profile.interests.join(", ")}`]
             : []),
         "",
         "## Contact & Profiles",
         ...profile.links.map((link) => `- ${link.label}: ${link.url}`),
+        ...(Array.isArray(profile.additionalProfiles)
+            ? profile.additionalProfiles.map((link) => `- ${link.label}: ${link.url}`)
+            : []),
         "",
         "## Publications",
         ...data.research.flatMap((paper) => {
@@ -412,7 +462,7 @@ function build() {
         { filePath: indexPath, expected: generatedIndex, current: originalIndex },
         {
             filePath: sitemapPath,
-            expected: renderSitemap(data.site.url),
+            expected: renderSitemap(data.site.url, data.site.lastUpdated),
             current: readIfExists(sitemapPath),
         },
         {

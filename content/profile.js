@@ -24,6 +24,8 @@ window.HOMEPAGE_DATA.profile = {
         "Multimodal Retrieval",
     ],
     metadata: {
+        alternateNames: ["侯爵", "Marquis03"],
+        orcid: "0009-0009-0738-3503",
         jobTitle:
             "M.Eng. Student in Electronic Information, specializing in Artificial Intelligence",
         advisor: {
@@ -32,10 +34,12 @@ window.HOMEPAGE_DATA.profile = {
         },
         affiliation: {
             name: xmu.name,
+            alternateName: "厦门大学",
             url: xmu.url,
         },
         worksFor: {
             name: unisound.name,
+            alternateName: "云知声",
             url: unisound.url,
         },
         occupation: {
@@ -44,6 +48,7 @@ window.HOMEPAGE_DATA.profile = {
         },
         alumniOf: {
             name: swufe.name,
+            alternateName: "西南财经大学",
             url: swufe.url,
         },
     },
@@ -67,6 +72,28 @@ window.HOMEPAGE_DATA.profile = {
             label: "Semantic Scholar",
             url: "https://www.semanticscholar.org/author/Jue-Hou/2367598435",
             icon: "semantic-scholar.svg",
+        },
+    ],
+    additionalProfiles: [
+        {
+            label: "ORCID",
+            url: "https://orcid.org/0009-0009-0738-3503",
+        },
+        {
+            label: "OpenReview",
+            url: "https://openreview.net/profile?id=%7EJue_Hou4",
+        },
+        {
+            label: "DBLP",
+            url: "https://dblp.org/pid/84/8116-3",
+        },
+        {
+            label: "ACL Anthology",
+            url: "https://aclanthology.org/people/jue-hou-3503/",
+        },
+        {
+            label: "LinkedIn",
+            url: "https://www.linkedin.com/in/marquis03/",
         },
     ],
 };

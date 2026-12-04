@@ -252,7 +252,7 @@
       >
         <a class="paper-figure" href="${assetAttribute(paper.image)}" data-figure data-caption="${escapeAttribute(paper.title)}" aria-label="Preview figure for ${escapeAttribute(paper.title)}">
           <span class="paper-figure__frame">
-            <img src="${assetAttribute(paper.image)}" alt="" aria-hidden="true" width="${paper.imageWidth}" height="${paper.imageHeight}" decoding="async">
+            <img src="${assetAttribute(paper.image)}" alt="Overview figure of ${escapeAttribute(paper.title)}" width="${paper.imageWidth}" height="${paper.imageHeight}" decoding="async">
             <span class="paper-figure__zoom" aria-hidden="true">${ICONS.zoom}</span>
           </span>
         </a>

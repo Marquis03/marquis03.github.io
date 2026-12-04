@@ -1,12 +1,13 @@
 # Jue Hou (侯爵)
 
-> Jue Hou — M.Eng. student in Artificial Intelligence at Xiamen University and Model Optimization Intern at Unisound, researching LLM reasoning and agentic reinforcement learning.
+> Jue Hou (侯爵) — M.Eng. student in Artificial Intelligence at Xiamen University (厦门大学) and Code Agent Intern at Unisound (云知声), researching LLM reasoning and agentic RL (ProgramGym, MPPReasoner, MM-R5).
 
 ## Overview
 - Canonical Homepage: https://marquis03.github.io/
-- Current Role: M.Eng. Student in Electronic Information, specializing in Artificial Intelligence at Xiamen University (https://www.xmu.edu.cn/)
+- Current Role: M.Eng. Student in Electronic Information, specializing in Artificial Intelligence at Xiamen University (厦门大学) (https://www.xmu.edu.cn/)
 - Advisor: Prof. Jinsong Su (https://scholar.google.com/citations?user=w6qCk3sAAAAJ)
-- Current Internship: Model Optimization Intern (Code Agent) at Unisound (https://www.unisound.com/), Xiamen
+- Current Internship: Model Optimization Intern (Code Agent) at Unisound (云知声) (https://www.unisound.com/), Xiamen
+- ORCID: https://orcid.org/0009-0009-0738-3503
 - Research Interests: LLM Reasoning, Agentic RL, Code Agents, Multimodal Retrieval
 
 ## Contact & Profiles
@@ -14,6 +15,11 @@
 - GitHub: https://github.com/Marquis03
 - Google Scholar: https://scholar.google.com/citations?user=GoceuAsAAAAJ
 - Semantic Scholar: https://www.semanticscholar.org/author/Jue-Hou/2367598435
+- ORCID: https://orcid.org/0009-0009-0738-3503
+- OpenReview: https://openreview.net/profile?id=%7EJue_Hou4
+- DBLP: https://dblp.org/pid/84/8116-3
+- ACL Anthology: https://aclanthology.org/people/jue-hou-3503/
+- LinkedIn: https://www.linkedin.com/in/marquis03/
 
 ## Publications
 - **G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning** *(Selected)*
