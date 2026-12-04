@@ -2,11 +2,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const {
-    calculateRuntimeVersion,
     contentFiles,
     runtimeScripts,
     styleFiles,
-} = require("./version.cjs");
+} = require("./manifest.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
 const indexPath = path.join(projectRoot, "index.html");
@@ -194,23 +193,19 @@ const htmlReferences = Array.from(
     (match) => match[1],
 );
 
-const runtimeVersion = calculateRuntimeVersion(projectRoot);
 for (const relativePath of [...runtimeScripts, ...styleFiles]) {
-    const expectedReference = `${relativePath}?v=${runtimeVersion}`;
     const occurrences = htmlReferences.filter(
-        (reference) => reference === expectedReference,
+        (reference) => reference === relativePath,
     ).length;
     if (occurrences !== 1) {
         errors.push(
-            `expected one current reference ${expectedReference}, found ${occurrences}`,
+            `expected one clean reference ${relativePath}, found ${occurrences}`,
         );
     }
 }
 
-for (const reference of htmlReferences.filter((value) => value.startsWith("assets/"))) {
-    if (!reference.endsWith(`?v=${runtimeVersion}`)) {
-        errors.push(`unversioned asset reference: ${reference}`);
-    }
+for (const reference of htmlReferences.filter((value) => /\?v=/.test(value))) {
+    errors.push(`unexpected cache-busting query string: ${reference}`);
 }
 
 const checkedLocalFiles = new Set();

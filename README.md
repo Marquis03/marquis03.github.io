@@ -50,8 +50,8 @@ marquis03.github.io/
 │
 └── scripts/                   # [Local Tooling] Pure Node.js built-ins, zero npm dependencies
     ├── build.cjs              # Regenerates static HTML, JSON-LD, sitemap.xml, robots.txt, llms.txt
-    ├── check.cjs              # Validates content schemas, local paths, hashes, IDs, SEO/GEO files
-    └── version.cjs            # Content-based SHA-256 cache-busting hash helper
+    ├── check.cjs              # Validates content schemas, local paths, IDs, and SEO/GEO files
+    └── manifest.cjs           # Shared list of content, stylesheet, and script entry files
 ```
 
 ---
@@ -69,7 +69,7 @@ Simply **double-click `index.html`** to open it directly in any modern browser (
 ## Editing & Building
 
 1. Edit the relevant file(s) inside `content/` (or styles/templates inside `src/`).
-2. Regenerate the static HTML, cache-busting hashes, and SEO/GEO artifacts:
+2. Regenerate the static HTML and SEO/GEO artifacts:
 
 ```powershell
 node scripts/build.cjs

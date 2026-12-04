@@ -8,17 +8,7 @@
     if (root) {
         root.HOMEPAGE_RENDERERS = renderers;
     }
-})(typeof window !== "undefined" ? window : null, function createRenderers(root) {
-    let assetVersion = "";
-
-    if (root && root.document && root.document.currentScript) {
-        try {
-            assetVersion = new URL(root.document.currentScript.src).searchParams.get("v") || "";
-        } catch (_) {
-            assetVersion = "";
-        }
-    }
-
+})(typeof window !== "undefined" ? window : null, function createRenderers() {
     const ICONS = {
         copy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
         zoom: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
@@ -28,10 +18,6 @@
         bonus: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>',
         chevronUp: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
     };
-
-    function setAssetVersion(value) {
-        assetVersion = String(value || "");
-    }
 
     function escapeText(value) {
         return String(value)
@@ -46,24 +32,13 @@
         return escapeText(value);
     }
 
-    function assetUrl(value) {
-        const url = String(value);
-        if (!assetVersion || !url.startsWith("assets/")) return url;
-        return `${url.split("?", 1)[0]}?v=${encodeURIComponent(assetVersion)}`;
-    }
-
     function assetAttribute(value) {
-        return escapeAttribute(assetUrl(value));
+        return escapeAttribute(String(value));
     }
 
-    // Rich HTML fields are authored in content files. Only their local asset URLs
-    // are rewritten here; all other values use the escaping helpers above.
+    // Rich HTML fields are authored in content files.
     function trustedHtml(value) {
-        return String(value).replace(
-            /(\b(?:href|src)=")(assets\/[^"?#]+)(?:\?v=[^"#]*)?(")/g,
-            (_match, prefix, url, suffix) =>
-                `${prefix}${assetAttribute(url)}${suffix}`,
-        );
+        return String(value);
     }
 
     function dateTime(value) {
@@ -410,6 +385,5 @@
         news,
         profile,
         research,
-        setAssetVersion,
     };
 });

@@ -1,11 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const {
-    calculateRuntimeVersion,
-    contentFiles,
-    versionRuntimeReferences,
-} = require("./version.cjs");
+const { contentFiles } = require("./manifest.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
 const indexPath = path.join(projectRoot, "index.html");
@@ -87,7 +83,7 @@ function parseAuthors(authorsHtml, selfName, personId) {
         );
 }
 
-function buildStructuredData(data, version) {
+function buildStructuredData(data) {
     const siteUrl = new URL(data.site.url).href;
     const personId = `${siteUrl}#person`;
     const websiteId = `${siteUrl}#website`;
@@ -95,7 +91,6 @@ function buildStructuredData(data, version) {
     const profile = data.profile;
     const metadata = profile.metadata;
     const imageUrl = new URL(profile.avatar, siteUrl);
-    imageUrl.searchParams.set("v", version);
 
     const email = profile.links.find((link) => link.url.startsWith("mailto:"));
     const allProfiles = [
@@ -192,7 +187,6 @@ function buildStructuredData(data, version) {
 
     const articleNodes = data.research.map((paper, index) => {
         const paperImageUrl = new URL(paper.image, siteUrl);
-        paperImageUrl.searchParams.set("v", version);
         const externalLinks = paper.links
             .map((link) => link.url)
             .filter((url) => /^https?:\/\//i.test(url) && url !== paper.url);
@@ -223,15 +217,14 @@ function buildStructuredData(data, version) {
     };
 }
 
-function renderMetadata(data, version) {
+function renderMetadata(data) {
     const site = data.site;
     const profile = data.profile;
     const siteUrl = new URL(site.url).href;
     const title = site.title;
     const imageUrl = new URL(profile.avatar, siteUrl);
-    imageUrl.searchParams.set("v", version);
     const structuredData = JSON.stringify(
-        buildStructuredData(data, version),
+        buildStructuredData(data),
         null,
         2,
     ).replaceAll("<", "\\u003c");
@@ -413,8 +406,6 @@ function readIfExists(filePath) {
 function build() {
     const data = loadHomepageData();
     const renderers = require(path.join(projectRoot, "src", "templates", "renderers.js"));
-    const currentVersion = calculateRuntimeVersion(projectRoot);
-    renderers.setAssetVersion(currentVersion);
 
     const blocks = [
         ["nav", renderers.navigationList(data.site), "          "],
@@ -440,18 +431,11 @@ function build() {
     ];
 
     const originalIndex = readIfExists(indexPath);
-    const withMetadata = replaceMetadataBlock(
-        originalIndex,
-        renderMetadata(data, currentVersion),
-    );
-    const withContent = blocks.reduce(
+    const withMetadata = replaceMetadataBlock(originalIndex, renderMetadata(data));
+    const generatedIndex = blocks.reduce(
         (document, [sectionId, html, indent]) =>
             replaceGeneratedBlock(document, sectionId, html, indent),
         withMetadata,
-    );
-    const { document: generatedIndex, version } = versionRuntimeReferences(
-        withContent,
-        projectRoot,
     );
 
     const targets = [
@@ -486,9 +470,7 @@ function build() {
             process.exitCode = 1;
             return;
         }
-        console.log(
-            `index.html, sitemap.xml, robots.txt, llms.txt, and site version ${version} are up to date.`,
-        );
+        console.log("index.html, sitemap.xml, robots.txt, and llms.txt are up to date.");
         return;
     }
 
@@ -500,9 +482,7 @@ function build() {
     for (const target of outdated) {
         fs.writeFileSync(target.filePath, target.expected, "utf8");
     }
-    console.log(
-        `Generated static homepage, sitemap, robots.txt, and llms.txt with site version ${version}.`,
-    );
+    console.log("Generated static homepage, sitemap, robots.txt, and llms.txt.");
 }
 
 build();
