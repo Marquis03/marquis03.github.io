@@ -302,7 +302,7 @@
         );
         if (!match) return `<span>${escapeText(rank)}</span>`;
         const [, place, total, topPct] = match;
-        return `<span class="comp-rank-top">${escapeText(topPct)}</span><span class="comp-rank-pos">(${escapeText(place)} / ${escapeText(total)})</span>`;
+        return `<span class="comp-rank-top">${escapeText(topPct)}</span><span class="comp-rank-pos">(${escapeText(place)}/${escapeText(total)})</span>`;
     }
 
     function competitionDetails(item) {
