@@ -19,7 +19,7 @@ marquis03.github.io/
 ├── .nojekyll                  # GitHub Pages direct static hosting flag
 │
 ├── content/                   # [Information Layer] Edit only these files to update personal info
-│   ├── site.js                # Site URL, title, description, navigation order, footer copyright
+│   ├── site.js                # Site URL, title, description, navigation, verification & analytics
 │   ├── organizations.js       # Shared institution/company entities, links, and logos
 │   ├── profile.js             # Name, research interests, bio, avatar, contact & social links
 │   ├── news.js                # News timeline entries and default visible count
@@ -39,7 +39,8 @@ marquis03.github.io/
 │   └── scripts/
 │       ├── app.js             # Client-side hydration & external link accessibility
 │       ├── navigation.js      # Scroll-spy sidebar / frosted sticky top bar
-│       └── interactions.js    # Dark mode toggle, copy email/BibTeX, toggles, modal, scroll reveal
+│       ├── interactions.js    # Dark mode toggle, copy email/BibTeX, toggles, modal, scroll reveal
+│       └── analytics.js       # Production-only Umami analytics loader & academic event tracking
 │
 ├── assets/                    # [Static Assets] Local fonts, icons, images, logos, certificates
 │   ├── certificates/

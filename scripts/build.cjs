@@ -215,10 +215,14 @@ function renderMetadata(data, version) {
         2,
     ).replaceAll("<", "\\u003c");
 
+    const googleVerification = site.verification?.google
+        ? `<meta name="google-site-verification" content="${escapeAttribute(site.verification.google)}">\n`
+        : "";
+
     return `<meta name="author" content="${escapeAttribute(title)}">
 <meta name="description" content="${escapeAttribute(site.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>${escapeAttribute(title)}</title>
+${googleVerification}<title>${escapeAttribute(title)}</title>
 <link rel="canonical" href="${escapeAttribute(siteUrl)}">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly academic profile">
 <meta property="og:type" content="profile">

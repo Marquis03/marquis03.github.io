@@ -9,6 +9,15 @@ window.HOMEPAGE_DATA.site = {
     footer: {
         copyright: "© 2026 Jue Hou · Xiamen, China",
     },
+    verification: {
+        google: "0MpA9KoL71BW5YFerAv_P29zlATKZEWZtyI6ICK2XJg",
+    },
+    analytics: {
+        provider: "umami",
+        scriptUrl: "https://cloud.umami.is/script.js",
+        websiteId: "f4963d83-5ebc-441f-bf3d-278f08300a83",
+        domains: ["marquis03.github.io"],
+    },
     navigation: [
         { id: "about", label: "About" },
         { id: "news", label: "News" },

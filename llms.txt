@@ -6,7 +6,7 @@
 - Canonical Homepage: https://marquis03.github.io/
 - Current Role: M.Eng. Student in Electronic Information, specializing in Artificial Intelligence at Xiamen University (https://www.xmu.edu.cn/)
 - Advisor: Prof. Jinsong Su (https://scholar.google.com/citations?user=w6qCk3sAAAAJ)
-- Current Internship: Model Optimization Intern (Code Agent) at Unisound AI Technology Co., Ltd. (https://www.unisound.com/), Xiamen
+- Current Internship: Model Optimization Intern (Code Agent) at Unisound (https://www.unisound.com/), Xiamen
 - Research Interests: LLM Reasoning, Agentic RL, Code Agents, Multimodal Retrieval
 
 ## Contact & Profiles
@@ -46,7 +46,7 @@
 - **Southwestern University of Finance and Economics** (2021.09 – 2025.06, Chengdu): B.Eng. in Artificial Intelligence (Guanghua Experimental Class in Intelligent Finance)
 
 ## Experience
-- **Unisound AI Technology Co., Ltd.** (2026.05 – Present, Xiamen): Model Optimization Intern (Code Agent)
+- **Unisound** (2026.05 – Present, Xiamen): Model Optimization Intern (Code Agent)
 - **DP Technology** (2025.02 – 2026.05, Beijing / Remote): LLM Algorithm Intern
 
 ## Selected Honors & Competitions

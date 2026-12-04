@@ -25,6 +25,7 @@ const scriptFiles = [
     "src/scripts/app.js",
     "src/scripts/navigation.js",
     "src/scripts/interactions.js",
+    "src/scripts/analytics.js",
 ];
 
 const runtimeScripts = [...contentFiles, ...scriptFiles];
