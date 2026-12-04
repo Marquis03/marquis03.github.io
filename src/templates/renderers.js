@@ -13,7 +13,10 @@
         copy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
         zoom: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
         bibtex: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>',
-        medal: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8.5 8.5 6 2h12l-2.5 6.5"/><path d="M12 11.5v5"/><path d="M10.5 13l1.5-1.5"/></svg>',
+        medal1: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5 6 2h12l-2.5 6.5"/><circle cx="12" cy="14.5" r="6.5"/><path d="M12 11.5v6"/><path d="M10.5 13 12 11.5"/></svg>',
+        medal2: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5 6 2h12l-2.5 6.5"/><circle cx="12" cy="14.5" r="6.5"/><path d="M10.2 13a1.8 1.8 0 0 1 3.6.3c0 1.2-1.8 2-3.6 3.7h3.8"/></svg>',
+        medal3: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5 6 2h12l-2.5 6.5"/><circle cx="12" cy="14.5" r="6.5"/><path d="M10.3 12.6a1.7 1.7 0 0 1 3.3.5c0 .9-.7 1.4-1.6 1.5 1 .1 1.7.7 1.7 1.6a1.8 1.8 0 0 1-3.5.5"/></svg>',
+        award: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="5.5"/><path d="m12 6.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/><path d="M8.5 14.2 7 22l5-2.6L17 22l-1.5-7.8"/></svg>',
         rank: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
         bonus: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>',
         chevronUp: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
@@ -286,13 +289,29 @@
     `;
     }
 
+    function tierIcon(tier) {
+        if (tier === "gold") return ICONS.medal1;
+        if (tier === "silver") return ICONS.medal2;
+        if (tier === "bronze") return ICONS.medal3;
+        return ICONS.award;
+    }
+
+    function formatCompetitionRank(rank) {
+        const match = String(rank).match(
+            /^(\d+)(?:st|nd|rd|th)\s+of\s+([\d,]+)\s*·\s*(Top\s+[\d.]+%)$/i,
+        );
+        if (!match) return `<span>${escapeText(rank)}</span>`;
+        const [, place, total, topPct] = match;
+        return `<span class="comp-rank-top">${escapeText(topPct)}</span><span class="comp-rank-pos">(${escapeText(place)} / ${escapeText(total)})</span>`;
+    }
+
     function competitionDetails(item) {
         const tier = medalTier(item.medal);
         return [
             item.result &&
-                `<span class="comp-badge comp-badge--${tier}">${ICONS.medal}<span>${escapeText(item.result)}</span></span>`,
+                `<span class="comp-badge comp-badge--${tier}">${tierIcon(tier)}<span>${escapeText(item.result)}</span></span>`,
             item.rank &&
-                `<span class="comp-meta">${ICONS.rank}<span>${escapeText(item.rank)}</span></span>`,
+                `<span class="comp-meta comp-meta--rank">${ICONS.rank}${formatCompetitionRank(item.rank)}</span>`,
             item.bonus &&
                 `<span class="comp-meta">${ICONS.bonus}<span>${escapeText(item.bonus)}</span></span>`,
         ]

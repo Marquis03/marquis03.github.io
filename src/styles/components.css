@@ -657,7 +657,7 @@
   font-weight: 600;
   line-height: 1.45;
 }
-.comp-badge .ui-icon { width: 13px; height: 13px; }
+.comp-badge .ui-icon { width: 15px; height: 15px; }
 .comp-badge--gold { background: var(--tier-gold-bg); color: var(--tier-gold-text); border-color: var(--tier-gold-border); }
 .comp-badge--silver { background: var(--tier-silver-bg); color: var(--tier-silver-text); border-color: var(--tier-silver-border); }
 .comp-badge--bronze { background: var(--tier-bronze-bg); color: var(--tier-bronze-text); border-color: var(--tier-bronze-border); }
@@ -671,7 +671,13 @@
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
 }
-.comp-meta .ui-icon { width: 13px; height: 13px; color: var(--text-tertiary); }
+.comp-meta .ui-icon { width: 14px; height: 14px; color: var(--text-tertiary); }
+.comp-rank-top { font-weight: 600; color: var(--text-primary); }
+.comp-rank-pos {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  color: var(--text-tertiary);
+}
 
 /* Footer */
 .site-footer {
