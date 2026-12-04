@@ -95,6 +95,10 @@ window.HOMEPAGE_DATA.profile = {
             label: "LinkedIn",
             url: "https://www.linkedin.com/in/marquis03/",
         },
+        {
+            label: "Kaggle",
+            url: "https://www.kaggle.com/marquis03",
+        },
     ],
 };
 }

@@ -20,6 +20,7 @@
 - DBLP: https://dblp.org/pid/84/8116-3
 - ACL Anthology: https://aclanthology.org/people/jue-hou-3503/
 - LinkedIn: https://www.linkedin.com/in/marquis03/
+- Kaggle: https://www.kaggle.com/marquis03
 
 ## Publications
 - **G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning** *(Selected)*
