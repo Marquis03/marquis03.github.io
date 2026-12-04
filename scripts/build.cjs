@@ -218,11 +218,14 @@ function renderMetadata(data, version) {
     const googleVerification = site.verification?.google
         ? `<meta name="google-site-verification" content="${escapeAttribute(site.verification.google)}">\n`
         : "";
+    const bingVerification = site.verification?.bing
+        ? `<meta name="msvalidate.01" content="${escapeAttribute(site.verification.bing)}">\n`
+        : "";
 
     return `<meta name="author" content="${escapeAttribute(title)}">
 <meta name="description" content="${escapeAttribute(site.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-${googleVerification}<title>${escapeAttribute(title)}</title>
+${googleVerification}${bingVerification}<title>${escapeAttribute(title)}</title>
 <link rel="canonical" href="${escapeAttribute(siteUrl)}">
 <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly academic profile">
 <meta property="og:type" content="profile">

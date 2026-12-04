@@ -11,6 +11,7 @@ window.HOMEPAGE_DATA.site = {
     },
     verification: {
         google: "0MpA9KoL71BW5YFerAv_P29zlATKZEWZtyI6ICK2XJg",
+        bing: "390C5F1424AB7444F1B8E05DA02232BF",
     },
     analytics: {
         provider: "umami",
