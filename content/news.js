@@ -3,6 +3,11 @@ window.HOMEPAGE_DATA.news = {
     visibleCount: 3,
     entries: [
         {
+            date: "2026.12",
+            content:
+                'Won a <strong>Silver Medal</strong> in <a href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3">ARC Prize 2026 — ARC-AGI-3</a> (Top 3.80%).',
+        },
+        {
             date: "2026.11",
             content:
                 'Released <a href="https://arxiv.org/abs/2611.36935"><strong>G-Skill</strong></a> for graph-grounded skill evolution in agentic RL (<a href="https://github.com/XMUDeepLIT/G-Skill">code</a>, <a href="https://xmudeeplit.github.io/G-Skill/">project</a>).',

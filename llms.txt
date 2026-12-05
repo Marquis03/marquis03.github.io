@@ -23,6 +23,10 @@
 - Kaggle: https://www.kaggle.com/marquis03
 
 ## Publications
+- **PAWN: Progress-Aware World Action Models for UAV Vision-and-Language Navigation**
+  - Authors: Hengxing Cai, Jinhan Dong*, Changhao Nai*, Yijie Rao, Jue Hou, Zanyang Zhong, Haidong Wang, Renxin Zhong†
+  - Venue: arXiv preprint arXiv:2611.38696
+  - Links: [arXiv](https://arxiv.org/abs/2611.38696)
 - **G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning** *(Selected)*
   - Authors: Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†
   - Venue: arXiv preprint arXiv:2611.36935
@@ -57,6 +61,7 @@
 - **DP Technology** (2025.02 – 2026.05, Beijing / Remote): LLM Algorithm Intern
 
 ## Honors & Competitions
+- **ARC Prize 2026 — ARC-AGI-3** (2026.12) *(Selected)*: Silver Medal · 187th of 4,923 · Top 3.80%
 - **iFLYTEK AI Developer Competition — Domain Term Translation Challenge** (2025.11) *(Selected)*: Second Place · 2nd of 120 · Top 1.7% · CNY 3,000
 - **AFAC2025 — Compression of Long Chain-of-Thought in the Financial Field** (2025.08) *(Selected)*: Rookie Award · 8th of 1,056 · Top 0.76% · CNY 5,000
 - **AI Mathematical Olympiad — Progress Prize 2** (2025.04): Bronze Medal · 182nd of 2,212 · Top 8.23%
@@ -71,8 +76,8 @@
 - **ICPC China Sichuan Provincial Programming Contest** (2022.10): Bronze Medal
 
 ## Recent News
+- 2026.12: Won a Silver Medal in ARC Prize 2026 — ARC-AGI-3 (Top 3.80%).
 - 2026.11: Released G-Skill for graph-grounded skill evolution in agentic RL (code, project).
 - 2026.10: Released ProgramGym for scaling long-horizon program reproduction environments.
 - 2026.10: Our paper MppReasoner was published in Findings of EMNLP 2026.
 - 2026.05: Started my internship at Unisound in Xiamen, working on Code Agent optimization.
-- 2025.11: Won Second Place in the iFLYTEK AI Developer Competition — Domain Term Translation Challenge.

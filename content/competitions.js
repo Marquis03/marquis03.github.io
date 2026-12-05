@@ -1,6 +1,18 @@
 window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
 window.HOMEPAGE_DATA.competitions = [
     {
+        logo: "arc-prize.svg",
+        logoWidth: 460,
+        logoHeight: 200,
+        name: "ARC Prize 2026 — ARC-AGI-3",
+        url: "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3",
+        medal: "🥈",
+        result: "Silver Medal",
+        rank: "187th of 4,923 · Top 3.80%",
+        date: "2026.12",
+        selected: true,
+    },
+    {
         logo: "科大讯飞.svg",
         logoWidth: 548,
         logoHeight: 200,
