@@ -69,6 +69,34 @@
         });
     }
 
+    function applyLogoRatioClass(container, img) {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const ratio = img.naturalWidth / img.naturalHeight;
+        const cls =
+            ratio >= 2.2
+                ? "record-logo--wide"
+                : ratio > 1.25
+                  ? "record-logo--landscape"
+                  : "record-logo--square";
+        container.classList.add(cls);
+    }
+
+    function normalizeDynamicLogoPlates() {
+        document.querySelectorAll(".record-logo").forEach((container) => {
+            if (
+                container.classList.contains("record-logo--square") ||
+                container.classList.contains("record-logo--landscape") ||
+                container.classList.contains("record-logo--wide")
+            ) {
+                return;
+            }
+            const img = container.querySelector("img");
+            if (!img) return;
+            if (img.complete) applyLogoRatioClass(container, img);
+            else img.addEventListener("load", () => applyLogoRatioClass(container, img), { once: true });
+        });
+    }
+
     const organizations = data.organizations;
     const selfName = data.profile && data.profile.name;
 
@@ -83,14 +111,15 @@
         renderers.research(entries, { enhanced: true, selfName }),
     );
     renderIfNeeded("education", "education", (entries) =>
-        renderers.institutions(entries, "Education", "education-list"),
+        renderers.institutions(entries, "Education", "education-list", { organizations }),
     );
     renderIfNeeded("experience", "experience", (entries) =>
-        renderers.institutions(entries, "Experience", "experience-list"),
+        renderers.institutions(entries, "Experience", "experience-list", { organizations }),
     );
     renderIfNeeded("competition", "competitions", (entries) =>
         renderers.competitions(entries, { enhanced: true }),
     );
     renderIfNeeded("site-footer", "site", renderers.footer);
+    normalizeDynamicLogoPlates();
     configureLinkTargets();
 })();

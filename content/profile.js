@@ -1,19 +1,9 @@
 window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
-{
-const organizations = window.HOMEPAGE_DATA.organizations;
-const xmu = organizations.xmu;
-const swufe = organizations.swufe;
-const unisound = organizations.unisound;
-
 window.HOMEPAGE_DATA.profile = {
     name: "Jue Hou",
-    givenName: "Jue",
-    familyName: "Hou",
     chineseName: "侯爵",
     avatar: "assets/images/avatar.jpg",
     avatarAlt: "Portrait of Jue Hou",
-    avatarWidth: 1080,
-    avatarHeight: 1080,
     caption: "Photographed in<br>Dujiangyan City, Sichuan, China",
     interests: [
         "LLM Reasoning",
@@ -23,32 +13,19 @@ window.HOMEPAGE_DATA.profile = {
     ],
     metadata: {
         alternateNames: ["侯爵", "Marquis03"],
-        orcid: "0009-0009-0738-3503",
         jobTitle:
             "M.Eng. Student in Electronic Information, specializing in Artificial Intelligence",
         advisor: {
             name: "Prof. Jinsong Su",
             url: "https://scholar.google.com/citations?user=w6qCk3sAAAAJ",
         },
-        affiliation: {
-            name: xmu.name,
-            alternateName: "厦门大学",
-            url: xmu.url,
-        },
-        worksFor: {
-            name: unisound.name,
-            alternateName: "云知声",
-            url: unisound.url,
-        },
+        affiliation: "xmu",
+        worksFor: "unisound",
         occupation: {
             name: "Model Optimization Intern (Code Agent)",
             location: "Xiamen",
         },
-        alumniOf: {
-            name: swufe.name,
-            alternateName: "西南财经大学",
-            url: swufe.url,
-        },
+        alumniOf: "swufe",
     },
     bio: [
         'I am an M.Eng. student in Electronic Information, specializing in Artificial Intelligence at {{org:xmu}}, advised by <a href="https://scholar.google.com/citations?user=w6qCk3sAAAAJ">Prof. Jinsong Su</a>. I am currently a Model Optimization Intern at {{org:unisound:short}}, working on Code Agent optimization.',
@@ -99,4 +76,3 @@ window.HOMEPAGE_DATA.profile = {
         },
     ],
 };
-}

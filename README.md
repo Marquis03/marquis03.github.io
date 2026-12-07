@@ -54,7 +54,8 @@ marquis03.github.io/
 └── scripts/                   # [Local Tooling] Pure Node.js built-ins, zero npm dependencies
     ├── build.cjs              # Regenerates static HTML, JSON-LD, sitemap.xml, robots.txt, llms.txt
     ├── check.cjs              # Validates content schemas, local paths, IDs, and SEO/GEO files
-    └── manifest.cjs           # Shared list of content, stylesheet, and script entry files
+    ├── manifest.cjs           # Shared entry list + auto-derivation of image dimensions & metadata
+    └── image-size.cjs         # Zero-dependency PNG/JPEG/WebP/SVG dimension reader
 ```
 
 ---

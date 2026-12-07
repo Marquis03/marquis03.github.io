@@ -2,8 +2,6 @@ window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
 window.HOMEPAGE_DATA.competitions = [
     {
         logo: "arc-prize.svg",
-        logoWidth: 460,
-        logoHeight: 200,
         name: "ARC Prize 2026 — ARC-AGI-3",
         url: "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3",
         medal: "🥈",
@@ -14,8 +12,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "科大讯飞.svg",
-        logoWidth: 548,
-        logoHeight: 200,
         name: "iFLYTEK AI Developer Competition — Domain Term Translation Challenge",
         url: "https://challenge.xfyun.cn/topic/info?type=domain-term-translation",
         medal: "🥈",
@@ -27,8 +23,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "蚂蚁集团.svg",
-        logoWidth: 504,
-        logoHeight: 200,
         name: "AFAC2025 — Compression of Long Chain-of-Thought in the Financial Field",
         url: "https://tianchi.aliyun.com/competition/entrance/532353",
         medal: "🏅",
@@ -40,8 +34,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "AIMO.svg",
-        logoWidth: 570,
-        logoHeight: 244,
         name: "AI Mathematical Olympiad — Progress Prize 2",
         url: "https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-2",
         medal: "🥉",
@@ -52,8 +44,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "SAIS.webp",
-        logoWidth: 400,
-        logoHeight: 127,
         name: "The 2nd World AI4S Prize — Market Game and Price Prediction",
         url: "https://competition.ai4s.com.cn/",
         medal: "🏅",
@@ -65,8 +55,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "吉利汽车集团.svg",
-        logoWidth: 1624,
-        logoHeight: 529,
         name: "Global Intelligent Vehicle AI Challenge — Intelligent Driving Vehicle Virtual Simulation Video Data Understanding",
         url: "https://tianchi.aliyun.com/competition/entrance/532155",
         medal: "🏅",
@@ -78,8 +66,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "复旦大学.svg",
-        logoWidth: 228,
-        logoHeight: 73,
         name: "CFFF Prize — Metal-Organic Framework Materials Synthesis Conditions Prediction",
         url: "https://tianchi.aliyun.com/competition/entrance/532116",
         medal: "🏅",
@@ -91,8 +77,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "CUMCM.png",
-        logoWidth: 512,
-        logoHeight: 512,
         name: "Contemporary Undergraduate Mathematical Contest in Modeling",
         url: "https://www.mcm.edu.cn/html_cn/node/495b16715673eaee3a770d99aaf9d857.html",
         medal: "🥈",
@@ -102,8 +86,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "icpc_foundation.svg",
-        logoWidth: 910,
-        logoHeight: 646,
         name: "ICPC Asia Xi’an Regional Contest",
         url: "assets/certificates/2023_ICPC_Xian_Regional_Bronze.pdf",
         medal: "🥉",
@@ -113,8 +95,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "icpc_foundation.svg",
-        logoWidth: 910,
-        logoHeight: 646,
         name: "ICPC China Sichuan Provincial Programming Contest",
         url: "assets/certificates/2023_ICPC_Sichuan_Provincial_Gold.png",
         medal: "🥇",
@@ -124,8 +104,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "GPLT.png",
-        logoWidth: 351,
-        logoHeight: 508,
         name: "Group Programming Ladder Tournament",
         url: "assets/certificates/CCCC2023GPLT05374-个人三等奖-西南财经大学-西南财大1队-侯爵.pdf",
         medal: "🥉",
@@ -135,8 +113,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "COMAP-logo-EF3340.svg",
-        logoWidth: 2917,
-        logoHeight: 1875,
         name: "Mathematical Contest in Modeling",
         url: "assets/certificates/2023_MCM_H.pdf",
         medal: "🏅",
@@ -146,8 +122,6 @@ window.HOMEPAGE_DATA.competitions = [
     },
     {
         logo: "icpc_foundation.svg",
-        logoWidth: 910,
-        logoHeight: 646,
         name: "ICPC China Sichuan Provincial Programming Contest",
         url: "https://ac.nowcoder.com/acm/contest/42105",
         medal: "🥉",

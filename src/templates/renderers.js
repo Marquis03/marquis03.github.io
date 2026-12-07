@@ -43,6 +43,12 @@
         return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
+    function sizeAttrs(width, height) {
+        return Number(width) > 0 && Number(height) > 0
+            ? ` width="${width}" height="${height}"`
+            : "";
+    }
+
     function organizationLinkMarkup(organization, useShortName) {
         const label = useShortName && organization.shortName
             ? organization.shortName
@@ -50,7 +56,7 @@
         const ariaLabel = label === organization.name
             ? ""
             : ` aria-label="${escapeAttribute(organization.name)}"`;
-        return `<a class="affiliation-link" href="${assetAttribute(organization.url)}"${ariaLabel}><img src="${assetAttribute(`assets/images/logos/${organization.logo}`)}" alt="" aria-hidden="true" width="${organization.logoWidth}" height="${organization.logoHeight}">${escapeText(label)}</a>`;
+        return `<a class="affiliation-link" href="${assetAttribute(organization.url)}"${ariaLabel}><img src="${assetAttribute(`assets/images/logos/${organization.logo}`)}" alt="" aria-hidden="true"${sizeAttrs(organization.logoWidth, organization.logoHeight)}>${escapeText(label)}</a>`;
     }
 
     // Expands {{org:key}} and {{org:key:short}} placeholders in rich content strings.
@@ -78,10 +84,38 @@
     }
 
     function logoRatioClass(width, height) {
-        const ratio = Number(width) && Number(height) ? width / height : 1;
+        if (!Number(width) || !Number(height)) return "";
+        const ratio = width / height;
         if (ratio >= 2.2) return "record-logo--wide";
         if (ratio > 1.25) return "record-logo--landscape";
         return "record-logo--square";
+    }
+
+    function inferPaperYear(paper) {
+        if (paper.year) return Number(paper.year);
+        const venueYear = String(paper.venue || "").match(/\b(20\d{2})\b/);
+        if (venueYear) return Number(venueYear[1]);
+        const arxivId = String(paper.venue || paper.url || "").match(/\b(\d{2})(?:0[1-9]|1[0-2])\.\d{4,5}\b/);
+        if (arxivId) return 2000 + Number(arxivId[1]);
+        const bibYear = String(paper.bibtex || "").match(/\byear\s*=\s*[{" ]*(\d{4})/i);
+        if (bibYear) return Number(bibYear[1]);
+        return null;
+    }
+
+    function inferVenueType(paper) {
+        if (paper.venueType === "conference" || paper.venueType === "preprint") {
+            return paper.venueType;
+        }
+        return /^arXiv\b/i.test(String(paper.venue || "")) ? "preprint" : "conference";
+    }
+
+    function inferVenueShort(paper, venueType) {
+        if (paper.venueShort) return paper.venueShort;
+        if (venueType === "preprint") {
+            const year = inferPaperYear(paper);
+            return year ? `arXiv ${year}` : "arXiv";
+        }
+        return "";
     }
 
     function medalTier(medal) {
@@ -161,7 +195,7 @@
       </div>
       <figure class="profile-portrait">
         <div class="avatar-frame">
-          <img class="avatar" src="${assetAttribute(profileData.avatar)}" alt="${escapeAttribute(profileData.avatarAlt)}" width="${profileData.avatarWidth}" height="${profileData.avatarHeight}" fetchpriority="high">
+          <img class="avatar" src="${assetAttribute(profileData.avatar)}" alt="${escapeAttribute(profileData.avatarAlt)}"${sizeAttrs(profileData.avatarWidth, profileData.avatarHeight)} fetchpriority="high">
         </div>
         <figcaption class="portrait-caption">${renderRichText(profileData.caption, organizations)}</figcaption>
       </figure>
@@ -235,9 +269,10 @@
         const selfName = options && options.selfName;
         const papers = entries
             .map((paper, index) => {
-                const venueType = paper.venueType === "conference" ? "conference" : "preprint";
-                const venueBadge = paper.venueShort
-                    ? `<span class="venue-badge venue-badge--${venueType}">${escapeText(paper.venueShort)}</span>`
+                const venueType = inferVenueType(paper);
+                const venueShort = inferVenueShort(paper, venueType);
+                const venueBadge = venueShort
+                    ? `<span class="venue-badge venue-badge--${venueType}">${escapeText(venueShort)}</span>`
                     : "";
                 const bibtexPanel = paper.bibtex
                     ? `
@@ -262,7 +297,7 @@
       >
         <a class="paper-figure" href="${assetAttribute(paper.image)}" data-figure data-caption="${escapeAttribute(paper.title)}" aria-label="Preview figure for ${escapeAttribute(paper.title)}">
           <span class="paper-figure__frame">
-            <img src="${assetAttribute(paper.image)}" alt="Overview figure of ${escapeAttribute(paper.title)}" width="${paper.imageWidth}" height="${paper.imageHeight}" loading="lazy" decoding="async">
+            <img src="${assetAttribute(paper.image)}" alt="Overview figure of ${escapeAttribute(paper.title)}"${sizeAttrs(paper.imageWidth, paper.imageHeight)} loading="lazy" decoding="async">
             <span class="paper-figure__zoom" aria-hidden="true">${ICONS.zoom}</span>
           </span>
         </a>
@@ -335,8 +370,8 @@
         data-reveal-item
         ${enhanced && !item.selected ? "hidden" : ""}
       >
-        <a class="record-logo ${ratioClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.name)}">
-          <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
+        <a class="record-logo${ratioClass ? ` ${ratioClass}` : ""}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.name)}">
+          <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt=""${sizeAttrs(item.logoWidth, item.logoHeight)} loading="lazy" decoding="async">
         </a>
         <div class="record-content">
           <div class="record-heading">
@@ -378,19 +413,35 @@
         return `${startMarkup} – ${endMarkup}`;
     }
 
-    function institutionRows(entries) {
+    function resolveInstitutionItem(item, organizations) {
+        const org = item.org && organizations ? organizations[item.org] : null;
+        if (!org) return item;
+        const useRecordLogo = Boolean(org.recordLogo);
+        return {
+            ...item,
+            institution: item.institution || org.name,
+            url: item.url !== undefined ? item.url : org.url,
+            logo: item.logo || (useRecordLogo ? org.recordLogo : org.logo),
+            logoWidth: item.logoWidth || (useRecordLogo ? org.recordLogoWidth : org.logoWidth),
+            logoHeight: item.logoHeight || (useRecordLogo ? org.recordLogoHeight : org.logoHeight),
+        };
+    }
+
+    function institutionRows(entries, organizations) {
         return entries
-            .map((item) => {
+            .map((rawItem) => {
+                const item = resolveInstitutionItem(rawItem, organizations);
                 const ratioClass = logoRatioClass(item.logoWidth, item.logoHeight);
+                const logoClass = `record-logo${ratioClass ? ` ${ratioClass}` : ""}`;
                 const logo = item.url
                     ? `
-          <a class="record-logo ${ratioClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.institution)}">
-            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
+          <a class="${logoClass}" href="${assetAttribute(item.url)}" aria-label="${escapeAttribute(item.institution)}">
+            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt=""${sizeAttrs(item.logoWidth, item.logoHeight)} loading="lazy" decoding="async">
           </a>
         `
                     : `
-          <div class="record-logo ${ratioClass}">
-            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="${escapeAttribute(item.institution)}" width="${item.logoWidth}" height="${item.logoHeight}" loading="lazy" decoding="async">
+          <div class="${logoClass}">
+            <img src="${assetAttribute(`assets/images/logos/${item.logo}`)}" alt="${escapeAttribute(item.institution)}"${sizeAttrs(item.logoWidth, item.logoHeight)} loading="lazy" decoding="async">
           </div>
         `;
                 const name = item.url
@@ -419,12 +470,13 @@
             .join("");
     }
 
-    function institutions(entries, title, listId) {
+    function institutions(entries, title, listId, options) {
+        const organizations = options && options.organizations;
         return `
       <header class="section-heading" data-reveal-item>
         <h2 class="section-title">${escapeText(title)}</h2>
       </header>
-      <div id="${escapeAttribute(listId)}">${institutionRows(entries)}</div>
+      <div id="${escapeAttribute(listId)}">${institutionRows(entries, organizations)}</div>
     `;
     }
 

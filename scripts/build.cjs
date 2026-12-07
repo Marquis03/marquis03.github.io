@@ -234,9 +234,13 @@ function renderMetadata(data) {
     const bingVerification = site.verification?.bing
         ? `<meta name="msvalidate.01" content="${escapeAttribute(site.verification.bing)}">\n`
         : "";
+    const keywordsList =
+        Array.isArray(site.resolvedKeywords) && site.resolvedKeywords.length > 0
+            ? site.resolvedKeywords
+            : site.keywords;
     const keywordsMeta =
-        Array.isArray(site.keywords) && site.keywords.length > 0
-            ? `<meta name="keywords" content="${escapeAttribute(site.keywords.join(", "))}">\n`
+        Array.isArray(keywordsList) && keywordsList.length > 0
+            ? `<meta name="keywords" content="${escapeAttribute(keywordsList.join(", "))}">\n`
             : "";
     const relMeUrls = Array.from(
         new Set(
@@ -415,12 +419,12 @@ function build() {
         ["research", renderers.research(data.research, { enhanced: false, selfName }), "      "],
         [
             "education",
-            renderers.institutions(data.education, "Education", "education-list"),
+            renderers.institutions(data.education, "Education", "education-list", { organizations }),
             "      ",
         ],
         [
             "experience",
-            renderers.institutions(data.experience, "Experience", "experience-list"),
+            renderers.institutions(data.experience, "Experience", "experience-list", { organizations }),
             "      ",
         ],
         [
