@@ -97,6 +97,16 @@
         });
     }
 
+    // file:// previews cannot fetch .bib files. Reuse the built citations by ID,
+    // so reordering the local publication list cannot swap references.
+    function withCitations(entries) {
+        const citations = new Map();
+        document.querySelectorAll("[data-publication] code").forEach((code) => {
+            citations.set(code.closest("[data-publication]").dataset.publication, code.textContent);
+        });
+        return entries.map((paper) => ({ ...paper, bibtex: citations.get(paper.id) }));
+    }
+
     const organizations = data.organizations;
     const selfName = data.profile && data.profile.name;
 
@@ -108,7 +118,7 @@
         renderers.news(newsData, { enhanced: true, organizations }),
     );
     renderIfNeeded("research", "research", (entries) =>
-        renderers.research(entries, { enhanced: true, selfName }),
+        renderers.research(withCitations(entries), { enhanced: true, selfName }),
     );
     renderIfNeeded("education", "education", (entries) =>
         renderers.institutions(entries, "Education", "education-list", { organizations }),

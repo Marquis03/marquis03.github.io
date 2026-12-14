@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<script>
+  // Keep bookmarks to renamed public assets working on GitHub Pages.
+  const redirects = {
+    "assets/images/logos/AIMO.svg": "assets/images/logos/aimo.svg",
+    "assets/images/logos/COMAP-logo-EF3340.svg": "assets/images/logos/comap.svg",
+    "assets/images/logos/CUMCM.png": "assets/images/logos/cumcm.png",
+    "assets/images/logos/DPT.png": "assets/images/logos/dp-technology.png",
+    "assets/images/logos/DPTechnology.png": "assets/images/logos/dp-technology-wordmark.png",
+    "assets/images/logos/GPLT.png": "assets/images/logos/gplt.png",
+    "assets/images/logos/icpc_foundation.svg": "assets/images/logos/icpc.svg",
+    "assets/images/logos/SAIS.webp": "assets/images/logos/sais.webp",
+    "assets/images/logos/吉利汽车集团.svg": "assets/images/logos/geely.svg",
+    "assets/images/logos/复旦大学.svg": "assets/images/logos/fudan.svg",
+    "assets/images/logos/科大讯飞.svg": "assets/images/logos/iflytek.svg",
+    "assets/images/logos/蚂蚁集团.svg": "assets/images/logos/ant-group.svg",
+    "assets/images/publications/AirVLN-R1.webp": "assets/images/publications/air-nav.webp",
+    "assets/images/publications/Doc2SAR.webp": "assets/images/publications/doc2sar.webp",
+    "assets/images/publications/G-Skill.webp": "assets/images/publications/g-skill.webp",
+    "assets/images/publications/MM-R5.webp": "assets/images/publications/mm-r5.webp",
+    "assets/images/publications/MPPReasoner.webp": "assets/images/publications/mpp-reasoner.webp",
+    "assets/images/publications/PAWN.webp": "assets/images/publications/pawn.webp",
+    "assets/images/publications/PBAgent.webp": "assets/images/publications/program-gym.webp",
+    "assets/certificates/2023_ICPC_Sichuan_Provincial_Gold.png": "assets/certificates/2023-icpc-sichuan-gold.png",
+    "assets/certificates/2023_ICPC_Xian_Regional_Bronze.pdf": "assets/certificates/2023-icpc-xian-bronze.pdf",
+    "assets/certificates/2023_MCM_H.pdf": "assets/certificates/2023-mcm-honorable-mention.pdf",
+    "assets/certificates/CCCC2023GPLT05374-个人三等奖-西南财经大学-西南财大1队-侯爵.pdf": "assets/certificates/2023-gplt-individual-third-prize.pdf"
+  };
+  try {
+    const key = decodeURIComponent(location.pathname.slice(1));
+    if (Object.hasOwn(redirects, key)) {
+      location.replace("/" + redirects[key] + location.search + location.hash);
+    }
+  } catch {}
+</script>
+<h1>Page not found</h1>
+<a href="/">Return to homepage</a>
+</html>

@@ -3,12 +3,14 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { readImageSize } = require("./image-size.cjs");
 
+const { attachCitations } = require("./citations.cjs");
+
 const contentFiles = [
     "content/site.js",
     "content/organizations.js",
     "content/profile.js",
     "content/news.js",
-    "content/research.js",
+    "content/publications.js",
     "content/education.js",
     "content/experience.js",
     "content/competitions.js",
@@ -17,16 +19,22 @@ const contentFiles = [
 const styleFiles = [
     "src/styles/tokens.css",
     "src/styles/base.css",
-    "src/styles/components.css",
+    "src/styles/navigation.css",
+    "src/styles/profile.css",
+    "src/styles/sections.css",
+    "src/styles/publications.css",
+    "src/styles/records.css",
+    "src/styles/footer.css",
+    "src/styles/overlays.css",
     "src/styles/responsive.css",
 ];
 
 const scriptFiles = [
-    "src/templates/renderers.js",
-    "src/scripts/app.js",
-    "src/scripts/navigation.js",
-    "src/scripts/interactions.js",
-    "src/scripts/analytics.js",
+    "src/templates/sections.js",
+    "src/client/homepage.js",
+    "src/client/navigation.js",
+    "src/client/interactions.js",
+    "src/client/analytics.js",
 ];
 
 const runtimeScripts = [...contentFiles, ...scriptFiles];
@@ -205,7 +213,9 @@ function loadHomepageData(projectRoot) {
         vm.runInContext(source, context, { filename: filePath });
     }
 
-    return enrichHomepageData(context.window.HOMEPAGE_DATA, projectRoot);
+    const data = context.window.HOMEPAGE_DATA;
+    attachCitations(data.research, projectRoot);
+    return enrichHomepageData(data, projectRoot);
 }
 
 module.exports = {

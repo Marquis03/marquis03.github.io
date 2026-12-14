@@ -6,85 +6,44 @@ Website: https://marquis03.github.io/
 
 ---
 
-## Project Architecture
+## Editing the homepage
 
-The repository is organized around strict separation of **Content**, **Presentation/Behavior**, **Static Assets**, and **Build/Validation Tooling**:
+Use Node.js 22 to match CI. No package installation is needed.
 
-```text
-marquis03.github.io/
-├── index.html                 # Generated entry page (pre-rendered static HTML + progressive enhancement)
-├── robots.txt                 # Auto-generated crawler & AI-agent access policy
-├── sitemap.xml                # Auto-generated XML sitemap
-├── llms.txt                   # Auto-generated GEO profile (LLM-friendly Markdown summary)
-├── .gitattributes             # Enforces consistent LF line endings across platforms
-├── .nojekyll                  # GitHub Pages direct static hosting flag
-├── .github/workflows/check.yml # CI check verifying static build sync and data integrity
-│
-├── content/                   # [Information Layer] Edit only these files to update personal info
-│   ├── site.js                # Site URL, title, description, navigation, verification & analytics
-│   ├── organizations.js       # Shared institution/company entities, links, and logos
-│   ├── profile.js             # Name, research interests, bio, avatar, contact & social links
-│   ├── news.js                # News timeline entries and default visible count
-│   ├── research.js            # Publications, venues, badges, links, and BibTeX entries
-│   ├── education.js           # Education records
-│   ├── experience.js          # Internship and work experience records
-│   └── competitions.js        # Competition awards, rankings, and prizes
-│
-├── src/                       # [Template, Style & Behavior Layer] Decoupled from personal data
-│   ├── template.html          # Clean HTML shell source used by scripts/build.cjs to generate index.html
-│   ├── styles/
-│   │   ├── tokens.css         # Light & dark theme palettes, typography, shadows, tier colors
-│   │   ├── base.css           # Fonts, reset, layout shell, scroll progress, reveal motion
-│   │   ├── components.css     # Navigation, hero, news, papers, BibTeX, records, dialog, footer
-│   │   └── responsive.css     # Breakpoints, reduced-motion, and print styles
-│   ├── templates/
-│   │   └── renderers.js       # Pure HTML render functions shared by browser and static builder
-│   └── scripts/
-│       ├── app.js             # Client-side hydration & external link accessibility
-│       ├── navigation.js      # Scroll-spy sidebar / frosted sticky top bar
-│       ├── interactions.js    # Dark mode toggle, copy email/BibTeX, toggles, modal, scroll reveal
-│       └── analytics.js       # Production-only Umami analytics loader & academic event tracking
-│
-├── assets/                    # [Static Assets] Local fonts, icons, images, logos, certificates
-│   ├── certificates/
-│   ├── fonts/
-│   ├── icons/
-│   └── images/
-│
-└── scripts/                   # [Local Tooling] Pure Node.js built-ins, zero npm dependencies
-    ├── build.cjs              # Regenerates static HTML, JSON-LD, sitemap.xml, robots.txt, llms.txt
-    ├── check.cjs              # Validates content schemas, local paths, IDs, and SEO/GEO files
-    ├── manifest.cjs           # Shared entry list + auto-derivation of image dimensions & metadata
-    └── image-size.cjs         # Zero-dependency PNG/JPEG/WebP/SVG dimension reader
-```
-
----
-
-## Local Preview (Double-Click Ready)
-
-Simply **double-click `index.html`** to open it directly in any modern browser (`file://`).
-
-- Content files use classic `<script defer>` assignments (`window.HOMEPAGE_DATA`) instead of `fetch()` or ES Modules, avoiding `file://` CORS restrictions.
-- Modular CSS files are loaded via standard `<link rel="stylesheet">` tags in cascade order.
-- Committed `index.html` already includes full pre-rendered static HTML, so content remains accessible even with JavaScript disabled.
-
----
-
-## Editing & Building
-
-1. Edit the relevant file(s) inside `content/` (or styles/templates inside `src/`).
-2. Regenerate the static HTML and SEO/GEO artifacts:
-
-```powershell
+```sh
 node scripts/build.cjs
-```
-
-3. Verify everything is in sync and passes all integrity checks:
-
-```powershell
 node scripts/build.cjs --check
 node scripts/check.cjs
 ```
+
+Open `index.html` directly to preview the site. The browser renders local content edits on reload. Rebuild after editing citations, templates or the asset manifest, and before publishing. Commit the generated files together with the sources.
+
+### Adding a publication
+
+Choose a unique, stable ID in lowercase kebab-case. Use it for all three parts of the publication.
+
+| Purpose | Example |
+| --- | --- |
+| Title, authors, venue, links and selection | `id: "g-skill"` in `content/publications.js` |
+| One complete BibTeX entry | `content/citations/g-skill.bib` |
+| Overview figure | `assets/images/publications/g-skill.webp` |
+
+Keep the original BibTeX key inside the file. Reordering publications does not affect citation matching. The build checks for duplicate IDs, duplicate citation keys, missing files and unused entries. It embeds the citation text in `index.html` so local previews work offline without fetching files.
+
+### Finding the right file
+
+| Directory | Contents |
+| --- | --- |
+| `content/` | Site settings, profile, institutions, news, publications, education, experience and competitions |
+| `src/templates/` | HTML shell in `page.html` and shared markup functions in `sections.js` |
+| `src/client/` | Local preview, navigation, interactions and production analytics |
+| `src/styles/` | Design tokens, base rules, component styles by section and responsive overrides |
+| `assets/` | Fonts, icons, images, organization logos and award certificates |
+| `scripts/` | Build, validation, citation loading, image dimensions and the ordered asset manifest |
+
+Register styles and scripts once in `scripts/manifest.cjs`. The build inserts them into the HTML in order. Use lowercase kebab-case for source and asset names. For certificates include the year, event and result, for example `2023-icpc-sichuan-gold.png`.
+
+The GitHub Pages fallback in `404.html` forwards browser visits to renamed assets when JavaScript is enabled. Use the new paths for embedded images and direct downloads.
 
 ---
 

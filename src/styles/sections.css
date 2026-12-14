@@ -1,0 +1,86 @@
+/* Main sections */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 18px;
+}
+.section-heading::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.section-heading .research-toggle { order: 1; }
+.section-heading .research-toggle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.section-heading .research-toggle[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-heading);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.news-section { margin-top: 44px; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px var(--row-gutter);
+  margin: 0 calc(var(--row-gutter) * -1);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  transition: background-color var(--motion-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .news-list li:hover { background: var(--bg-hover); }
+}
+.news-list time {
+  color: var(--accent-blue);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.news-list p { color: var(--text-secondary); }
+
+/* Section toggle button (News, Research, Competition) */
+.research-heading { margin-bottom: 10px; }
+.research-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
+}
+.research-toggle:hover {
+  color: var(--link-color);
+  border-color: var(--accent-blue-border);
+  background: var(--bg-hover);
+}
+.paper-meta-note { margin: 2px 0 14px; color: var(--text-tertiary); font-size: var(--font-size-sm); }
+#news-list, #research-papers, #competition-list { overflow-anchor: none; }

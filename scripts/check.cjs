@@ -7,7 +7,7 @@ const {
 } = require("./manifest.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
-const templatePath = path.join(projectRoot, "src", "template.html");
+const templatePath = path.join(projectRoot, "src", "templates", "page.html");
 const indexPath = path.join(projectRoot, "index.html");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
 const robotsPath = path.join(projectRoot, "robots.txt");
@@ -20,7 +20,7 @@ const llmsTxt = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, "utf8") : ""
 const errors = [];
 
 if (!fs.existsSync(templatePath)) {
-    errors.push("missing source HTML template: src/template.html");
+    errors.push("missing source HTML template: src/templates/page.html");
 }
 
 function requireString(value, label) {
@@ -231,6 +231,31 @@ for (const styleRelPath of styleFiles) {
             errors.push(`missing local CSS reference in ${styleRelPath}: ${reference}`);
         }
     }
+}
+
+// Compare directory entries literally, including on case-insensitive file systems.
+const sourcePaths = new Set();
+for (const root of ["assets", "content", "src", "scripts"]) {
+    const folder = path.join(projectRoot, root);
+    for (const name of fs.readdirSync(folder, { recursive: true })) {
+        const file = path.join(folder, name);
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)?$/.test(path.basename(name))) {
+            errors.push("expected lowercase kebab-case: " + path.relative(projectRoot, file));
+        }
+        if (fs.statSync(file).isFile()) sourcePaths.add(file);
+    }
+}
+for (const file of checkedLocalFiles) {
+    if (path.dirname(file) !== projectRoot && !sourcePaths.has(file)) {
+        errors.push("missing file or incorrect capitalization: " + path.relative(projectRoot, file));
+    }
+}
+
+const fallback = fs.readFileSync(path.join(projectRoot, "404.html"), "utf8");
+const redirects = JSON.parse(fallback.match(/const redirects = (\{[\s\S]*?\});/)?.[1] ?? "null");
+if (!redirects) errors.push("missing asset redirects in 404.html");
+for (const target of Object.values(redirects || {})) {
+    if (!sourcePaths.has(path.join(projectRoot, target))) errors.push("missing redirect target: " + target);
 }
 
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);

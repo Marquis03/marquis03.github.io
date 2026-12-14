@@ -1,0 +1,232 @@
+/* Research */
+.paper-row {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 22px var(--row-gutter);
+  margin: 0 calc(var(--row-gutter) * -1);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--motion-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .paper-row:hover { background: var(--bg-hover); }
+}
+.paper-figure { display: block; min-width: 0; }
+.paper-figure__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-medium) var(--ease-out),
+    transform var(--motion-medium) var(--ease-out);
+}
+[data-theme="dark"] .paper-figure__frame img { filter: brightness(0.96); }
+.paper-figure__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--motion-medium) var(--ease-out);
+}
+.paper-figure__zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(27, 32, 40, 0.78);
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out);
+}
+.paper-figure__zoom .ui-icon { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .paper-figure:hover .paper-figure__frame {
+    border-color: var(--accent-blue-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .paper-figure:hover .paper-figure__frame img { transform: scale(1.02); }
+  .paper-figure:hover .paper-figure__zoom,
+  .paper-figure:focus-visible .paper-figure__zoom { opacity: 1; transform: scale(1); }
+}
+
+.paper-body { min-width: 0; }
+.papertitle {
+  margin: 0 0 7px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+.papertitle a { color: var(--text-primary); }
+.papertitle a:hover { color: var(--link-color); }
+.authors { color: var(--text-secondary); font-size: var(--font-size-sm); line-height: 1.58; }
+.author-self {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  padding: 0 2px;
+  font-weight: 600;
+  color: var(--text-primary);
+  isolation: isolate;
+}
+.author-self::before {
+  position: absolute;
+  top: 52%;
+  right: -2px;
+  left: -2px;
+  z-index: -1;
+  height: .88em;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--highlight-yellow) 12%, transparent),
+    color-mix(in srgb, var(--highlight-yellow) calc(var(--highlight-opacity) * 100%), transparent) 12%,
+    color-mix(in srgb, var(--highlight-yellow) calc(var(--highlight-opacity) * 100%), transparent) 82%,
+    color-mix(in srgb, var(--highlight-yellow) 12%, transparent)
+  );
+  clip-path: polygon(0 22%, 9% 10%, 36% 17%, 68% 5%, 100% 18%, 99% 84%, 82% 94%, 51% 88%, 21% 100%, 1% 84%);
+  content: "";
+  transform: translateY(-50%) rotate(-.6deg) skewX(-2deg);
+}
+
+.venue-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin-top: 9px;
+  line-height: 1.5;
+}
+.venue-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: var(--font-size-2xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.venue-badge--conference {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue-border);
+}
+.venue-badge--preprint {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--line);
+}
+.venue-full {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+.paper-links-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+.link-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--ease-out);
+}
+.link-with-icon:hover {
+  color: var(--link-color);
+  border-color: var(--accent-blue-border);
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+}
+.link-with-icon[aria-expanded="true"] {
+  color: var(--link-color);
+  border-color: var(--accent-blue-border);
+  background: var(--accent-blue-soft);
+}
+.link-with-icon img, .link-with-icon svg { width: 15px; height: 15px; flex-shrink: 0; object-fit: contain; }
+
+/* BibTeX expandable panel */
+.bibtex-panel {
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  overflow: hidden;
+  animation: filter-item-enter var(--motion-fast) var(--ease-out) both;
+}
+.bibtex-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+.bibtex-panel__label {
+  font-size: var(--font-size-2xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.bibtex-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--font-size-2xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.bibtex-copy-btn:hover { color: var(--link-color); border-color: var(--accent-blue-border); }
+.bibtex-copy-btn .ui-icon { width: 13px; height: 13px; }
+.bibtex-code {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  white-space: pre;
+}

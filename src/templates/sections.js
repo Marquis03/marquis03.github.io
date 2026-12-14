@@ -276,7 +276,7 @@
                     : "";
                 const bibtexPanel = paper.bibtex
                     ? `
-          <div class="bibtex-panel" id="bibtex-${index}" hidden>
+          <div class="bibtex-panel" data-publication="${escapeAttribute(paper.id)}" id="bibtex-${index}" hidden>
             <div class="bibtex-panel__header">
               <span class="bibtex-panel__label">BibTeX Citation</span>
               <button class="bibtex-copy-btn" type="button" data-copy-bibtex="${escapeAttribute(paper.bibtex)}">

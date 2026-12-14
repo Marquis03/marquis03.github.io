@@ -27,7 +27,7 @@ window.HOMEPAGE_DATA.organizations = {
         shortName: "DP Technology",
         chineseName: "深势科技",
         url: "https://www.dp.tech/",
-        logo: "DPT.png",
-        recordLogo: "DPTechnology.png",
+        logo: "dp-technology.png",
+        recordLogo: "dp-technology-wordmark.png",
     },
 };

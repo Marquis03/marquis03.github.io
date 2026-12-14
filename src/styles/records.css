@@ -1,0 +1,116 @@
+/* Education, experience, and competition share one record layout. */
+.record-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 16px var(--row-gutter);
+  margin: 0 calc(var(--row-gutter) * -1);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--motion-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .record-row:hover { background: var(--bg-hover); }
+}
+
+.record-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 62px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--logo-surface);
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--motion-fast) ease, transform var(--motion-medium) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.record-logo:hover { border-color: var(--accent-blue-border); transform: translateY(-1px); }
+}
+.record-logo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+/* Optical area normalization across square seals vs wide horizontal wordmarks */
+.record-logo--square img { max-height: 44px; max-width: 44px; }
+.record-logo--landscape img { max-height: 42px; max-width: 82px; }
+.record-logo--wide img { max-height: 36px; max-width: 88px; }
+
+.record-content { min-width: 0; }
+.record-heading, .record-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: baseline; }
+.record-heading { margin-bottom: 5px; }
+.record-title { min-width: 0; margin: 0; font-size: var(--font-size-title); font-weight: 600; line-height: 1.42; }
+.record-title a { color: var(--text-primary); }
+.record-title a:hover { color: var(--link-color); }
+.record-details, .record-date, .record-location { color: var(--text-secondary); font-size: var(--font-size-sm); line-height: 1.55; }
+.record-date {
+  margin: 0;
+  text-align: right;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.record-details { min-width: 0; }
+.record-location { margin: 0; text-align: right; color: var(--text-tertiary); font-size: var(--font-size-xs); white-space: nowrap; }
+
+.news-list li, .paper-row, .record-row { position: relative; }
+.news-list li:not([hidden]) ~ li:not([hidden])::before,
+.paper-row:not([hidden]) ~ .paper-row:not([hidden])::before,
+.record-row:not([hidden]) ~ .record-row:not([hidden])::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--row-gutter);
+  right: var(--row-gutter);
+  height: 1px;
+  background: var(--line-subtle);
+  pointer-events: none;
+}
+
+/* Competition badges & metadata */
+.competition-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 2px;
+}
+.comp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: var(--font-size-2xs);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.comp-badge .ui-icon { width: 15px; height: 15px; }
+.comp-badge--gold { background: var(--tier-gold-bg); color: var(--tier-gold-text); border-color: var(--tier-gold-border); }
+.comp-badge--silver { background: var(--tier-silver-bg); color: var(--tier-silver-text); border-color: var(--tier-silver-border); }
+.comp-badge--bronze { background: var(--tier-bronze-bg); color: var(--tier-bronze-text); border-color: var(--tier-bronze-border); }
+.comp-badge--award { background: var(--tier-award-bg); color: var(--tier-award-text); border-color: var(--tier-award-border); }
+
+.comp-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.comp-meta .ui-icon { width: 14px; height: 14px; color: var(--text-tertiary); }
+.comp-rank-top { font-weight: 400; color: var(--text-secondary); }
+.comp-rank-pos {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  color: var(--text-tertiary);
+}

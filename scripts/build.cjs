@@ -1,9 +1,9 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { loadHomepageData } = require("./manifest.cjs");
+const { loadHomepageData, runtimeScripts, styleFiles } = require("./manifest.cjs");
 
 const projectRoot = path.resolve(__dirname, "..");
-const templatePath = path.join(projectRoot, "src", "template.html");
+const templatePath = path.join(projectRoot, "src", "templates", "page.html");
 const indexPath = path.join(projectRoot, "index.html");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
 const robotsPath = path.join(projectRoot, "robots.txt");
@@ -423,7 +423,7 @@ function readIfExists(filePath) {
 
 function build() {
     const data = loadHomepageData(projectRoot);
-    const renderers = require(path.join(projectRoot, "src", "templates", "renderers.js"));
+    const renderers = require(path.join(projectRoot, "src", "templates", "sections.js"));
     const organizations = data.organizations;
     const selfName = data.profile.name;
 
@@ -450,7 +450,12 @@ function build() {
         ["footer", renderers.footer(data.site), "      "],
     ];
 
-    const template = fs.readFileSync(templatePath, "utf8");
+    const assets = [
+        ...styleFiles.map((file) => `<link rel="stylesheet" href="${file}">`),
+        ...runtimeScripts.map((file) => `<script src="${file}" defer></script>`),
+    ];
+    const template = fs.readFileSync(templatePath, "utf8")
+        .replace("<!-- PAGE-ASSETS -->", assets.join("\n  "));
     const originalIndex = readIfExists(indexPath);
     const withMetadata = replaceMetadataBlock(template, renderMetadata(data));
     const generatedIndex = blocks.reduce(
