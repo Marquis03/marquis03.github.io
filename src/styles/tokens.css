@@ -3,7 +3,7 @@
   color-scheme: light;
   --text-primary: #1b2028;
   --text-secondary: #465060;
-  --text-tertiary: #6b7688;
+  --text-tertiary: #58687e;
   --bg-primary: #fcfcfd;
   --bg-elevated: #ffffff;
   --bg-surface: #f4f7fb;
@@ -49,7 +49,7 @@
   --font-size-title: 17.5px;
   --font-size-icon: 22px;
   --font-size-heading: 31px;
-  --font-size-display: 40px;
+  --font-size-display: 50px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 12px;

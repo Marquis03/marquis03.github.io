@@ -58,8 +58,6 @@
 
 @media (max-width: 850px) {
   .profile { grid-template-columns: minmax(0, 1fr) 210px; gap: 28px; }
-  .avatar-frame { border-radius: 40px; }
-  .avatar { border-radius: 36px; }
   .name { gap: 9px; }
   .chinese-name { font-size: var(--font-size-heading); }
   .paper-row { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; padding: 20px 12px; }
@@ -75,15 +73,23 @@
   .theme-toggle { padding: 7px; border-radius: 999px; }
   .theme-toggle__label { display: none; }
   .page-section { scroll-margin-top: 90px; margin-top: 40px; }
-  .profile { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 0; }
-  .profile-portrait { order: -1; align-self: center; width: 204px; margin: 0 0 24px; }
-  .name { justify-content: center; gap: 10px; font-size: var(--font-size-heading); margin-bottom: 14px; }
+  .profile { grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 120px); gap: 0 12px; margin-top: 0; }
+  .profile-body { display: contents; }
+  .profile-portrait { grid-area: 1 / 2 / 3; }
+  .portrait-caption { display: none; }
+  .avatar-frame { padding: 2px; border-radius: 19px; }
+  .avatar { border-radius: 16px; }
+  .name { align-self: end; gap: 8px; font-size: clamp(28px, 8.5vw, 38px); margin-bottom: 10px; }
   .name-divider { font-size: var(--font-size-icon); }
-  .chinese-name { font-size: var(--font-size-heading); }
-  .profile-tags { justify-content: center; margin-bottom: 18px; }
-  .profile-links { gap: 8px; justify-content: flex-start; }
-  .profile-link { padding: 8px 13px; font-size: var(--font-size-xs); }
-  .section-heading { margin-bottom: 14px; }
+  .chinese-name { font-size: 0.85em; }
+  .profile-tags { align-self: start; margin-bottom: 0; gap: 5px; }
+  .profile-tag { font-size: var(--font-size-2xs); padding: 3px 6px; }
+  .profile-intro, .profile-links { grid-column: 1 / -1; }
+  .profile-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px; }
+  .profile-link { flex: 1; justify-content: center; padding: 8px 4px; min-height: 42px; font-size: var(--font-size-xs); }
+  .profile-copy-btn { padding: 0 13px; }
+  .section-heading { margin-bottom: 14px; gap: 8px; }
+  .section-title { font-size: clamp(25px, 7.5vw, var(--font-size-heading)); }
   .news-list li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 10px 4px; }
   .news-list li:not([hidden]) ~ li:not([hidden])::before,
   .paper-row:not([hidden]) ~ .paper-row:not([hidden])::before,
@@ -108,7 +114,8 @@
 }
 
 @media (max-width: 360px) {
-  .name { gap: 8px; }
+  .name { gap: 5px; }
+  .profile-tag { padding-inline: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
