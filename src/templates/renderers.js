@@ -32,7 +32,7 @@
     }
 
     function escapeAttribute(value) {
-        return escapeText(value);
+        return escapeText(value).replace(/\r?\n/g, "&#10;");
     }
 
     function assetAttribute(value) {

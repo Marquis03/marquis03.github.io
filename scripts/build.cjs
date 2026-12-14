@@ -33,17 +33,32 @@ function indentBlock(html, indentation) {
         .replace(/^\s*\n/, "")
         .replace(/\n\s*$/, "")
         .split("\n");
-    const nonEmptyLines = lines.filter((line) => line.trim().length > 0);
-    const minimumIndent = Math.min(
-        ...nonEmptyLines.map((line) => line.match(/^\s*/)[0].length),
+
+    let inPre = false;
+    const preMask = lines.map((line) => {
+        const inside = inPre;
+        if (/<pre\b/i.test(line) && !/<\/pre>/i.test(line)) {
+            inPre = true;
+        } else if (/<\/pre>/i.test(line)) {
+            inPre = false;
+        }
+        return inside;
+    });
+
+    const nonEmptyOutsidePre = lines.filter(
+        (line, index) => !preMask[index] && line.trim().length > 0,
     );
+    const minimumIndent = nonEmptyOutsidePre.length > 0
+        ? Math.min(...nonEmptyOutsidePre.map((line) => line.match(/^\s*/)[0].length))
+        : 0;
 
     return lines
-        .map((line) =>
-            line.trim().length > 0
+        .map((line, index) => {
+            if (preMask[index]) return line;
+            return line.trim().length > 0
                 ? indentation + line.slice(minimumIndent)
-                : "",
-        )
+                : "";
+        })
         .join("\n");
 }
 
