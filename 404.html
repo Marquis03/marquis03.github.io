@@ -1,42 +1,94 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found</title>
-<script>
-  // Keep bookmarks to renamed public assets working on GitHub Pages.
-  const redirects = {
-    "assets/images/logos/AIMO.svg": "assets/images/logos/aimo.svg",
-    "assets/images/logos/COMAP-logo-EF3340.svg": "assets/images/logos/comap.svg",
-    "assets/images/logos/CUMCM.png": "assets/images/logos/cumcm.png",
-    "assets/images/logos/DPT.png": "assets/images/logos/dp-technology.png",
-    "assets/images/logos/DPTechnology.png": "assets/images/logos/dp-technology-wordmark.png",
-    "assets/images/logos/GPLT.png": "assets/images/logos/gplt.png",
-    "assets/images/logos/icpc_foundation.svg": "assets/images/logos/icpc.svg",
-    "assets/images/logos/SAIS.webp": "assets/images/logos/sais.webp",
-    "assets/images/logos/吉利汽车集团.svg": "assets/images/logos/geely.svg",
-    "assets/images/logos/复旦大学.svg": "assets/images/logos/fudan.svg",
-    "assets/images/logos/科大讯飞.svg": "assets/images/logos/iflytek.svg",
-    "assets/images/logos/蚂蚁集团.svg": "assets/images/logos/ant-group.svg",
-    "assets/images/publications/AirVLN-R1.webp": "assets/images/publications/air-nav.webp",
-    "assets/images/publications/Doc2SAR.webp": "assets/images/publications/doc2sar.webp",
-    "assets/images/publications/G-Skill.webp": "assets/images/publications/g-skill.webp",
-    "assets/images/publications/MM-R5.webp": "assets/images/publications/mm-r5.webp",
-    "assets/images/publications/MPPReasoner.webp": "assets/images/publications/mpp-reasoner.webp",
-    "assets/images/publications/PAWN.webp": "assets/images/publications/pawn.webp",
-    "assets/images/publications/PBAgent.webp": "assets/images/publications/program-gym.webp",
-    "assets/certificates/2023_ICPC_Sichuan_Provincial_Gold.png": "assets/certificates/2023-icpc-sichuan-gold.png",
-    "assets/certificates/2023_ICPC_Xian_Regional_Bronze.pdf": "assets/certificates/2023-icpc-xian-bronze.pdf",
-    "assets/certificates/2023_MCM_H.pdf": "assets/certificates/2023-mcm-honorable-mention.pdf",
-    "assets/certificates/CCCC2023GPLT05374-个人三等奖-西南财经大学-西南财大1队-侯爵.pdf": "assets/certificates/2023-gplt-individual-third-prize.pdf"
-  };
-  try {
-    const key = decodeURIComponent(location.pathname.slice(1));
-    if (Object.hasOwn(redirects, key)) {
-      location.replace("/" + redirects[key] + location.search + location.hash);
-    }
-  } catch {}
-</script>
-<h1>Page not found</h1>
-<a href="/">Return to homepage</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Page not found | Jue Hou</title>
+  <base href="/">
+  <script>
+    // GitHub Pages serves this document at the missing URL, even in nested directories.
+    if (location.protocol === "file:") document.querySelector("base").remove();
+    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") theme = saved;
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+
+    // Forward bookmarks to renamed public assets before rendering the error page.
+    const redirects = {
+      "assets/images/logos/AIMO.svg": "assets/images/logos/aimo.svg",
+      "assets/images/logos/COMAP-logo-EF3340.svg": "assets/images/logos/comap.svg",
+      "assets/images/logos/CUMCM.png": "assets/images/logos/cumcm.png",
+      "assets/images/logos/DPT.png": "assets/images/logos/dp-technology.png",
+      "assets/images/logos/DPTechnology.png": "assets/images/logos/dp-technology-wordmark.png",
+      "assets/images/logos/GPLT.png": "assets/images/logos/gplt.png",
+      "assets/images/logos/icpc_foundation.svg": "assets/images/logos/icpc.svg",
+      "assets/images/logos/SAIS.webp": "assets/images/logos/sais.webp",
+      "assets/images/logos/吉利汽车集团.svg": "assets/images/logos/geely.svg",
+      "assets/images/logos/复旦大学.svg": "assets/images/logos/fudan.svg",
+      "assets/images/logos/科大讯飞.svg": "assets/images/logos/iflytek.svg",
+      "assets/images/logos/蚂蚁集团.svg": "assets/images/logos/ant-group.svg",
+      "assets/images/publications/AirVLN-R1.webp": "assets/images/publications/air-nav.webp",
+      "assets/images/publications/Doc2SAR.webp": "assets/images/publications/doc2sar.webp",
+      "assets/images/publications/G-Skill.webp": "assets/images/publications/g-skill.webp",
+      "assets/images/publications/MM-R5.webp": "assets/images/publications/mm-r5.webp",
+      "assets/images/publications/MPPReasoner.webp": "assets/images/publications/mpp-reasoner.webp",
+      "assets/images/publications/PAWN.webp": "assets/images/publications/pawn.webp",
+      "assets/images/publications/PBAgent.webp": "assets/images/publications/program-gym.webp",
+      "assets/certificates/2023_ICPC_Sichuan_Provincial_Gold.png": "assets/certificates/2023-icpc-sichuan-gold.png",
+      "assets/certificates/2023_ICPC_Xian_Regional_Bronze.pdf": "assets/certificates/2023-icpc-xian-bronze.pdf",
+      "assets/certificates/2023_MCM_H.pdf": "assets/certificates/2023-mcm-honorable-mention.pdf",
+      "assets/certificates/CCCC2023GPLT05374-个人三等奖-西南财经大学-西南财大1队-侯爵.pdf": "assets/certificates/2023-gplt-individual-third-prize.pdf"
+    };
+    try {
+      const path = decodeURIComponent(location.pathname.slice(1));
+      if (Object.hasOwn(redirects, path)) {
+        location.replace("/" + redirects[path] + location.search + location.hash);
+      }
+    } catch {}
+  </script>
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/not-found.css">
+</head>
+<body>
+  <header>
+    <a class="signature" href="index.html">Jue Hou <span lang="zh">侯爵</span></a>
+  </header>
+  <main>
+    <svg class="illustration" viewBox="0 0 460 212" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity=".23"/>
+        </pattern>
+        <path id="four" d="M67 0 0 84H92M67 0v118"/>
+      </defs>
+      <rect x="42" y="16" width="376" height="182" rx="91" fill="url(#dots)"/>
+      <path d="M14 162Q-3 130 50 122C143 109 330 223 410 141Q464 81 394 54"
+            stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" opacity=".5"/>
+      <g stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#four" x="56" y="48"/>
+        <use href="#four" x="310" y="48"/>
+        <path d="M261 135 296 177"/>
+        <circle cx="225" cy="94" r="54" fill="var(--bg-primary)"/>
+      </g>
+      <circle cx="225" cy="94" r="46" fill="var(--accent-blue-soft)"/>
+      <path d="M191 92a34 34 0 0 1 27-31" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+      <g stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+        <path d="m199 96 54-22-14 41-17-10-9 8v-13z" fill="var(--bg-elevated)"/>
+        <path d="m213 113 9-8 31-31-40 26z" fill="currentColor"/>
+      </g>
+      <path d="m145 24 3 9 9 3-9 3-3 9-3-9-9-3 9-3zm159-13 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM83 161l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent-orange)"/>
+    </svg>
+    <h1><span class="sr-only">404 · </span>Page not found</h1>
+    <p>This link may be out of date, or the address may be incorrect.</p>
+    <nav aria-label="Suggested destinations">
+      <a class="home" href="index.html"><span aria-hidden="true">←</span> Back to homepage</a>
+      <a href="index.html#research">View research <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+</body>
 </html>
