@@ -15,7 +15,7 @@ window.HOMEPAGE_DATA.organizations = {
         logo: "swufe.svg",
     },
     unisound: {
-        name: "Unisound AI Technology Co., Ltd.",
+        name: "Unisound",
         shortName: "Unisound",
         chineseName: "云知声",
         url: "https://www.unisound.com/",
