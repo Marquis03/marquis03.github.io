@@ -4,9 +4,9 @@
 
 **[Live Demo](https://marquis03.github.io/)** &nbsp;·&nbsp; [Quick Start](#quick-start) &nbsp;·&nbsp; [Customization](#customization) &nbsp;·&nbsp; [Auto Metrics](#automated-metrics) &nbsp;·&nbsp; [Architecture](#architecture)
 
-| Light | Dark |
-| :---: | :---: |
-| ![Light mode preview](assets/images/preview-light.webp) | ![Dark mode preview](assets/images/preview-dark.webp) |
+| Light | Paper | Sage |
+| :---: | :---: | :---: |
+| ![Light theme preview](assets/images/preview-light.webp) | ![Paper theme preview](assets/images/preview-paper.webp) | ![Sage theme preview](assets/images/preview-sage.webp) |
 
 ---
 
@@ -15,7 +15,7 @@
 - **Zero Frameworks & Zero `npm install`** — Built purely with semantic HTML5, modular CSS3, and vanilla JS; build/validation scripts use only Node.js built-ins.
 - **Double-Click `file://` Preview** — Open `index.html` directly in any browser without a local server. Editing `content/*.js` updates on reload.
 - **Strict Content / Presentation Decoupling** — Personal data lives exclusively in `content/`, separated from templates (`src/templates/`), styles (`src/styles/`), and client scripts (`src/client/`).
-- **Thoughtful Academic UX** — Light & dark themes (system-aware, zero flash), responsive scroll-spy navigation, expandable `.bib` citations with one-click copy, lightbox figure zoom, and optically balanced institution/award logos.
+- **Thoughtful Academic UX** — Three editorial themes (**Light**, **Paper**, and **Sage**) with a direct 3-swatch selector, configurable `defaultTheme` (zero flash), multiply-blended publication figures, responsive scroll-spy navigation, expandable `.bib` citations with one-click copy, lightbox figure zoom, and optically balanced institution/award logos.
 - **Automated GitHub Stars & Google Scholar Citations** — Daily GitHub Actions workflow syncs repository stars and Google Scholar citation counts into static HTML with zero client-side API calls.
 - **SEO & GEO Ready** — Automatically generates pre-rendered static HTML, connected Schema.org `@graph` JSON-LD (`WebSite`, `ProfilePage`, `Person`, `ScholarlyArticle`), OpenGraph/Twitter metadata, `robots.txt`, `sitemap.xml`, and an LLM-friendly [`llms.txt`](llms.txt).
 
@@ -84,7 +84,7 @@ All personal information is decoupled into plain JS data files under `content/`:
 
 | File | Purpose |
 | :--- | :--- |
-| `content/site.js` | Site URL, title, SEO description/keywords, navigation order, footer, search verification & optional analytics |
+| `content/site.js` | Site URL, `defaultTheme` (`"light"` / `"paper"` / `"sage"`), title, SEO description/keywords, navigation order, footer, search verification & optional analytics |
 | `content/organizations.js` | Shared institution & company registry (name, short/Chinese name, URL, logo) |
 | `content/profile.js` | Name, research interests, bio (supports `{{org:key}}` / `{{org:key:short}}` tokens), avatar, links & `rel="me"` profiles |
 | `content/news.js` | Timeline updates and default visible count |
@@ -169,6 +169,7 @@ Configure in `content/site.js` (or omit the fields to disable):
 │   ├── citations.cjs                 # .bib loader & validator
 │   ├── image-size.cjs                # Zero-dependency PNG/JPEG/WebP/SVG dimension reader
 │   ├── update-metrics.cjs            # GitHub Stars & Google Scholar citation sync
+│   ├── sync.cjs                      # Safe origin/main rebase sync for one-click scripts
 │   ├── update.bat                    # Windows one-click update script
 │   └── update.sh                     # macOS / Linux one-click update script
 │

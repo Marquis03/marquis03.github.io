@@ -116,10 +116,10 @@
         return;
       }
 
-      const themeToggle = target.closest("#theme-toggle");
-      if (themeToggle) {
+      const themeOption = target.closest("[data-theme-option]");
+      if (themeOption) {
         track("theme-toggle", {
-          theme: document.documentElement.dataset.theme || "light",
+          theme: themeOption.dataset.themeOption || "light",
         });
       }
     });

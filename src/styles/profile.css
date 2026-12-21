@@ -86,11 +86,6 @@
   object-fit: contain;
   transition: transform var(--motion-medium) var(--ease-out);
 }
-[data-theme="dark"] .affiliation-link img {
-  background: var(--logo-surface);
-  border-radius: var(--radius-sm);
-  padding: 1.5px;
-}
 @media (hover: hover) and (pointer: fine) {
   .affiliation-link:hover img { transform: scale(1.08); }
 }
@@ -172,6 +167,5 @@
 }
 .profile-link-group :focus-visible { outline-color: currentColor; outline-offset: -4px; }
 .profile-link--grouped img { filter: brightness(0) invert(1); }
-[data-theme="dark"] .profile-link--grouped img { filter: brightness(0); }
 .profile-copy-btn .ui-icon { width: 14px; height: 14px; }
 .profile-link-icon { width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; }

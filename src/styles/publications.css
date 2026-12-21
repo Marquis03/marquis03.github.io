@@ -31,7 +31,14 @@
     box-shadow var(--motion-medium) var(--ease-out),
     transform var(--motion-medium) var(--ease-out);
 }
-[data-theme="dark"] .paper-figure__frame img { filter: brightness(0.96); }
+[data-theme="paper"] .paper-figure__frame,
+[data-theme="sage"] .paper-figure__frame {
+  background: var(--bg-elevated);
+}
+[data-theme="paper"] .paper-figure__frame img,
+[data-theme="sage"] .paper-figure__frame img {
+  mix-blend-mode: multiply;
+}
 .paper-figure__frame img {
   width: 100%;
   height: 100%;

@@ -542,13 +542,14 @@
     (function () {
       document.documentElement.classList.add("js");
       try {
+        var defaultTheme = "light";
         var saved = localStorage.getItem("theme");
-        var theme = saved === "dark" || saved === "light"
-          ? saved
-          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var metaColors = { light: "#fcfcfd", paper: "#f6f1e7", sage: "#eff3ef" };
+        var fallback = metaColors[defaultTheme] ? defaultTheme : "light";
+        var theme = saved && metaColors[saved] ? saved : fallback;
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0f131a" : "#fcfcfd");
+        if (meta) meta.setAttribute("content", metaColors[theme]);
       } catch (_) {}
     })();
   </script>
@@ -601,19 +602,11 @@
           <!-- STATIC-CONTENT:nav:END -->
         </ol>
       </div>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
-        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2"/><path d="M12 20v2"/>
-          <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-          <path d="M2 12h2"/><path d="M20 12h2"/>
-          <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-        </svg>
-        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-        <span class="theme-toggle__label" id="theme-toggle-label">Dark</span>
-      </button>
+      <div class="theme-switcher" id="theme-switcher" role="radiogroup" aria-label="Color theme">
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="light" aria-label="Light theme" title="Light"></button>
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="paper" aria-label="Paper theme" title="Paper"></button>
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="sage" aria-label="Sage theme" title="Sage"></button>
+      </div>
     </div>
   </nav>
 

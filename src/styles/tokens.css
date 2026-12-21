@@ -1,4 +1,4 @@
-/* Design tokens: light & dark palettes, typography, shadows, and motion. */
+/* Design tokens: light, paper & sage palettes, typography, shadows, and motion. */
 :root {
   color-scheme: light;
   --text-primary: #1b2028;
@@ -62,41 +62,80 @@
   --scroll-progress: 0;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --text-primary: #edf2f8;
-  --text-secondary: #b2bfd2;
-  --text-tertiary: #8190a8;
-  --bg-primary: #0f131a;
-  --bg-elevated: #151b24;
-  --bg-surface: #18202c;
-  --bg-hover: #1b2433;
-  --logo-surface: rgba(255, 255, 255, 0.94);
-  --accent-blue: #6ea8fe;
-  --accent-blue-soft: rgba(110, 168, 254, 0.14);
-  --accent-blue-border: rgba(110, 168, 254, 0.30);
-  --accent-orange: #f0a45d;
-  --line: #232d3f;
-  --line-subtle: #1d2635;
-  --highlight-yellow: #f6c75c;
-  --highlight-opacity: 0.24;
+[data-theme="paper"] {
+  color-scheme: light;
+  --text-primary: #26211c;
+  --text-secondary: #534a40;
+  --text-tertiary: #75695c;
+  --bg-primary: #f6f1e7;
+  --bg-elevated: #faf6ee;
+  --bg-surface: #eee7d9;
+  --bg-hover: #ede5d6;
+  --logo-surface: #faf6ee;
+  --accent-blue: #23517d;
+  --accent-blue-soft: rgba(35, 81, 125, 0.09);
+  --accent-blue-border: rgba(35, 81, 125, 0.24);
+  --accent-orange: #9c521b;
+  --line: #dfd6c5;
+  --line-subtle: #e9e2d4;
+  --highlight-yellow: #f0ca5b;
+  --highlight-opacity: 0.40;
   --link-color: var(--accent-blue);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.18);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.24);
-  --shadow-avatar: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.28);
-  --toast-bg: #edf2f8;
-  --toast-text: #0f131a;
+  --shadow-sm: 0 1px 2px rgba(45, 34, 20, 0.05), 0 4px 12px rgba(45, 34, 20, 0.04);
+  --shadow-md: 0 6px 20px rgba(45, 34, 20, 0.09), 0 2px 6px rgba(45, 34, 20, 0.05);
+  --shadow-avatar: 0 12px 32px rgba(45, 34, 20, 0.12), 0 2px 8px rgba(45, 34, 20, 0.06);
+  --toast-bg: #26211c;
+  --toast-text: #faf6ee;
 
-  --tier-gold-bg: rgba(245, 194, 66, 0.14);
-  --tier-gold-text: #f6ca59;
-  --tier-gold-border: rgba(245, 194, 66, 0.30);
-  --tier-silver-bg: rgba(148, 163, 184, 0.14);
-  --tier-silver-text: #cbd5e1;
-  --tier-silver-border: rgba(148, 163, 184, 0.28);
-  --tier-bronze-bg: rgba(232, 146, 86, 0.14);
-  --tier-bronze-text: #f0a973;
-  --tier-bronze-border: rgba(232, 146, 86, 0.30);
-  --tier-award-bg: rgba(110, 168, 254, 0.14);
-  --tier-award-text: #8bbafe;
-  --tier-award-border: rgba(110, 168, 254, 0.28);
+  --tier-gold-bg: #f7ecd0;
+  --tier-gold-text: #855300;
+  --tier-gold-border: #e5cd8c;
+  --tier-silver-bg: #ebe6dc;
+  --tier-silver-text: #4d473f;
+  --tier-silver-border: #d2c9ba;
+  --tier-bronze-bg: #f6e6d9;
+  --tier-bronze-text: #8c4819;
+  --tier-bronze-border: #e2bea1;
+  --tier-award-bg: #e7eef4;
+  --tier-award-text: #23517d;
+  --tier-award-border: #c2d3e3;
+}
+
+[data-theme="sage"] {
+  color-scheme: light;
+  --text-primary: #1c2621;
+  --text-secondary: #43544b;
+  --text-tertiary: #607268;
+  --bg-primary: #eff3ef;
+  --bg-elevated: #f7faf7;
+  --bg-surface: #e4ebe5;
+  --bg-hover: #e5ede6;
+  --logo-surface: #f7faf7;
+  --accent-blue: #245c52;
+  --accent-blue-soft: rgba(36, 92, 82, 0.09);
+  --accent-blue-border: rgba(36, 92, 82, 0.24);
+  --accent-orange: #9a5b25;
+  --line: #d4dfd6;
+  --line-subtle: #e2ebe4;
+  --highlight-yellow: #e8d468;
+  --highlight-opacity: 0.42;
+  --link-color: var(--accent-blue);
+  --shadow-sm: 0 1px 2px rgba(20, 40, 30, 0.04), 0 4px 12px rgba(20, 40, 30, 0.04);
+  --shadow-md: 0 6px 20px rgba(20, 40, 30, 0.08), 0 2px 6px rgba(20, 40, 30, 0.04);
+  --shadow-avatar: 0 12px 32px rgba(20, 40, 30, 0.11), 0 2px 8px rgba(20, 40, 30, 0.06);
+  --toast-bg: #1c2621;
+  --toast-text: #f7faf7;
+
+  --tier-gold-bg: #f6f0d6;
+  --tier-gold-text: #825600;
+  --tier-gold-border: #e4d28e;
+  --tier-silver-bg: #e5ece7;
+  --tier-silver-text: #415249;
+  --tier-silver-border: #c9d6cd;
+  --tier-bronze-bg: #f4eae0;
+  --tier-bronze-text: #8c4c1e;
+  --tier-bronze-border: #dfc2a8;
+  --tier-award-bg: #e2efec;
+  --tier-award-text: #245c52;
+  --tier-award-border: #bad6cf;
 }

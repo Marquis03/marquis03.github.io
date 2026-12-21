@@ -106,12 +106,6 @@ a strong { color: inherit; }
   border-radius: var(--radius-sm);
 }
 
-/* Dark mode brand icon adjustments */
-[data-theme="dark"] img[src*="github.svg"] { filter: invert(1) brightness(0.95); }
-[data-theme="dark"] img[src*="project.svg"] { filter: brightness(1.75) saturate(0.95); }
-[data-theme="dark"] img[src*="arxiv.svg"] { filter: brightness(1.38); }
-[data-theme="dark"] img[src*="acl-anthology.svg"] { filter: brightness(1.22); }
-
 /* Motion is progressive enhancement: without JavaScript, all content stays visible. */
 .js .profile .name,
 .js .profile .profile-tags,
