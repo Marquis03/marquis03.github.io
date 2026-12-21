@@ -21,7 +21,7 @@ window.HOMEPAGE_DATA.research = [
         title: "G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning",
         url: "https://arxiv.org/abs/2611.36935",
         authors:
-            "Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†",
+            "Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Derek F. Wong, Jinsong Su†",
         venue: "arXiv preprint arXiv:2611.36935",
         links: [
             {
