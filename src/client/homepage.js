@@ -109,16 +109,17 @@
 
     const organizations = data.organizations;
     const selfName = data.profile && data.profile.name;
+    const metrics = data.metrics;
 
     renderIfNeeded("section-nav-list", "site", renderers.navigationList);
     renderIfNeeded("about", "profile", (profileData) =>
-        renderers.profile(profileData, { organizations }),
+        renderers.profile(profileData, { organizations, metrics }),
     );
     renderIfNeeded("news", "news", (newsData) =>
         renderers.news(newsData, { enhanced: true, organizations }),
     );
     renderIfNeeded("research", "research", (entries) =>
-        renderers.research(withCitations(entries), { enhanced: true, selfName }),
+        renderers.research(withCitations(entries), { enhanced: true, selfName, metrics }),
     );
     renderIfNeeded("education", "education", (entries) =>
         renderers.institutions(entries, "Education", "education-list", { organizations }),

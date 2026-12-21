@@ -179,6 +179,27 @@
   background: var(--accent-blue-soft);
 }
 .link-with-icon img, .link-with-icon svg { width: 15px; height: 15px; flex-shrink: 0; object-fit: contain; }
+.pill-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+  padding-left: 7px;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.pill-metric--star svg {
+  width: 13px;
+  height: 13px;
+  color: var(--text-tertiary);
+  transition: color var(--motion-fast) ease;
+}
+.link-with-icon:hover .pill-metric--star svg {
+  color: #e3b341;
+}
 
 /* BibTeX expandable panel */
 .bibtex-panel {

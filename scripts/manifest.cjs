@@ -11,6 +11,7 @@ const contentFiles = [
     "content/profile.js",
     "content/news.js",
     "content/publications.js",
+    "content/metrics.js",
     "content/education.js",
     "content/experience.js",
     "content/competitions.js",

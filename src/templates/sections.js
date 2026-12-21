@@ -20,6 +20,7 @@
         rank: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="4" y="12" width="4.5" height="8" rx="1"/><rect x="9.75" y="6" width="4.5" height="14" rx="1"/><rect x="15.5" y="15" width="4.5" height="5" rx="1"/></svg>',
         bonus: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>',
         chevronUp: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+        star: '<svg class="ui-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/></svg>',
     };
 
     function escapeText(value) {
@@ -144,7 +145,16 @@
     `;
     }
 
-    function profileLinkMarkup(link) {
+    function formatMetricCount(value) {
+        const count = Number(value);
+        if (!Number.isFinite(count) || count <= 0) return "";
+        if (count >= 1000) {
+            return `${(count / 1000).toFixed(count >= 10000 ? 0 : 1).replace(/\.0$/, "")}k`;
+        }
+        return String(Math.round(count));
+    }
+
+    function profileLinkMarkup(link, metrics) {
         const isMailto = String(link.url).startsWith("mailto:");
         if (isMailto) {
             const email = String(link.url).slice("mailto:".length).split("?")[0];
@@ -161,16 +171,23 @@
           `;
         }
 
+        const isScholar = /scholar\.google\./i.test(String(link.url));
+        const totalCitations = isScholar ? formatMetricCount(metrics?.scholar?.citations) : "";
+        const metricBadge = totalCitations
+            ? `<span class="pill-metric" aria-label="${escapeAttribute(totalCitations)} Google Scholar citations" title="Total Google Scholar citations: ${escapeAttribute(metrics.scholar.citations)}">${escapeText(totalCitations)}</span>`
+            : "";
+
         return `
             <a class="profile-link" href="${assetAttribute(link.url)}">
               <img class="profile-link-icon" src="${assetAttribute(`assets/icons/${link.icon}`)}" alt="" aria-hidden="true">
-              <span>${escapeText(link.label)}</span>
+              <span>${escapeText(link.label)}</span>${metricBadge}
             </a>
           `;
     }
 
     function profile(profileData, options) {
         const organizations = options && options.organizations;
+        const metrics = options && options.metrics;
         const interests = Array.isArray(profileData.interests) && profileData.interests.length > 0
             ? `
         <ul class="profile-tags" aria-label="Research interests">
@@ -190,7 +207,7 @@
         ${interests}
         ${profileData.bio.map((text) => `<p class="profile-intro">${renderRichText(text, organizations)}</p>`).join("")}
         <div class="profile-links">
-          ${profileData.links.map(profileLinkMarkup).join("")}
+          ${profileData.links.map((link) => profileLinkMarkup(link, metrics)).join("")}
         </div>
       </div>
       <figure class="profile-portrait">
@@ -240,17 +257,36 @@
     `;
     }
 
-    function researchLinks(links, paper, index) {
+    function researchLinks(links, paper, index, paperMetrics) {
+        const stars = formatMetricCount(paperMetrics?.stars);
+        const citations = formatMetricCount(paperMetrics?.citations);
+
         const standardLinks = links
-            .map(
-                (link) => `
+            .map((link) => {
+                const isGithub = /^https?:\/\/github\.com\/[^/]+\/[^/?#]+/i.test(String(link.url));
+                const starBadge = isGithub && stars
+                    ? `<span class="pill-metric pill-metric--star" aria-label="${escapeAttribute(paperMetrics.stars)} GitHub stars">${ICONS.star}<span>${escapeText(stars)}</span></span>`
+                    : "";
+                return `
       <a class="link-with-icon" href="${assetAttribute(link.url)}">
         <img src="${assetAttribute(`assets/icons/${link.icon}`)}" alt="" aria-hidden="true">
-        <span>${escapeText(link.label)}</span>
+        <span>${escapeText(link.label)}</span>${starBadge}
       </a>
-    `,
-            )
+    `;
+            })
             .join("");
+
+        const citedByUrl =
+            paperMetrics?.citedByUrl ||
+            `https://scholar.google.com/scholar?q=${encodeURIComponent(paper.title)}`;
+        const citationLink = citations
+            ? `
+      <a class="link-with-icon" href="${assetAttribute(citedByUrl)}" title="Google Scholar citations">
+        <img src="${assetAttribute("assets/icons/google-scholar.svg")}" alt="" aria-hidden="true">
+        <span>Citations</span><span class="pill-metric">${escapeText(citations)}</span>
+      </a>
+    `
+            : "";
 
         const bibtexButton = paper.bibtex
             ? `
@@ -261,14 +297,16 @@
     `
             : "";
 
-        return `${standardLinks}${bibtexButton}`;
+        return `${standardLinks}${citationLink}${bibtexButton}`;
     }
 
     function research(entries, options) {
         const enhanced = options && options.enhanced;
         const selfName = options && options.selfName;
+        const papersMetrics = (options && options.metrics && options.metrics.papers) || {};
         const papers = entries
             .map((paper, index) => {
+                const paperMetrics = papersMetrics[paper.id];
                 const venueType = inferVenueType(paper);
                 const venueShort = inferVenueShort(paper, venueType);
                 const venueBadge = venueShort
@@ -305,7 +343,7 @@
           <h3 class="papertitle"><a href="${assetAttribute(paper.url)}">${escapeText(paper.title)}</a></h3>
           <p class="authors">${renderAuthors(paper.authors, selfName)}</p>
           <p class="venue-line">${venueBadge}<span class="venue-full">${escapeText(paper.venue)}</span></p>
-          <div class="paper-links-group">${researchLinks(paper.links, paper, index)}</div>
+          <div class="paper-links-group">${researchLinks(paper.links, paper, index, paperMetrics)}</div>
           ${bibtexPanel}
         </div>
       </article>

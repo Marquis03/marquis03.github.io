@@ -426,12 +426,13 @@ function build() {
     const renderers = require(path.join(projectRoot, "src", "templates", "sections.js"));
     const organizations = data.organizations;
     const selfName = data.profile.name;
+    const metrics = data.metrics;
 
     const blocks = [
         ["nav", renderers.navigationList(data.site), "          "],
-        ["about", renderers.profile(data.profile, { organizations }), "      "],
+        ["about", renderers.profile(data.profile, { organizations, metrics }), "      "],
         ["news", renderers.news(data.news, { enhanced: false, organizations }), "      "],
-        ["research", renderers.research(data.research, { enhanced: false, selfName }), "      "],
+        ["research", renderers.research(data.research, { enhanced: false, selfName, metrics }), "      "],
         [
             "education",
             renderers.institutions(data.education, "Education", "education-list", { organizations }),
