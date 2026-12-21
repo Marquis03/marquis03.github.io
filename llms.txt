@@ -28,7 +28,7 @@
   - Venue: arXiv preprint arXiv:2611.38696
   - Links: [arXiv](https://arxiv.org/abs/2611.38696)
 - **G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning** *(Selected)*
-  - Authors: Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su†
+  - Authors: Jue Hou*, Chengyi Yang*, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Derek F. Wong, Jinsong Su†
   - Venue: arXiv preprint arXiv:2611.36935
   - Links: [arXiv](https://arxiv.org/abs/2611.36935) | [GitHub](https://github.com/XMUDeepLIT/G-Skill) | [Hugging Face](https://huggingface.co/collections/Marquis03/g-skill) | [Project](https://xmudeeplit.github.io/G-Skill/)
 - **ProgramGym: Scaling Training Environments for Long-Horizon Program Reproduction Agents** *(Selected)*
