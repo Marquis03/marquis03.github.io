@@ -2,7 +2,7 @@ name: Update Metrics
 
 on:
   schedule:
-    - cron: "0 0 * * *" # Every day at 00:00 UTC (08:00 Beijing Time)
+    - cron: "53 23 * * *" # Every day at 23:53 UTC (07:53 Beijing Time)
   workflow_dispatch:
 
 permissions:
