@@ -72,7 +72,7 @@ Double-click `index.html` to preview locally in your browser.
 ### 4. Deploy to GitHub Pages
 
 1. Commit and push both source files and generated files (`index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`) to `main`.
-2. In your repository **Settings → Pages**, set **Source** to **Deploy from a branch** → `main` → `/(root)`.
+2. In your repository **Settings → Pages**, set **Source** to **GitHub Actions**. Pushing to `main` (and daily scheduled metric updates) will automatically build and deploy the site via `.github/workflows/pages.yml`.
 
 ---
 
@@ -114,7 +114,7 @@ Reordering papers in `content/publications.js` will never break citation matchin
 GitHub repository stars and Google Scholar citations (both author total and per-paper counts) are synced automatically:
 
 - **Script**: `scripts/update-metrics.cjs` reads your GitHub repo URLs from `content/publications.js` and your Google Scholar user ID from `content/profile.js`, writing results to `content/metrics.js`.
-- **Schedule**: `.github/workflows/update-metrics.yml` runs daily at **23:53 UTC (07:53 Beijing Time)** and supports manual triggering via **Actions → Update Metrics → Run workflow**. Commits are created only when counts actually change.
+- **Schedule**: `.github/workflows/pages.yml` runs daily at **23:53 UTC (07:53 Beijing Time)** and supports manual triggering via **Actions → Deploy Pages & Update Metrics → Run workflow**. It fetches the latest counts, rebuilds the static site, and deploys directly to GitHub Pages without creating bot commits on `main`.
 - **Fallback Protection**: If any upstream request fails or is rate-limited, previous values are preserved. For guaranteed Google Scholar reliability on cloud runners, you may optionally add a free `SERPAPI_KEY` in **Settings → Secrets and variables → Actions**.
 
 ### Analytics & Search Verification (Optional)
@@ -169,13 +169,12 @@ Configure in `content/site.js` (or omit the fields to disable):
 │   ├── citations.cjs                 # .bib loader & validator
 │   ├── image-size.cjs                # Zero-dependency PNG/JPEG/WebP/SVG dimension reader
 │   ├── update-metrics.cjs            # GitHub Stars & Google Scholar citation sync
-│   ├── sync.cjs                      # Safe origin/main rebase sync for one-click scripts
 │   ├── update.bat                    # Windows one-click update script
 │   └── update.sh                     # macOS / Linux one-click update script
 │
 └── .github/workflows/
     ├── check.yml                     # CI check on push & pull request
-    └── update-metrics.yml            # Daily scheduled metrics sync & auto-commit
+    └── pages.yml                     # GitHub Pages deploy & daily scheduled metrics sync (no bot commits)
 ```
 
 Register any new stylesheet or client script once in `scripts/manifest.cjs`; the build automatically injects them into `index.html` in order.

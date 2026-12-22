@@ -28,30 +28,26 @@ if [[ -z "${GITHUB_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
   export GITHUB_TOKEN
 fi
 
-echo
-echo "[1/5] Syncing with origin/main..."
-node scripts/sync.cjs
-
 if [[ "$SKIP_METRICS" -eq 0 ]]; then
   echo
-  echo "[2/5] Updating GitHub stars and Google Scholar citations..."
+  echo "[1/4] Updating GitHub stars and Google Scholar citations..."
   node scripts/update-metrics.cjs
 else
   echo
-  echo "[2/5] Skipping metrics update (--skip-metrics)."
+  echo "[1/4] Skipping metrics update (--skip-metrics)."
 fi
 
 echo
-echo "[3/5] Building static site and SEO/GEO files..."
+echo "[2/4] Building static site and SEO/GEO files..."
 node scripts/build.cjs
 
 echo
-echo "[4/5] Running validation checks..."
+echo "[3/4] Running validation checks..."
 node scripts/build.cjs --check
 node scripts/check.cjs
 
 echo
-echo "[5/5] Git status:"
+echo "[4/4] Git status:"
 git status -s
 
 if [[ -z "$(git status --porcelain)" ]]; then

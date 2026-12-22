@@ -21,14 +21,9 @@ if "%GITHUB_TOKEN%"=="" (
     )
 )
 
-echo.
-echo [1/5] Syncing with origin/main...
-node scripts/sync.cjs
-if !errorlevel! neq 0 goto :fail
-
 if "%SKIP_METRICS%"=="0" (
     echo.
-    echo [2/5] Updating GitHub stars and Google Scholar citations...
+    echo [1/4] Updating GitHub stars and Google Scholar citations...
     node scripts/update-metrics.cjs
     if !errorlevel! neq 0 (
         echo [ERROR] update-metrics.cjs failed.
@@ -36,11 +31,11 @@ if "%SKIP_METRICS%"=="0" (
     )
 ) else (
     echo.
-    echo [2/5] Skipping metrics update ^(--skip-metrics^).
+    echo [1/4] Skipping metrics update ^(--skip-metrics^).
 )
 
 echo.
-echo [3/5] Building static site and SEO/GEO files...
+echo [2/4] Building static site and SEO/GEO files...
 node scripts/build.cjs
 if !errorlevel! neq 0 (
     echo [ERROR] build.cjs failed.
@@ -48,14 +43,14 @@ if !errorlevel! neq 0 (
 )
 
 echo.
-echo [4/5] Running validation checks...
+echo [3/4] Running validation checks...
 node scripts/build.cjs --check
 if !errorlevel! neq 0 goto :fail
 node scripts/check.cjs
 if !errorlevel! neq 0 goto :fail
 
 echo.
-echo [5/5] Git status:
+echo [4/4] Git status:
 git status -s
 
 set "HAS_CHANGES="

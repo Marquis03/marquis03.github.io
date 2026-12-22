@@ -1,0 +1,64 @@
+name: Deploy Pages & Update Metrics
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "53 23 * * *" # Every day at 23:53 UTC (07:53 Beijing Time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch GitHub stars and Google Scholar citations
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: node scripts/update-metrics.cjs
+
+      - name: Rebuild static site
+        if: github.event_name != 'push'
+        run: node scripts/build.cjs
+
+      - name: Validate static build and site outputs
+        run: |
+          node scripts/build.cjs --check
+          node scripts/check.cjs
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
