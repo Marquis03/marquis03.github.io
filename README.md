@@ -4,9 +4,7 @@
 
 **[Live Demo](https://marquis03.github.io/)** &nbsp;·&nbsp; [Quick Start](#quick-start) &nbsp;·&nbsp; [Customization](#customization) &nbsp;·&nbsp; [Auto Metrics](#automated-metrics) &nbsp;·&nbsp; [Architecture](#architecture)
 
-| Light | Paper | Sage |
-| :---: | :---: | :---: |
-| ![Light theme preview](assets/images/preview-light.webp) | ![Paper theme preview](assets/images/preview-paper.webp) | ![Sage theme preview](assets/images/preview-sage.webp) |
+![Homepage preview](assets/images/preview.webp)
 
 ---
 
@@ -15,7 +13,7 @@
 - **Zero Frameworks & Zero `npm install`** — Built purely with semantic HTML5, modular CSS3, and vanilla JS; build/validation scripts use only Node.js built-ins.
 - **Double-Click `file://` Preview** — Open `index.html` directly in any browser without a local server. Editing `content/*.js` updates on reload.
 - **Strict Content / Presentation Decoupling** — Personal data lives exclusively in `content/`, separated from templates (`src/templates/`), styles (`src/styles/`), and client scripts (`src/client/`).
-- **Thoughtful Academic UX** — Three editorial themes (**Light**, **Paper**, and **Sage**) with a direct 3-swatch selector, configurable `defaultTheme` (zero flash), multiply-blended publication figures, responsive scroll-spy navigation, expandable `.bib` citations with one-click copy, lightbox figure zoom, and optically balanced institution/award logos.
+- **Thoughtful Academic UX** — Crisp editorial typography, responsive scroll-spy navigation, expandable `.bib` citations with one-click copy, lightbox figure zoom, and optically balanced institution/award logos.
 - **Automated GitHub Stars & Google Scholar Citations** — Daily GitHub Actions workflow syncs repository stars and Google Scholar citation counts into static HTML with zero client-side API calls.
 - **SEO & GEO Ready** — Automatically generates pre-rendered static HTML, connected Schema.org `@graph` JSON-LD (`WebSite`, `ProfilePage`, `Person`, `ScholarlyArticle`), OpenGraph/Twitter metadata, `robots.txt`, `sitemap.xml`, and an LLM-friendly [`llms.txt`](llms.txt).
 
@@ -84,7 +82,7 @@ All personal information is decoupled into plain JS data files under `content/`:
 
 | File | Purpose |
 | :--- | :--- |
-| `content/site.js` | Site URL, `defaultTheme` (`"light"` / `"paper"` / `"sage"`), title, SEO description/keywords, navigation order, footer, search verification & optional analytics |
+| `content/site.js` | Site URL, title, SEO description/keywords, navigation order, footer, search verification & optional analytics |
 | `content/organizations.js` | Shared institution & company registry (name, short/Chinese name, URL, logo) |
 | `content/profile.js` | Name, research interests, bio (supports `{{org:key}}` / `{{org:key:short}}` tokens), avatar, links & `rel="me"` profiles |
 | `content/news.js` | Timeline updates and default visible count |
@@ -114,7 +112,7 @@ Reordering papers in `content/publications.js` will never break citation matchin
 GitHub repository stars and Google Scholar citations (both author total and per-paper counts) are synced automatically:
 
 - **Script**: `scripts/update-metrics.cjs` reads your GitHub repo URLs from `content/publications.js` and your Google Scholar user ID from `content/profile.js`, writing results to `content/metrics.js`.
-- **Schedule**: `.github/workflows/pages.yml` runs daily at **23:53 UTC (07:53 Beijing Time)** and supports manual triggering via **Actions → Deploy Pages & Update Metrics → Run workflow**. It fetches the latest counts, rebuilds the static site, and deploys directly to GitHub Pages without creating bot commits on `main`.
+- **Schedule**: `.github/workflows/pages.yml` runs daily at **10:07 UTC (18:07 Beijing Time)** and supports manual triggering via **Actions → Deploy Pages & Update Metrics → Run workflow**. It fetches the latest counts, rebuilds the static site, and deploys directly to GitHub Pages without creating bot commits on `main`.
 - **Fallback Protection**: If any upstream request fails or is rate-limited, previous values are preserved. For guaranteed Google Scholar reliability on cloud runners, you may optionally add a free `SERPAPI_KEY` in **Settings → Secrets and variables → Actions**.
 
 ### Analytics & Search Verification (Optional)

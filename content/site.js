@@ -3,8 +3,6 @@ window.HOMEPAGE_DATA.site = {
     url: "https://marquis03.github.io/",
     locale: "en_US",
     language: "en",
-    // Default theme for first-time visitors: "light" | "paper" | "sage"
-    defaultTheme: "light",
     title: "Jue Hou | 侯爵",
     description:
         "Jue Hou (侯爵) — M.Eng. student in AI at Xiamen University (厦门大学) and Code Agent Intern at Unisound (云知声), researching LLM reasoning & agentic RL (G-Skill, ProgramGym, MPPReasoner, MM-R5); ICPC & AI competition medalist.",

@@ -113,14 +113,6 @@
           section: sectionToggle.id.replace("-toggle", ""),
           expanded: sectionToggle.getAttribute("aria-expanded") === "true",
         });
-        return;
-      }
-
-      const themeOption = target.closest("[data-theme-option]");
-      if (themeOption) {
-        track("theme-toggle", {
-          theme: themeOption.dataset.themeOption || "light",
-        });
       }
     });
   }

@@ -48,59 +48,6 @@
     });
   }
 
-  (function initThemeSwitcher() {
-    const switcher = document.getElementById("theme-switcher");
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (!switcher) return;
-
-    const buttons = Array.from(switcher.querySelectorAll("[data-theme-option]"));
-    const THEME_COLORS = {
-      light: "#fcfcfd",
-      paper: "#f6f1e7",
-      sage: "#eff3ef",
-    };
-
-    function getConfiguredDefault() {
-      const configured = window.HOMEPAGE_DATA && window.HOMEPAGE_DATA.site
-        ? window.HOMEPAGE_DATA.site.defaultTheme
-        : "";
-      return THEME_COLORS[configured] ? configured : "light";
-    }
-
-    function getSavedTheme() {
-      try {
-        const saved = localStorage.getItem("theme");
-        return THEME_COLORS[saved] ? saved : "";
-      } catch (_) {
-        return "";
-      }
-    }
-
-    function applyTheme(themeId, persist) {
-      const theme = THEME_COLORS[themeId] ? themeId : "light";
-      document.documentElement.dataset.theme = theme;
-      buttons.forEach(function (btn) {
-        const active = btn.dataset.themeOption === theme;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-checked", String(active));
-      });
-      if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[theme]);
-      if (persist) {
-        try {
-          localStorage.setItem("theme", theme);
-        } catch (_) {}
-      }
-    }
-
-    applyTheme(getSavedTheme() || getConfiguredDefault(), false);
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyTheme(btn.dataset.themeOption, true);
-      });
-    });
-  })();
-
   (function initScrollProgress() {
     const bar = document.getElementById("scroll-progress");
     if (!bar) return;

@@ -6,21 +6,7 @@
   <!-- STATIC-METADATA:START -->
   <!-- STATIC-METADATA:END -->
   <meta name="theme-color" content="#fcfcfd">
-  <script>
-    (function () {
-      document.documentElement.classList.add("js");
-      try {
-        var defaultTheme = "<!-- DEFAULT-THEME -->";
-        var saved = localStorage.getItem("theme");
-        var metaColors = { light: "#fcfcfd", paper: "#f6f1e7", sage: "#eff3ef" };
-        var fallback = metaColors[defaultTheme] ? defaultTheme : "light";
-        var theme = saved && metaColors[saved] ? saved : fallback;
-        document.documentElement.dataset.theme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", metaColors[theme]);
-      } catch (_) {}
-    })();
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="assets/images/favicon.ico">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/avatar.jpg" as="image" type="image/jpeg" fetchpriority="high">
@@ -40,11 +26,6 @@
           <!-- STATIC-CONTENT:nav:START -->
           <!-- STATIC-CONTENT:nav:END -->
         </ol>
-      </div>
-      <div class="theme-switcher" id="theme-switcher" role="radiogroup" aria-label="Color theme">
-        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="light" aria-label="Light theme" title="Light"></button>
-        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="paper" aria-label="Paper theme" title="Paper"></button>
-        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="sage" aria-label="Sage theme" title="Sage"></button>
       </div>
     </div>
   </nav>

@@ -455,10 +455,7 @@ function build() {
         ...styleFiles.map((file) => `<link rel="stylesheet" href="${file}">`),
         ...runtimeScripts.map((file) => `<script src="${file}" defer></script>`),
     ];
-    const allowedThemes = new Set(["light", "paper", "sage"]);
-    const defaultTheme = allowedThemes.has(data.site.defaultTheme) ? data.site.defaultTheme : "light";
     const template = fs.readFileSync(templatePath, "utf8")
-        .replace("<!-- DEFAULT-THEME -->", defaultTheme)
         .replace("<!-- PAGE-ASSETS -->", assets.join("\n  "));
     const originalIndex = readIfExists(indexPath);
     const withMetadata = replaceMetadataBlock(template, renderMetadata(data));
