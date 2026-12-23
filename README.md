@@ -112,7 +112,7 @@ Reordering papers in `content/publications.js` will never break citation matchin
 GitHub repository stars and Google Scholar citations (both author total and per-paper counts) are synced automatically:
 
 - **Script**: `scripts/update-metrics.cjs` reads your GitHub repo URLs from `content/publications.js` and your Google Scholar user ID from `content/profile.js`, writing results to `content/metrics.js`.
-- **Schedule**: `.github/workflows/pages.yml` runs daily at **10:07 UTC (18:07 Beijing Time)** and supports manual triggering via **Actions → Deploy Pages & Update Metrics → Run workflow**. It fetches the latest counts, rebuilds the static site, and deploys directly to GitHub Pages without creating bot commits on `main`.
+- **Schedule**: `.github/workflows/pages.yml` runs daily at **22:30 (`Asia/Shanghai`)** and supports manual triggering via **Actions → Deploy Pages & Update Metrics → Run workflow**. It fetches the latest counts, rebuilds the static site, and deploys directly to GitHub Pages without creating bot commits on `main`.
 - **Fallback Protection**: If any upstream request fails or is rate-limited, previous values are preserved. For guaranteed Google Scholar reliability on cloud runners, you may optionally add a free `SERPAPI_KEY` in **Settings → Secrets and variables → Actions**.
 
 ### Analytics & Search Verification (Optional)
