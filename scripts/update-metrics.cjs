@@ -69,7 +69,7 @@ function extractScholarUserId(profile) {
 async function fetchGithubStars(repo) {
     const headers = {
         Accept: "application/vnd.github+json",
-        "User-Agent": "marquis03-homepage-metrics",
+        "User-Agent": "academic-homepage-metrics",
     };
     if (process.env.GITHUB_TOKEN) {
         headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

@@ -2,7 +2,7 @@ window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
 window.HOMEPAGE_DATA.profile = {
     name: "Jue Hou",
     chineseName: "侯爵",
-    avatar: "assets/images/avatar.jpg",
+    avatar: "assets/images/avatar.webp",
     avatarAlt: "Portrait of Jue Hou",
     caption: "Photographed in<br>Dujiangyan City, Sichuan, China",
     interests: [

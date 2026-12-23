@@ -129,7 +129,7 @@ Configure in `content/site.js` (or omit the fields to disable):
 ```text
 .
 ├── index.html                        # Generated static entry page (double-click previewable)
-├── 404.html                          # GitHub Pages fallback & renamed-asset redirector
+├── 404.html                          # Auto-generated GitHub Pages 404 fallback page
 ├── robots.txt                        # Auto-generated crawler & AI-agent access policy
 ├── sitemap.xml                       # Auto-generated XML sitemap with <lastmod>
 ├── llms.txt                          # Auto-generated GEO Markdown profile for LLMs
@@ -150,7 +150,8 @@ Configure in `content/site.js` (or omit the fields to disable):
 │
 ├── src/                              # [Presentation & Behavior Layer] Reusable template
 │   ├── templates/
-│   │   ├── page.html                 # Clean HTML shell
+│   │   ├── page.html                 # Clean HTML shell (zero personal data)
+│   │   ├── not-found.html            # 404 page template (rendered into 404.html)
 │   │   └── sections.js               # Pure renderers shared by browser & static builder
 │   ├── client/
 │   │   ├── homepage.js               # Local preview hydration & dynamic logo normalization

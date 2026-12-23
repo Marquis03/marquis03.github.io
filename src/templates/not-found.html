@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="<!-- NOT-FOUND-LANG -->">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Page not found</title>
+  <base href="/">
+  <script>
+    // GitHub Pages serves this document at the missing URL, even in nested directories.
+    if (location.protocol === "file:") document.querySelector("base").remove();
+  </script>
+  <link rel="icon" href="<!-- NOT-FOUND-FAVICON -->">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/not-found.css">
+</head>
+<body>
+  <main>
+    <svg class="illustration" viewBox="0 0 460 212" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity=".23"/>
+        </pattern>
+        <path id="four" d="M67 0 0 84H92M67 0v118"/>
+      </defs>
+      <rect x="42" y="16" width="376" height="182" rx="91" fill="url(#dots)"/>
+      <path d="M14 162Q-3 130 50 122C143 109 330 223 410 141Q464 81 394 54"
+            stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" opacity=".5"/>
+      <g stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#four" x="56" y="48"/>
+        <use href="#four" x="310" y="48"/>
+        <path d="M261 135 296 177"/>
+        <circle cx="225" cy="94" r="54" fill="var(--bg-primary)"/>
+      </g>
+      <circle cx="225" cy="94" r="46" fill="var(--accent-blue-soft)"/>
+      <path d="M191 92a34 34 0 0 1 27-31" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+      <g stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+        <path d="m199 96 54-22-14 41-17-10-9 8v-13z" fill="var(--bg-elevated)"/>
+        <path d="m213 113 9-8 31-31-40 26z" fill="currentColor"/>
+      </g>
+      <path d="m145 24 3 9 9 3-9 3-3 9-3-9-9-3 9-3zm159-13 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM83 161l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent-orange)"/>
+    </svg>
+    <h1><span class="sr-only">404 · </span>Page not found</h1>
+    <p>This link may be out of date, or the address may be incorrect.</p>
+    <nav aria-label="Suggested destinations">
+      <a class="home" href="index.html"><span aria-hidden="true">←</span> Back to homepage</a>
+    </nav>
+  </main>
+</body>
+</html>

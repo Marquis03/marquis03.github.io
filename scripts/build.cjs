@@ -4,10 +4,46 @@ const { loadHomepageData, runtimeScripts, styleFiles } = require("./manifest.cjs
 
 const projectRoot = path.resolve(__dirname, "..");
 const templatePath = path.join(projectRoot, "src", "templates", "page.html");
+const notFoundTemplatePath = path.join(projectRoot, "src", "templates", "not-found.html");
 const indexPath = path.join(projectRoot, "index.html");
+const notFoundPath = path.join(projectRoot, "404.html");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
 const robotsPath = path.join(projectRoot, "robots.txt");
 const llmsPath = path.join(projectRoot, "llms.txt");
+
+const IMAGE_MIME_TYPES = {
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".avif": "image/avif",
+    ".svg": "image/svg+xml",
+};
+
+function renderPagePreloads(data) {
+    const favicon = data.site.favicon || "assets/images/favicon.ico";
+    const lines = [
+        `<link rel="icon" href="${escapeAttribute(favicon)}">`,
+        `<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>`,
+    ];
+    if (data.profile && data.profile.avatar) {
+        const ext = path.extname(data.profile.avatar).toLowerCase();
+        const typeAttr = IMAGE_MIME_TYPES[ext] ? ` type="${IMAGE_MIME_TYPES[ext]}"` : "";
+        lines.push(
+            `<link rel="preload" href="${escapeAttribute(data.profile.avatar)}" as="image"${typeAttr} fetchpriority="high">`,
+        );
+    }
+    return lines.join("\n  ");
+}
+
+function renderNotFoundPage(data) {
+    const lang = escapeAttribute(data.site.language || "en");
+    const favicon = escapeAttribute(data.site.favicon || "assets/images/favicon.ico");
+    return fs
+        .readFileSync(notFoundTemplatePath, "utf8")
+        .replace("<!-- NOT-FOUND-LANG -->", lang)
+        .replace("<!-- NOT-FOUND-FAVICON -->", favicon);
+}
 
 function expandOrgPlainText(value, organizations) {
     return String(value).replace(
@@ -456,6 +492,8 @@ function build() {
         ...runtimeScripts.map((file) => `<script src="${file}" defer></script>`),
     ];
     const template = fs.readFileSync(templatePath, "utf8")
+        .replace("<!-- PAGE-LANG -->", escapeAttribute(data.site.language || "en"))
+        .replace("<!-- PAGE-PRELOADS -->", renderPagePreloads(data))
         .replace("<!-- PAGE-ASSETS -->", assets.join("\n  "));
     const originalIndex = readIfExists(indexPath);
     const withMetadata = replaceMetadataBlock(template, renderMetadata(data));
@@ -467,6 +505,11 @@ function build() {
 
     const targets = [
         { filePath: indexPath, expected: generatedIndex, current: originalIndex },
+        {
+            filePath: notFoundPath,
+            expected: renderNotFoundPage(data),
+            current: readIfExists(notFoundPath),
+        },
         {
             filePath: sitemapPath,
             expected: renderSitemap(data.site.url, data.site.lastUpdated),
@@ -497,7 +540,7 @@ function build() {
             process.exitCode = 1;
             return;
         }
-        console.log("index.html, sitemap.xml, robots.txt, and llms.txt are up to date.");
+        console.log("index.html, 404.html, sitemap.xml, robots.txt, and llms.txt are up to date.");
         return;
     }
 
@@ -509,7 +552,7 @@ function build() {
     for (const target of outdated) {
         fs.writeFileSync(target.filePath, target.expected, "utf8");
     }
-    console.log("Generated static homepage, sitemap, robots.txt, and llms.txt.");
+    console.log("Generated static homepage, 404.html, sitemap, robots.txt, and llms.txt.");
 }
 
 build();

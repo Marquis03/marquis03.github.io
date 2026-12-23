@@ -43,7 +43,7 @@ window.HOMEPAGE_DATA.competitions = [
         selected: false,
     },
     {
-        logo: "sais.webp",
+        logo: "fudan.svg",
         name: "The 2nd World AI4S Prize — Market Game and Price Prediction",
         url: "https://competition.ai4s.com.cn/",
         medal: "🏅",
@@ -103,7 +103,7 @@ window.HOMEPAGE_DATA.competitions = [
         selected: false,
     },
     {
-        logo: "gplt.png",
+        logo: "gplt.svg",
         name: "Group Programming Ladder Tournament",
         url: "assets/certificates/2023-gplt-individual-third-prize.pdf",
         medal: "🥉",

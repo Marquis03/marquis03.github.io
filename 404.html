@@ -4,50 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>404 · Page not found | Jue Hou</title>
+  <title>404 · Page not found</title>
   <base href="/">
   <script>
     // GitHub Pages serves this document at the missing URL, even in nested directories.
     if (location.protocol === "file:") document.querySelector("base").remove();
-    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") theme = saved;
-    } catch {}
-    document.documentElement.dataset.theme = theme;
-
-    // Forward bookmarks to renamed public assets before rendering the error page.
-    const redirects = {
-      "assets/images/logos/AIMO.svg": "assets/images/logos/aimo.svg",
-      "assets/images/logos/COMAP-logo-EF3340.svg": "assets/images/logos/comap.svg",
-      "assets/images/logos/CUMCM.png": "assets/images/logos/cumcm.png",
-      "assets/images/logos/DPT.png": "assets/images/logos/dp-technology.png",
-      "assets/images/logos/DPTechnology.png": "assets/images/logos/dp-technology-wordmark.png",
-      "assets/images/logos/GPLT.png": "assets/images/logos/gplt.png",
-      "assets/images/logos/icpc_foundation.svg": "assets/images/logos/icpc.svg",
-      "assets/images/logos/SAIS.webp": "assets/images/logos/sais.webp",
-      "assets/images/logos/吉利汽车集团.svg": "assets/images/logos/geely.svg",
-      "assets/images/logos/复旦大学.svg": "assets/images/logos/fudan.svg",
-      "assets/images/logos/科大讯飞.svg": "assets/images/logos/iflytek.svg",
-      "assets/images/logos/蚂蚁集团.svg": "assets/images/logos/ant-group.svg",
-      "assets/images/publications/AirVLN-R1.webp": "assets/images/publications/air-nav.webp",
-      "assets/images/publications/Doc2SAR.webp": "assets/images/publications/doc2sar.webp",
-      "assets/images/publications/G-Skill.webp": "assets/images/publications/g-skill.webp",
-      "assets/images/publications/MM-R5.webp": "assets/images/publications/mm-r5.webp",
-      "assets/images/publications/MPPReasoner.webp": "assets/images/publications/mpp-reasoner.webp",
-      "assets/images/publications/PAWN.webp": "assets/images/publications/pawn.webp",
-      "assets/images/publications/PBAgent.webp": "assets/images/publications/program-gym.webp",
-      "assets/certificates/2023_ICPC_Sichuan_Provincial_Gold.png": "assets/certificates/2023-icpc-sichuan-gold.png",
-      "assets/certificates/2023_ICPC_Xian_Regional_Bronze.pdf": "assets/certificates/2023-icpc-xian-bronze.pdf",
-      "assets/certificates/2023_MCM_H.pdf": "assets/certificates/2023-mcm-honorable-mention.pdf",
-      "assets/certificates/CCCC2023GPLT05374-个人三等奖-西南财经大学-西南财大1队-侯爵.pdf": "assets/certificates/2023-gplt-individual-third-prize.pdf"
-    };
-    try {
-      const path = decodeURIComponent(location.pathname.slice(1));
-      if (Object.hasOwn(redirects, path)) {
-        location.replace("/" + redirects[path] + location.search + location.hash);
-      }
-    } catch {}
   </script>
   <link rel="icon" href="assets/images/favicon.ico">
   <link rel="stylesheet" href="src/styles/tokens.css">
@@ -55,9 +16,6 @@
   <link rel="stylesheet" href="src/styles/not-found.css">
 </head>
 <body>
-  <header>
-    <a class="signature" href="index.html">Jue Hou <span lang="zh">侯爵</span></a>
-  </header>
   <main>
     <svg class="illustration" viewBox="0 0 460 212" fill="none" aria-hidden="true">
       <defs>
@@ -87,7 +45,6 @@
     <p>This link may be out of date, or the address may be incorrect.</p>
     <nav aria-label="Suggested destinations">
       <a class="home" href="index.html"><span aria-hidden="true">←</span> Back to homepage</a>
-      <a href="index.html#research">View research <span aria-hidden="true">→</span></a>
     </nav>
   </main>
 </body>

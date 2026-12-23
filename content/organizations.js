@@ -6,6 +6,7 @@ window.HOMEPAGE_DATA.organizations = {
         chineseName: "厦门大学",
         url: "https://www.xmu.edu.cn/",
         logo: "xmu.svg",
+        recordLogo: "xmu-wordmark.svg",
     },
     swufe: {
         name: "Southwestern University of Finance and Economics",
@@ -13,6 +14,7 @@ window.HOMEPAGE_DATA.organizations = {
         chineseName: "西南财经大学",
         url: "https://www.swufe.edu.cn/",
         logo: "swufe.svg",
+        recordLogo: "swufe-wordmark.svg",
     },
     unisound: {
         name: "Unisound",
@@ -27,7 +29,7 @@ window.HOMEPAGE_DATA.organizations = {
         shortName: "DP Technology",
         chineseName: "深势科技",
         url: "https://www.dp.tech/",
-        logo: "dp-technology.png",
-        recordLogo: "dp-technology-wordmark.png",
+        logo: "dp-technology.svg",
+        recordLogo: "dp-technology-wordmark.svg",
     },
 };

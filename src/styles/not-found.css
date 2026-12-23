@@ -1,32 +1,13 @@
 body {
+  min-height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr;
+  place-items: center;
   text-align: center;
-  padding: 0 24px;
-}
-
-header {
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
-  width: min(100%, 920px);
-  margin: auto;
-}
-
-.signature {
-  color: var(--text-primary);
-  font: bold 25px/1.2 var(--font-heading);
-  letter-spacing: -.03em;
-}
-
-.signature span {
-  margin-left: 6px;
-  font: 22px var(--font-calligraphy);
-  color: var(--accent-blue);
+  padding: 24px;
 }
 
 main {
-  margin: auto;
-  padding: 40px 0 clamp(60px, 14vh, 170px);
+  padding: 24px 0 48px;
 }
 
 .illustration {
@@ -83,5 +64,4 @@ nav span { font-size: 20px; }
 
 @media (max-width: 460px) {
   nav { flex-direction: column; }
-  header { padding: 18px 0; }
 }

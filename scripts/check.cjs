@@ -251,11 +251,8 @@ for (const file of checkedLocalFiles) {
     }
 }
 
-const fallback = fs.readFileSync(path.join(projectRoot, "404.html"), "utf8");
-const redirects = JSON.parse(fallback.match(/const redirects = (\{[\s\S]*?\});/)?.[1] ?? "null");
-if (!redirects) errors.push("missing asset redirects in 404.html");
-for (const target of Object.values(redirects || {})) {
-    if (!sourcePaths.has(path.join(projectRoot, target))) errors.push("missing redirect target: " + target);
+if (!fs.existsSync(path.join(projectRoot, "404.html"))) {
+    errors.push("missing 404.html");
 }
 
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);
@@ -298,15 +295,28 @@ if (/\{\{org:[^}]+\}\}/.test(llmsTxt)) {
     errors.push("llms.txt contains unresolved {{org:...}} placeholder");
 }
 
+let loadedData = null;
+try {
+    loadedData = loadHomepageData(projectRoot);
+    validateData(loadedData);
+} catch (error) {
+    errors.push(`unable to load homepage data: ${error.message}`);
+}
+
+const canonicalUrl = loadedData && loadedData.site && loadedData.site.url
+    ? new URL(loadedData.site.url).href
+    : "";
+const sitemapUrl = canonicalUrl ? new URL("sitemap.xml", canonicalUrl).href : "";
+
 if (!sitemap) {
     errors.push("missing sitemap.xml");
-} else if (!sitemap.includes("<loc>https://marquis03.github.io/</loc>")) {
+} else if (canonicalUrl && !sitemap.includes(`<loc>${canonicalUrl}</loc>`)) {
     errors.push("sitemap.xml is missing the canonical homepage URL");
 }
 
 if (!robots) {
     errors.push("missing robots.txt");
-} else if (!robots.includes("Sitemap: https://marquis03.github.io/sitemap.xml")) {
+} else if (sitemapUrl && !robots.includes(`Sitemap: ${sitemapUrl}`)) {
     errors.push("robots.txt is missing Sitemap reference");
 }
 
@@ -328,12 +338,6 @@ if (!structuredData) {
     } catch (error) {
         errors.push(`invalid JSON-LD metadata: ${error.message}`);
     }
-}
-
-try {
-    validateData(loadHomepageData(projectRoot));
-} catch (error) {
-    errors.push(`unable to load homepage data: ${error.message}`);
 }
 
 if (errors.length > 0) {
