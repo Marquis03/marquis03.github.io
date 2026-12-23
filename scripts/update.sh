@@ -50,9 +50,20 @@ echo
 echo "[4/4] Git status:"
 git status -s
 
-if [[ -z "$(git status --porcelain)" ]]; then
-  echo "No uncommitted changes."
+HAS_CHANGES=0
+if [[ -n "$(git status --porcelain)" ]]; then
+  HAS_CHANGES=1
+fi
+
+AHEAD_COUNT="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)"
+
+if [[ "$HAS_CHANGES" -eq 0 && "$AHEAD_COUNT" -eq 0 ]]; then
+  echo "Working tree clean and up to date with origin/main."
   exit 0
+fi
+
+if [[ "$HAS_CHANGES" -eq 0 ]]; then
+  echo "No uncommitted changes, but local branch is $AHEAD_COUNT commit(s) ahead of origin/main."
 fi
 
 DO_PUSH="n"
@@ -60,22 +71,51 @@ if [[ "$AUTO_PUSH" -eq 1 ]]; then
   DO_PUSH="y"
 else
   echo
-  read -r -p "Commit and push all changes to origin/main? [y/N]: " DO_PUSH
+  if [[ "$HAS_CHANGES" -eq 1 ]]; then
+    read -r -p "Commit and push all changes to origin/main? [y/N]: " DO_PUSH
+  else
+    read -r -p "Push $AHEAD_COUNT pending commit(s) to origin/main? [y/N]: " DO_PUSH
+  fi
 fi
 
 if [[ "$DO_PUSH" =~ ^[Yy]$ ]]; then
-  COMMIT_MSG="chore: update homepage"
-  if [[ "$AUTO_PUSH" -eq 0 ]]; then
-    read -r -p "Commit message [default: chore: update homepage]: " CUSTOM_MSG
-    if [[ -n "$CUSTOM_MSG" ]]; then
-      COMMIT_MSG="$CUSTOM_MSG"
+  if [[ "$HAS_CHANGES" -eq 1 ]]; then
+    COMMIT_MSG="chore: update homepage"
+    if [[ "$AUTO_PUSH" -eq 0 ]]; then
+      read -r -p "Commit message [default: chore: update homepage]: " CUSTOM_MSG
+      if [[ -n "$CUSTOM_MSG" ]]; then
+        COMMIT_MSG="$CUSTOM_MSG"
+      fi
     fi
+    git add -A
+    git commit -m "$COMMIT_MSG"
   fi
-  git add -A
-  git commit -m "$COMMIT_MSG"
-  git push origin main
-  echo
-  echo "[OK] Pushed to origin/main successfully."
+
+  PUSH_ATTEMPT=0
+  while true; do
+    PUSH_ATTEMPT=$((PUSH_ATTEMPT + 1))
+    if git push origin main; then
+      echo
+      echo "[OK] Pushed to origin/main successfully."
+      break
+    fi
+
+    if [[ "$AUTO_PUSH" -eq 1 ]]; then
+      if [[ "$PUSH_ATTEMPT" -lt 3 ]]; then
+        echo "[WARN] git push failed (attempt $PUSH_ATTEMPT/3). Retrying in 3s..."
+        sleep 3
+        continue
+      fi
+      exit 1
+    else
+      echo
+      read -r -p "git push failed (timeout or network error). Retry? [Y/n]: " RETRY_PUSH
+      if [[ -z "$RETRY_PUSH" || "$RETRY_PUSH" =~ ^[Yy]$ ]]; then
+        continue
+      fi
+      exit 1
+    fi
+  done
 else
   echo
   echo "[OK] Local build complete (not pushed)."
