@@ -2,7 +2,7 @@ window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
 window.HOMEPAGE_DATA.experience = [
     {
         org: "unisound",
-        detail: "Model Optimization Intern (Code Agent)",
+        detail: "Model Optimization Intern · Code Agent",
         location: "Xiamen",
         period: "2026.05 – Present",
     },

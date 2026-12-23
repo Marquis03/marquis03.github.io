@@ -1,6 +1,6 @@
 window.HOMEPAGE_DATA = window.HOMEPAGE_DATA || {};
 window.HOMEPAGE_DATA.metrics = {
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-23",
     "scholar": {
         "citations": 74
     },
@@ -9,7 +9,7 @@ window.HOMEPAGE_DATA.metrics = {
             "citations": 0
         },
         "g-skill": {
-            "stars": 12,
+            "stars": 13,
             "citations": 0
         },
         "program-gym": {

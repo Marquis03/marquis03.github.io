@@ -53,11 +53,11 @@
   - Links: [arXiv](https://arxiv.org/abs/2506.21625) | [GitHub](https://github.com/Jesse-zjx/Doc2SAR)
 
 ## Education
-- **Xiamen University** (2025.09 – Present, Xiamen): M.Eng. in Electronic Information (Artificial Intelligence)
-- **Southwestern University of Finance and Economics** (2021.09 – 2025.06, Chengdu): B.Eng. in Artificial Intelligence (Guanghua Experimental Class in Intelligent Finance)
+- **Xiamen University** (2025.09 – Present, Xiamen): Master of Electronic Information · Artificial Intelligence
+- **Southwestern University of Finance and Economics** (2021.09 – 2025.06, Chengdu): Bachelor of Engineering · Artificial Intelligence (Guanghua Experimental Class in Intelligent Finance)
 
 ## Experience
-- **Unisound** (2026.05 – Present, Xiamen): Model Optimization Intern (Code Agent)
+- **Unisound** (2026.05 – Present, Xiamen): Model Optimization Intern · Code Agent
 - **DP Technology** (2025.02 – 2026.05, Beijing / Remote): LLM Algorithm Intern
 
 ## Honors & Competitions
