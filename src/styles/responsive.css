@@ -78,9 +78,12 @@
   .profile-tags { align-self: start; margin-bottom: 0; gap: 5px; }
   .profile-tag { font-size: var(--font-size-2xs); padding: 3px 6px; }
   .profile-intro, .profile-links { grid-column: 1 / -1; }
-  .profile-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px; }
-  .profile-link { flex: 1; justify-content: center; padding: 8px 4px; min-height: 42px; font-size: var(--font-size-xs); }
-  .profile-copy-btn { padding: 0 13px; }
+  .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .profile-link { padding: 8px 12px; gap: 6px; min-height: 38px; font-size: var(--font-size-xs); white-space: nowrap; }
+  .profile-link--grouped { padding-right: 10px; }
+  .profile-link-icon { width: 16px; height: 16px; }
+  .profile-link .pill-metric { margin-left: 1px; padding-left: 6px; }
+  .profile-copy-btn { padding: 0 11px 0 9px; }
   .section-heading { margin-bottom: 14px; gap: 8px; }
   .section-title { font-size: clamp(25px, 7.5vw, var(--font-size-heading)); }
   .news-list li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 10px 4px; }
